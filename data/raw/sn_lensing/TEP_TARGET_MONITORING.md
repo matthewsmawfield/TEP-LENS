@@ -10,24 +10,18 @@ Last updated: 2026-05-28
 | SN Encore | 2 (1a,1b) | 1.95 | 0.338 | 8 | Measured (Pierel+2026) | Consistency check only; predicted shift ~0.5 d swamped by scatter | Secondary check |
 | SN H0pe | 3 (A,B,C) | 1.783 | 0.351 | 7 | Measured (Pierel+2024) | Consistency check only; predicted shift ~1-2 d swamped by scatter | Secondary check |
 
-## High-Priority Future Targets
+## Follow-up Targets
 
 ### SN 2025wny (SN Winny)
 - **Host:** PS1J0716+3821 (z_lens = 0.3754)
-- **Source:** z = 2.011
-- **Images:** 4 (A, B, C, D) — Einstein cross pattern
+- **Source:** z = 2.0151
+- **Images:** A–D form an Einstein cross; space-based data also resolve E.
 - **Magnification:** mu_A ~ 20-50 (extremely high contrast)
 - **Predicted time delays** (post-hoc Witt-Wynne model, arXiv:2605.11090):
   - A trails C by ~20 d
   - A trails B by ~30 d
-  - A trails D by ~175 d (long baseline!)
-- **Why it matters for TEP:**
-  - 4 images → closed 3-image loops possible (A-B-C, A-B-D, A-C-D, B-C-D)
-  - High magnification contrast → large predicted TEP shifts (comparable to Refsdal S4-SX)
-  - Long delay baseline (~175 d) → high SNR
-- **What is needed:**
-  1. Time delay measurements from ongoing photometric monitoring
-  2. BLIND lens model predictions (published BEFORE delays are measured)
+  - A trails D by ~175 d in the historical forecast
+- **Measured:** A–D baseline $65.7\pm3.5$ d (Mörtsell et al. 2026, arXiv:2608.28430, Table 6). Step 36b predicts a median proxy shift of 4.37 d, below the current estimated 6.85 d lens-model uncertainty. This is a sensitivity update, not a detection.
 - **Ongoing programs:**
   - HST PID 17611 (PI: Goobar)
   - JWST PID 5564 (PI: Goobar)

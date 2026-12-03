@@ -48,11 +48,13 @@ STEPS = [
     "step_34_agnostic_rank_test.py",              # Ansatz-free rank test
     "step_35_single_contrast_dominance.py",       # Signal-energy concentration and effective degrees of freedom
     "step_36_falsification_forward_prediction.py", # Forward-prediction falsification thresholds for SN 2025wny
+    "step_36b_sn2025wny_measured_baseline_update.py", # Post-measurement SN 2025wny analysis
     "step_37_multi_system_evidence.py",           # Multi-system evidence accumulation projection
     "step_38_cosmograil_cross_system.py",         # COSMOGRAIL cross-system directional consistency diagnostic
     "step_38_sn_encore_residuals.py",             # SN Encore blind-prediction residual test
     "step_39_sn_h0pe_residuals.py",             # SN H0pe blind-prediction residual test
     "step_40_cross_system_trio.py",             # Cross-system trio evidence synthesis
+    "step_57_external_amplitude_crossvalidation.py", # Refsdal hold-out with shared-observation covariance
     "step_41_null_channel_discriminator.py",    # TEP-vs-generic-bias discriminator (amplitude vs sign)
     "step_42_precision_persistence.py",         # Does the SX residual vanish as lens-model precision improves?
     "step_43_kappa_precision_forecast.py",      # Forecast: convergence precision needed to de-systematize the mu->kappa amplitude
@@ -62,7 +64,6 @@ STEPS = [
     "step_50_psi_transport.py",                   # Lensing-potential transport integration (psi-tracer) — endpoint clock-ratio diagnostic
     "step_51_geodesic_transport.py",              # 3D potential-path diagnostic; static conformal term cancels against GR
     "step_56_transport_lapse.py",                 # Conformal-cancellation audit for the thin-lens psi path integral
-    "step_57_external_amplitude_crossvalidation.py", # Refsdal hold-out amplitude test with shared-observation covariance
     "step_052_transfer_kernel_bridge.py",         # Response-transfer audit: canonical tracer comparison table
     "step_053_amplification_kernel.py",           # Descriptive scale-ratio diagnostic; not a physical amplification derivation
     "step_054_transfer_kernel_first_principles.py", # Phenomenological Jacobian transfer-kernel ansatz diagnostic

@@ -9,7 +9,7 @@
   "required_data": {
     "per_image_convergence": "Not available in public release; needed for independent transport prediction",
     "per_image_potential": "Not available in public release; alternative to convergence",
-    "flux_ratios_and_delays": "Available for 8 systems from step_05",
+    "flux_ratios_and_delays": "Available for 7 systems from step_05",
     "lens_model_parameters": "Available for 7 systems from TDCOSMO2025 YAML"
   },
   "refsdal_context": {
@@ -72,12 +72,12 @@
       "z_lens": 0.311,
       "z_src": 1.722,
       "n_images": 4,
-      "n_pairs": 2,
+      "n_pairs": 0,
       "has_lens_params": true,
       "has_per_image_kappa": false,
-      "max_shift_logmu_days": 0.626,
-      "max_mu_proxy": 6.25,
-      "log_max_mu": 0.796
+      "max_shift_logmu_days": null,
+      "max_mu_proxy": null,
+      "log_max_mu": null
     },
     {
       "system": "B1608+656",

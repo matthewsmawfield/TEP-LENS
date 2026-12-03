@@ -151,10 +151,8 @@ def wilcoxon_permutation_test(deltas, method_families):
     """
     Exact family-sign-flip test for the Wilcoxon statistic under method-family dependence.
 
-    Null: signs are exchangeable at method-family level. We enumerate every
-    possible family sign assignment (preserving intra-family correlation) and
-    recompute the Wilcoxon statistic. This is exact under the sharp null and
-    requires no superpopulation assumption, unlike the bootstrap.
+    Under the null, the joint residual law is invariant to flipping each
+    family's vector as a block. Flips preserve relative signs within a family.
     """
     families = np.array(method_families)
     unique_fams = np.unique(families)
@@ -169,7 +167,7 @@ def wilcoxon_permutation_test(deltas, method_families):
         signs = np.ones(len(deltas))
         for fam, sign in zip(unique_fams, family_signs):
             signs[families == fam] = sign
-        perm_deltas = signs * np.abs(deltas)
+        perm_deltas = signs * deltas
         perm_w = wilcoxon_positive_rank_statistic(perm_deltas)
         if perm_w >= obs_w:
             n_ge += 1
@@ -184,8 +182,8 @@ def wilcoxon_permutation_test(deltas, method_families):
         "method_families": [str(fam) for fam in unique_fams],
         "observed_statistic": obs_w,
         "description": (
-            "Exact family-sign-flip test: enumerates all method-family sign assignments. "
-            "Exact under sharp null; no superpopulation assumption."
+            "Exact family-sign-flip test: enumerates block flips of the signed residuals. "
+            "Exact under joint invariance to method-family block flips."
         ),
     }
 
@@ -362,7 +360,7 @@ def main():
     print_status(f"Break-even ICC (delay-blind {n_blind_total} binomial {n_blind_pos}/{n_blind_total}): rho = {rho_break_even_delay_blind:.3f}")
     print_status(f"Break-even ICC (strictly blind {n_strictly_blind_total} binomial {n_strictly_blind_pos}/{n_strictly_blind_total}): rho = {rho_break_even_strictly_blind:.3f}")
 
-    # Family-sign-flip test (exact under sharp null, no superpopulation assumption)
+    # Family-sign-flip test under joint block-sign invariance.
     blind_fams = [f for i, f in enumerate(fams) if blind_mask[i]]
     perm_all = wilcoxon_permutation_test(deltas, fams)
     perm_delay_blind = wilcoxon_permutation_test(blind_deltas, blind_fams)
@@ -568,8 +566,8 @@ def main():
         "permutation_test_wilcoxon": {
             "description": (
                 "Exact family-sign-flip test for the Wilcoxon statistic. Enumerates "
-                "all method-family sign assignments; exact under sharp null; no "
-                "superpopulation assumption. More rigorous than bootstrap for tiny samples."
+                "all block flips of the signed residuals; exact when the joint null "
+                "distribution is invariant to those flips."
             ),
             "all_models": perm_all,
             "delay_blind": perm_delay_blind,

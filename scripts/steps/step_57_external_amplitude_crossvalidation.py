@@ -25,6 +25,7 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.logger import print_status
+from scripts.utils.tep_config import KAPPA_LENS
 
 STEP_NUM = "57"
 
@@ -143,10 +144,13 @@ def main():
     # Compare the proxy scaling against a generic delay-fraction scaling using
     # one statistically independent contrast per system.
     names = ("Refsdal", "Encore", "H0pe-AB")
-    aligned = np.array([abs(systems[n]["residual_days"]) for n in names])
+    aligned = np.array([
+        systems[n]["residual_days"] * np.sign(KAPPA_LENS * sensitivities[n])
+        for n in names
+    ])
     sigma = np.array([systems[n]["residual_sigma_days"] for n in names])
     proxy_basis = np.array([abs(sensitivities[n]) for n in names])
-    delay_basis = np.array([376.0, 39.8, 116.6])
+    delay_basis = np.array([abs(systems[n]["observed_delay_days"]) for n in names])
     _, _, chi2_proxy = fit_through_origin(aligned, sigma, proxy_basis)
     _, _, chi2_fractional = fit_through_origin(aligned, sigma, delay_basis)
     aic_proxy = chi2_proxy + 2.0

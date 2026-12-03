@@ -64,16 +64,16 @@
   210.0
  ],
  "predicted_residual_days_measured_baseline": {
-  "p16": 2.3181021853141446,
-  "p50": 4.374613819574037,
+  "p16": 2.3181021853141455,
+  "p50": 4.374613819574038,
   "p84": 7.122360204335613,
-  "p95": 9.413365092864286
+  "p95": 9.413365092864284
  },
  "current_lens_model_fractional_precision": 0.10419790104947525,
  "current_sigma_model_days_on_AD": 6.845802098950524,
  "required_sigma_model_days": {
-  "3sigma_median": 1.458204606524679,
-  "5sigma_median": 0.8749227639148074
+  "3sigma_median": 1.4582046065246794,
+  "5sigma_median": 0.8749227639148076
  },
  "cosmographic_h0_implication": {
   "H0_GR_inferred_km_s_Mpc": 66.7,

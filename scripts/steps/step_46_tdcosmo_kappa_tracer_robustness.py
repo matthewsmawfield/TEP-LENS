@@ -158,11 +158,9 @@ def main():
             "fraction_tdcosmo_below_sn_refsdal": float(np.mean(shifts < snr_pred)),
         },
         "interpretation": (
-            "The flux proxy predicts sub-day residuals for all TDCOSMO systems, "
-            "making SN Refsdal the only system where the predicted shift exceeds "
-            "per-model scatter. This is expected: the proxy amplitude scales as "
-            "log(mu_ratio) * dt, and SN Refsdal has both the largest magnification "
-            "contrast and the longest delay baseline in the current sample."
+            "The flux proxy gives smaller predicted shifts in the current comparison "
+            "sample than for SN Refsdal. This is a comparison of predicted amplitudes, "
+            "not a comparison against lens-model scatter."
         ),
     }
 

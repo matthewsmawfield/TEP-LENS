@@ -60,67 +60,67 @@
       "rho": 0.15000000000000002,
       "n_eff": 3.9024390243902434,
       "p_beta_binom_tail": 0.03722482905214142,
-      "z_equiv": 1.783840059505433
+      "z_equiv": 1.7838400595054331
     },
     {
       "rho": 0.2,
       "n_eff": 3.333333333333333,
-      "p_beta_binom_tail": 0.05454545454545452,
+      "p_beta_binom_tail": 0.05454545454545457,
       "z_equiv": 1.6022926552158765
     },
     {
       "rho": 0.25,
       "n_eff": 2.909090909090909,
-      "p_beta_binom_tail": 0.07418823242187499,
+      "p_beta_binom_tail": 0.07418823242187494,
       "z_equiv": 1.4452899313077765
     },
     {
       "rho": 0.30000000000000004,
       "n_eff": 2.580645161290322,
-      "p_beta_binom_tail": 0.09578274813565354,
+      "p_beta_binom_tail": 0.0957827481356535,
       "z_equiv": 1.3059619535685014
     },
     {
       "rho": 0.35000000000000003,
       "n_eff": 2.318840579710145,
-      "p_beta_binom_tail": 0.1190255210340814,
-      "z_equiv": 1.179872215305326
+      "p_beta_binom_tail": 0.11902552103408134,
+      "z_equiv": 1.1798722153053265
     },
     {
       "rho": 0.4,
       "n_eff": 2.1052631578947367,
-      "p_beta_binom_tail": 0.143668693438914,
-      "z_equiv": 1.0639808233140249
+      "p_beta_binom_tail": 0.14366869343891397,
+      "z_equiv": 1.0639808233140247
     },
     {
       "rho": 0.45,
       "n_eff": 1.9277108433734937,
-      "p_beta_binom_tail": 0.1695093624283207,
-      "z_equiv": 0.9561059186816175
+      "p_beta_binom_tail": 0.16950936242832076,
+      "z_equiv": 0.9561059186816173
     },
     {
       "rho": 0.5,
       "n_eff": 1.7777777777777777,
-      "p_beta_binom_tail": 0.19638061523437506,
-      "z_equiv": 0.8546205802823992
+      "p_beta_binom_tail": 0.19638061523437494,
+      "z_equiv": 0.8546205802823995
     },
     {
       "rho": 0.55,
       "n_eff": 1.6494845360824741,
-      "p_beta_binom_tail": 0.22414431904637577,
-      "z_equiv": 0.7582712111413265
+      "p_beta_binom_tail": 0.22414431904637566,
+      "z_equiv": 0.7582712111413269
     },
     {
       "rho": 0.6000000000000001,
       "n_eff": 1.538461538461538,
-      "p_beta_binom_tail": 0.2526854219948846,
-      "z_equiv": 0.666062982670541
+      "p_beta_binom_tail": 0.2526854219948845,
+      "z_equiv": 0.6660629826705412
     },
     {
       "rho": 0.65,
       "n_eff": 1.4414414414414416,
-      "p_beta_binom_tail": 0.2819074737359272,
-      "z_equiv": 0.5771843211116819
+      "p_beta_binom_tail": 0.28190747373592717,
+      "z_equiv": 0.5771843211116822
     },
     {
       "rho": 0.7000000000000001,
@@ -131,14 +131,14 @@
     {
       "rho": 0.75,
       "n_eff": 1.28,
-      "p_beta_binom_tail": 0.34208124334161966,
-      "z_equiv": 0.40678965324817307
+      "p_beta_binom_tail": 0.3420812433416195,
+      "z_equiv": 0.4067896532481735
     },
     {
       "rho": 0.8,
       "n_eff": 1.212121212121212,
-      "p_beta_binom_tail": 0.37290492374005313,
-      "z_equiv": 0.3241693207725759
+      "p_beta_binom_tail": 0.37290492374005296,
+      "z_equiv": 0.32416932077257626
     }
   ],
   "dependence_sensitivity_curve_delay_blind": [
@@ -146,7 +146,7 @@
       "rho": 0.0,
       "n_eff": 7.0,
       "p_beta_binom_tail": 0.0078125,
-      "z_equiv": 2.417559016236505
+      "z_equiv": 2.4175590162365053
     },
     {
       "rho": 0.05,
@@ -164,19 +164,19 @@
       "rho": 0.15000000000000002,
       "n_eff": 3.6842105263157894,
       "p_beta_binom_tail": 0.047950627253605875,
-      "z_equiv": 1.6650576513309812
+      "z_equiv": 1.665057651330981
     },
     {
       "rho": 0.2,
       "n_eff": 3.1818181818181817,
       "p_beta_binom_tail": 0.06666666666666667,
-      "z_equiv": 1.5010859460440247
+      "z_equiv": 1.501085946044025
     },
     {
       "rho": 0.25,
       "n_eff": 2.8,
       "p_beta_binom_tail": 0.0872802734375,
-      "z_equiv": 1.3576948019735977
+      "z_equiv": 1.357694801973598
     },
     {
       "rho": 0.30000000000000004,
@@ -187,20 +187,20 @@
     {
       "rho": 0.35000000000000003,
       "n_eff": 2.258064516129032,
-      "p_beta_binom_tail": 0.1329654469209558,
-      "z_equiv": 1.1124821660732538
+      "p_beta_binom_tail": 0.13296544692095585,
+      "z_equiv": 1.112482166073254
     },
     {
       "rho": 0.4,
       "n_eff": 2.0588235294117645,
-      "p_beta_binom_tail": 0.15757211538461535,
-      "z_equiv": 1.0044863844222538
+      "p_beta_binom_tail": 0.15757211538461544,
+      "z_equiv": 1.0044863844222531
     },
     {
       "rho": 0.45,
       "n_eff": 1.8918918918918919,
-      "p_beta_binom_tail": 0.18311960320723691,
-      "z_equiv": 0.903540306286308
+      "p_beta_binom_tail": 0.183119603207237,
+      "z_equiv": 0.9035403062863078
     },
     {
       "rho": 0.5,
@@ -211,26 +211,26 @@
     {
       "rho": 0.55,
       "n_eff": 1.6279069767441858,
-      "p_beta_binom_tail": 0.2365203857421874,
-      "z_equiv": 0.7175403127358194
+      "p_beta_binom_tail": 0.23652038574218742,
+      "z_equiv": 0.7175403127358191
     },
     {
       "rho": 0.6000000000000001,
       "n_eff": 1.5217391304347825,
       "p_beta_binom_tail": 0.2641711229946525,
-      "z_equiv": 0.6305386158937567
+      "z_equiv": 0.6305386158937566
     },
     {
       "rho": 0.65,
       "n_eff": 1.4285714285714284,
-      "p_beta_binom_tail": 0.292348491281703,
-      "z_equiv": 0.5465368236674416
+      "p_beta_binom_tail": 0.2923484912817031,
+      "z_equiv": 0.5465368236674413
     },
     {
       "rho": 0.7000000000000001,
       "n_eff": 1.346153846153846,
-      "p_beta_binom_tail": 0.3209883840460524,
-      "z_equiv": 0.46493672755295584
+      "p_beta_binom_tail": 0.3209883840460525,
+      "z_equiv": 0.46493672755295556
     },
     {
       "rho": 0.75,
@@ -256,7 +256,7 @@
       "rho": 0.05,
       "n_eff": 5.384615384615384,
       "p_beta_binom_tail": 0.09500177556818201,
-      "z_equiv": 1.3105686070673443
+      "z_equiv": 1.3105686070673448
     },
     {
       "rho": 0.1,
@@ -268,7 +268,7 @@
       "rho": 0.15000000000000002,
       "n_eff": 3.6842105263157894,
       "p_beta_binom_tail": 0.1556133563701928,
-      "z_equiv": 1.012651371903563
+      "z_equiv": 1.0126513719035632
     },
     {
       "rho": 0.2,
@@ -291,20 +291,20 @@
     {
       "rho": 0.35000000000000003,
       "n_eff": 2.258064516129032,
-      "p_beta_binom_tail": 0.2577062270220587,
-      "z_equiv": 0.6504331747841844
+      "p_beta_binom_tail": 0.2577062270220588,
+      "z_equiv": 0.6504331747841842
     },
     {
       "rho": 0.4,
       "n_eff": 2.0588235294117645,
-      "p_beta_binom_tail": 0.2801282051282052,
-      "z_equiv": 0.5824606932073002
+      "p_beta_binom_tail": 0.28012820512820524,
+      "z_equiv": 0.5824606932073
     },
     {
       "rho": 0.45,
       "n_eff": 1.8918918918918919,
-      "p_beta_binom_tail": 0.3016087582236844,
-      "z_equiv": 0.5197791451615729
+      "p_beta_binom_tail": 0.30160875822368455,
+      "z_equiv": 0.5197791451615724
     },
     {
       "rho": 0.5,
@@ -315,8 +315,8 @@
     {
       "rho": 0.55,
       "n_eff": 1.6279069767441858,
-      "p_beta_binom_tail": 0.3421997070312499,
-      "z_equiv": 0.4064671160878425
+      "p_beta_binom_tail": 0.34219970703124997,
+      "z_equiv": 0.4064671160878423
     },
     {
       "rho": 0.6000000000000001,
@@ -327,14 +327,14 @@
     {
       "rho": 0.65,
       "n_eff": 1.4285714285714284,
-      "p_beta_binom_tail": 0.38023239356884075,
-      "z_equiv": 0.3048704964324763
+      "p_beta_binom_tail": 0.38023239356884087,
+      "z_equiv": 0.30487049643247605
     },
     {
       "rho": 0.7000000000000001,
       "n_eff": 1.346153846153846,
-      "p_beta_binom_tail": 0.3984683388157892,
-      "z_equiv": 0.25731362192516466
+      "p_beta_binom_tail": 0.39846833881578936,
+      "z_equiv": 0.2573136219251642
     },
     {
       "rho": 0.75,
@@ -358,7 +358,7 @@
     "sensitivity_exploration": "block_bootstrap_wilcoxon"
   },
   "permutation_test_wilcoxon": {
-    "description": "Exact family-sign-flip test for the Wilcoxon statistic. Enumerates all method-family sign assignments; exact under sharp null; no superpopulation assumption. More rigorous than bootstrap for tiny samples.",
+    "description": "Exact family-sign-flip test for the Wilcoxon statistic. Enumerates all block flips of the signed residuals; exact when the joint null distribution is invariant to those flips.",
     "all_models": {
       "p_value_one_sided": 0.03125,
       "n_permutations": 32,
@@ -372,7 +372,7 @@
         "WSLAP+"
       ],
       "observed_statistic": 36.0,
-      "description": "Exact family-sign-flip test: enumerates all method-family sign assignments. Exact under sharp null; no superpopulation assumption."
+      "description": "Exact family-sign-flip test: enumerates block flips of the signed residuals. Exact under joint invariance to method-family block flips."
     },
     "delay_blind": {
       "p_value_one_sided": 0.03125,
@@ -387,7 +387,7 @@
         "WSLAP+"
       ],
       "observed_statistic": 28.0,
-      "description": "Exact family-sign-flip test: enumerates all method-family sign assignments. Exact under sharp null; no superpopulation assumption."
+      "description": "Exact family-sign-flip test: enumerates block flips of the signed residuals. Exact under joint invariance to method-family block flips."
     },
     "strictly_blind": {
       "p_value_one_sided": 0.09375,
@@ -402,7 +402,7 @@
         "WSLAP+"
       ],
       "observed_statistic": 24.0,
-      "description": "Exact family-sign-flip test: enumerates all method-family sign assignments. Exact under sharp null; no superpopulation assumption."
+      "description": "Exact family-sign-flip test: enumerates block flips of the signed residuals. Exact under joint invariance to method-family block flips."
     }
   },
   "block_bootstrap_wilcoxon": {
@@ -436,12 +436,12 @@
       "binomial_all": {
         "n_positive": 8,
         "n_total": 8,
-        "rho_break_even": 0.18755147546925396
+        "rho_break_even": 0.18755147546925402
       },
       "binomial_delay_blind": {
         "n_positive": 7,
         "n_total": 7,
-        "rho_break_even": 0.1557663794734301
+        "rho_break_even": 0.15576637947343017
       },
       "binomial_strictly_blind": {
         "n_positive": 6,
@@ -566,5 +566,5 @@
     "n_cases_tep_better": 8,
     "n_cases_total": 8
   },
-  "figure": "/Users/matthewsmawfield/Library/CloudStorage/Dropbox/www/Temporal Equivalence Principle/TEP-LENS/results/figures/step_11_model_dependence.png"
+  "figure": "/home/ubuntu/repos/TEP-LENS/results/figures/step_11_model_dependence.png"
 }

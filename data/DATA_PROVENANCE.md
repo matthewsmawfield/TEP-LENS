@@ -12,8 +12,8 @@ This document provides complete provenance information for all external data use
 **Sources:** Pierel et al. (2024, ApJ 967, 50); Frye et al. (2024, ApJ 961, 171); Grayling et al. (2025, arXiv:2510.11719)  
 **Ingestion:** Same catalog file via step_01
 
-**Prediction target:** SN 2025wny (z=2.011)  
-**Source:** Johansson et al. (2025, ApJ 995, L17)  
+**Prediction target:** SN 2025wny (z=2.0151)<br>
+**Sources:** Johansson et al. (2025, ApJ 995, L17; discovery); Mörtsell et al. (2026, arXiv:2608.28430, Table 6; measured delays)<br>
 **Ingestion:** Same catalog file via step_01
 
 **Additional target:** SN Encore  

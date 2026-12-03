@@ -116,21 +116,21 @@ def main():
         missing_per_image_kappa += 1
 
         # Compute max predicted log-μ shift from step_05
-        max_shift_logmu = 0.0
-        for pd in pair_results.values():
-            shift = pd.get("tep_predicted_shift_days", 0.0)
-            max_shift_logmu = max(max_shift_logmu, abs(shift))
+        max_shift_logmu = max(
+            (abs(pd["tep_predicted_shift_days"]) for pd in pair_results.values()),
+            default=None,
+        )
 
         # Compute max flux contrast as criticality proxy
         flux_vals = [pd.get("flux_ratio_i_A", 1.0) for pd in pair_results.values()]
         flux_vals.append(1.0)  # reference
         positive_flux = [f for f in flux_vals if f > 0]
-        if positive_flux:
+        if pair_results and positive_flux:
             max_mu_proxy = max(positive_flux) / max(min(positive_flux), 1e-6)
             log_max_mu = float(np.log10(max_mu_proxy))
         else:
-            max_mu_proxy = 1.0
-            log_max_mu = 0.0
+            max_mu_proxy = None
+            log_max_mu = None
 
         per_system.append({
             "system": sys_name,
@@ -140,9 +140,9 @@ def main():
             "n_pairs": len(pair_results),
             "has_lens_params": has_lens_params,
             "has_per_image_kappa": False,
-            "max_shift_logmu_days": round(float(max_shift_logmu), 4),
-            "max_mu_proxy": round(float(max_mu_proxy), 2),
-            "log_max_mu": round(float(log_max_mu), 3),
+            "max_shift_logmu_days": round(max_shift_logmu, 4) if max_shift_logmu is not None else None,
+            "max_mu_proxy": round(max_mu_proxy, 2) if max_mu_proxy is not None else None,
+            "log_max_mu": round(log_max_mu, 3) if log_max_mu is not None else None,
         })
 
     # ------------------------------------------------------------------
@@ -177,7 +177,7 @@ def main():
         "required_data": {
             "per_image_convergence": "Not available in public release; needed for independent transport prediction",
             "per_image_potential": "Not available in public release; alternative to convergence",
-            "flux_ratios_and_delays": f"Available for {len(per_system)} systems from step_05",
+            "flux_ratios_and_delays": f"Available for {sum(p['n_pairs'] > 0 for p in per_system)} systems from step_05",
             "lens_model_parameters": f"Available for {sum(1 for p in per_system if p['has_lens_params'])} systems from TDCOSMO2025 YAML",
         },
         "refsdal_context": {
@@ -206,9 +206,10 @@ def main():
     print("-" * 90)
     for r in per_system:
         kappa_str = "YES" if r["has_per_image_kappa"] else "NO"
+        log_mu = f"{r['log_max_mu']:.3f}" if r["log_max_mu"] is not None else "N/A"
         print(
             f"{r['system']:<18} {r['z_lens'] or 0:>8.3f} {r['z_src'] or 0:>8.3f} "
-            f"{r['n_pairs']:>8} {r['log_max_mu']:>10.3f} {kappa_str:>8}"
+            f"{r['n_pairs']:>8} {log_mu:>10} {kappa_str:>8}"
         )
     print("-" * 90)
 

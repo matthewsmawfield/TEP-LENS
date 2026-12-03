@@ -26,19 +26,24 @@ def main():
     rng = np.random.default_rng(42)
     n = 100000
     s07 = json.load(open(ROOT / "results" / "outputs" / "step_07_observed_vs_predicted.json"))
+    with (ROOT / "data" / "raw" / "sn_lensing" / "lensed_sn_catalog.json").open() as f:
+        sn = json.load(f)["sn_2025wny"]
+    measured = sn["time_delays_days"]["measured"]
+    delay_ad = abs(measured["dt_AD"]["value"])
+    delay_ad_err = measured["dt_AD"]["err"]
     bai = s07["bootstrap_kappa_inference"]
     k_mean = float(bai["kappa_mean"]); k_sig = float(bai.get("sigma_kappa_analytical", bai["kappa_std"]))
     mu_b = rng.uniform(15.0, 80.0, n); mu_f = rng.uniform(2.0, 15.0, n)
     mu_m1 = mu_f + rng.uniform(0, 1, n) * (mu_b - mu_f); mu_m2 = mu_f + rng.uniform(0, 1, n) * (mu_b - mu_f)
     mu_mean = (mu_b + mu_m1 + mu_m2 + mu_f) / 4.0
-    dt = np.abs(rng.normal(65.7, 3.5, n))            # measured |dt_AD| (Paper V, Table 6)
+    dt = np.abs(rng.normal(delay_ad, delay_ad_err, n))
     kap = rng.normal(k_mean, k_sig, n)
     dgam = kap * (np.log10(mu_b / mu_mean) - np.log10(mu_f / mu_mean))
     R = np.abs(dgam * dt * rng.uniform(0.6, 1.0, n))
     p = {f"p{q}": float(np.percentile(R, q)) for q in (16, 50, 84, 95)}
     # current lens-model precision on the A-D baseline from the H0 posterior width
     frac = 0.5 * (7.6 + 6.3) / 66.7
-    sigma_model = frac * 65.7
+    sigma_model = frac * delay_ad
 
     # Cosmographic H0 direction & shift under the proxy delay residual:
     # In strong-lensing cosmography H0_inferred ~ 1 / dt_obs; a positive TEP
@@ -51,9 +56,9 @@ def main():
     h0_gr = 66.7
     h0_gr_sigma_sym = 0.5 * (7.6 + 6.3)
     h0_tep_root = 68.167
-    h0_tep_corrected_p50 = float(h0_gr * 65.7 / (65.7 - p["p50"]))
-    h0_tep_corrected_p16 = float(h0_gr * 65.7 / (65.7 - p["p16"]))
-    h0_tep_corrected_p84 = float(h0_gr * 65.7 / (65.7 - p["p84"]))
+    h0_tep_corrected_p50 = float(h0_gr * delay_ad / (delay_ad - p["p50"]))
+    h0_tep_corrected_p16 = float(h0_gr * delay_ad / (delay_ad - p["p16"]))
+    h0_tep_corrected_p84 = float(h0_gr * delay_ad / (delay_ad - p["p84"]))
 
     # Action-level two-branch screening & phantom-mass fraction at the galaxy-scale
     # Einstein ring of SN 2025wny (z_l = 0.375, z_s = 2.011, theta_E ~ 0.85 arcsec):
@@ -106,10 +111,12 @@ def main():
 
     out = {
         "step": "36b",
-        "inputs": {"dt_AD_days": [-65.7, 3.5], "dt_AB_days": [-10.4, 1.7], "dt_AC_days": [0.8, 2.1],
-                   "dt_AE_days_spec": [3.7, 8.8],
-                   "resolved_images_space_data": ["A", "B", "C", "D", "E"],
-                   "z_sn_space": 2.0151,
+        "inputs": {"dt_AD_days": [measured["dt_AD"]["value"], delay_ad_err],
+                   "dt_AB_days": [measured["dt_AB"]["value"], measured["dt_AB"]["err"]],
+                   "dt_AC_days": [measured["dt_AC"]["value"], measured["dt_AC"]["err"]],
+                   "dt_AE_days_spec": [measured["dt_AE"]["value"], measured["dt_AE"]["err"]],
+                   "resolved_images_space_data": sn["metadata"]["images"],
+                   "z_sn_space": sn["metadata"]["z_src"],
                    "z_deflectors": [0.3755, 0.3766],
                    "theta_E_two_deflectors_arcsec": [1.6, 0.75],
                    "H0_lens_model_isothermal": [66.7, 7.6, 6.3],

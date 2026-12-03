@@ -4,13 +4,13 @@
   "description": "Tests whether the SN Refsdal SX blind under-prediction vanishes in the high-precision (sigma_model -> 0) limit. A positive intercept disfavours the model-immaturity (GR) explanation.",
   "fits": {
     "all": {
-      "intercept_r0_days": -8.201968680094247,
-      "intercept_sigma_days": 18.295093978739327,
-      "intercept_z": -0.4483151980320915,
-      "intercept_p_one_sided": 0.6730371331458367,
-      "slope_days_per_day": 1.6786548775173746,
-      "slope_sigma": 0.7574222087252189,
-      "chi2": 3.5793966663855663,
+      "intercept_r0_days": -8.20196868009429,
+      "intercept_sigma_days": 24.339716776013297,
+      "intercept_z": -0.33697880528245505,
+      "intercept_p_one_sided": 0.6319335612127235,
+      "slope_days_per_day": 1.6786548775173764,
+      "slope_sigma": 0.9806380618657656,
+      "chi2": 3.5793966663855667,
       "dof": 6,
       "most_precise_model": {
         "name": "Grillo+2024",
@@ -19,13 +19,13 @@
       }
     },
     "blind": {
-      "intercept_r0_days": -1.1743191247349287,
-      "intercept_sigma_days": 24.6230786807123,
-      "intercept_z": -0.04769180734717767,
-      "intercept_p_one_sided": 0.5190190682676961,
-      "slope_days_per_day": 1.4728298158400732,
-      "slope_sigma": 0.9215754960152195,
-      "chi2": 3.4267694236670962,
+      "intercept_r0_days": -1.1743191247349216,
+      "intercept_sigma_days": 30.26560141276043,
+      "intercept_z": -0.03880045563012705,
+      "intercept_p_one_sided": 0.5154752592154093,
+      "slope_days_per_day": 1.472829815840074,
+      "slope_sigma": 1.1132007218524553,
+      "chi2": 3.4267694236670954,
       "dof": 5,
       "most_precise_model": {
         "name": "Oguri-a*",
@@ -38,9 +38,9 @@
   "caveats": [
     "Small N (7 blind / 8 total) and shared lens inputs limit the regression.",
     "The intercept is an extrapolation beyond the data's precision range.",
-    "Residual and sigma_model may be mildly correlated across method families.",
+    "The diagnostic p-value assumes Gaussian errors with the quoted variances and accounts for the shared observed delay, but not model-family covariance.",
     "Grillo+2024 is a post-blind precision update; it still retains a ~+14 d residual, which is the single strongest data point against the immaturity explanation, but post-blind models are not independent confirmations.",
     "Schuldt et al. 2026 reach sub-percent statistical precision on dt_SX:S1 but are post-observation (use SX), so they cannot serve as a blind high-precision anchor; they bound what precision is achievable, not the blind residual."
   ],
-  "headline": "Precision-persistence (blind 7): sigma->0 residual intercept r0 = -1.2 +/- 24.6 d (one-sided p=0.519). Most-precise blind model (Oguri-a*, sigma=19 d) retains a +22 d residual."
+  "headline": "Precision-persistence (blind 7): sigma->0 residual intercept r0 = -1.2 +/- 30.3 d (one-sided p=0.515). Most-precise blind model (Oguri-a*, sigma=19 d) retains a +22 d residual."
 }

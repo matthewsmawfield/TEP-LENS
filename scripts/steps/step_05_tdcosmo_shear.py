@@ -136,19 +136,16 @@ TDCOSMO_QUADS = {
         "type": "quasar",
         "z_lens": 0.311,
         "z_src": 1.722,
-        "ref_delays": "Bonvin et al. 2018",
-        "ref_fluxes": "Weymann et al. 1997 / Chiba et al. 2005",
+        "ref_delays": "Bonvin et al. 2018 (arXiv:1804.09183), combined estimates",
         "images": ["A1", "A2", "B", "C"],
-        "reference_image": "A1",
-        "delays": {
-            "dt_A2A1": {"value": -14.3, "err": 3.4}, # actually dt_BA, mapping to simple terms
-            "dt_CA1": {"value": 9.4, "err": 3.4},
+        "reference_image": "A",
+        "delays": {},
+        "flux_ratios": {},
+        "delay_magnitudes_days": {
+            "AB": 8.3,
+            "AC": 9.9,
         },
-        "flux_ratios": {
-            "A1": 1.000,
-            "A2": 0.16,
-            "C": 0.17,
-        },
+        "proxy_exclusion": "Bonvin's image A blends A1 and A2; no matched blended-A flux ratios were curated.",
     },
     "B1608+656": {
         "type": "quasar",
@@ -223,6 +220,11 @@ def tep_predicted_delay_ratio(dt_obs, flux_i, flux_A, alpha=KAPPA_LENS):
         return 0.0
     return alpha * np.log10(flux_i / flux_A)
 
+
+def exceeds_delay_measurement_noise(pair):
+    return 0 < pair["dt_err_days"] < abs(pair["tep_predicted_shift_days"])
+
+
 def main():
     print_status(f"STEP {STEP_NUM}: TDCOSMO Quad-Lens Temporal Shear Test", "TITLE")
 
@@ -237,8 +239,6 @@ def main():
     system_results = {}
     all_log_flux_ratios = []
     all_tep_residuals = []
-    all_tep_residual_errs = []
-    all_labels = []
 
     for sysname, sdata in TDCOSMO_QUADS.items():
         print_status(f"Processing {sysname}...")
@@ -285,8 +285,6 @@ def main():
 
             all_log_flux_ratios.append(log_flux_ratio)
             all_tep_residuals.append(float(dt_tep_shift))
-            all_tep_residual_errs.append(float(dt_err * abs(delta_frac)))
-            all_labels.append(f"{sysname[:7]}:{pair[3:]}")
 
         system_results[sysname] = {
             "metadata": {k: v for k, v in sdata.items()
@@ -304,14 +302,14 @@ def main():
     rho, pval = spearmanr(log_fr, tep_r)
 
     print_status(f"Spearman rho(log_flux_ratio, TEP_shift) = {rho:.3f}, p = {pval:.4f}")
-    print_status("Note: by construction sign(rho) = sign(kappa_lens) since TEP_shift = kappa_lens*log(F)*|dt|")
-    print_status("With kappa_lens=-0.055 < 0, the tautological correlation is negative (computed rho=-0.733).")
+    print_status("The shifts are computed from the flux ratios and delays, so this correlation is not independent evidence.")
     print_status("The physically meaningful test is the magnitude of predicted shifts vs measurement errors.")
 
     # Fraction of pairs where predicted TEP shift > 1-sigma measurement error
     n_detectable = sum(
-        1 for r, e in zip(all_tep_residuals, all_tep_residual_errs)
-        if abs(r) > e and e > 0
+        exceeds_delay_measurement_noise(pair)
+        for system in system_results.values()
+        for pair in system["pair_results"].values()
     )
     n_total = len(all_tep_residuals)
     print_status(
@@ -352,6 +350,8 @@ def main():
         }
 
         for sysname, sdata in system_results.items():
+            if not sdata["pair_results"]:
+                continue
             xs, ys, yerrs = [], [], []
             for pr in sdata["pair_results"].values():
                 xs.append(pr["log10_flux_ratio"])
@@ -404,7 +404,7 @@ def main():
                 "systems. The physically meaningful quantity is the predicted shift "
                 "magnitude versus published delay measurement uncertainties. "
                 "The Spearman correlation between log(flux_ratio) and predicted shift "
-                "is tautological (sign set by kappa_lens < 0; computed rho=-0.733) and therefore not independent evidence."
+                "is not independent evidence because the shift is computed from the flux ratio and delay."
             ),
             "caveat": (
                 "These systems do not permit a full geometric blind-prediction residual test "

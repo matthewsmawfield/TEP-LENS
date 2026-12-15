@@ -9,7 +9,7 @@
   "required_data": {
     "per_image_convergence": "Not available in public release; needed for independent transport prediction",
     "per_image_potential": "Not available in public release; alternative to convergence",
-    "flux_ratios_and_delays": "Available for 8 systems from step_05",
+    "flux_ratios_and_delays": "Available for 7 systems from step_05",
     "lens_model_parameters": "Available for 7 systems from TDCOSMO2025 YAML"
   },
   "refsdal_context": {
@@ -51,7 +51,7 @@
       "n_pairs": 3,
       "has_lens_params": true,
       "has_per_image_kappa": false,
-      "max_shift_logmu_days": 5.179,
+      "max_shift_logmu_days": 6.149,
       "max_mu_proxy": 5.24,
       "log_max_mu": 0.719
     },
@@ -63,7 +63,7 @@
       "n_pairs": 3,
       "has_lens_params": true,
       "has_per_image_kappa": false,
-      "max_shift_logmu_days": 4.8189,
+      "max_shift_logmu_days": 4.7069,
       "max_mu_proxy": 9.09,
       "log_max_mu": 0.959
     },
@@ -72,12 +72,12 @@
       "z_lens": 0.311,
       "z_src": 1.722,
       "n_images": 4,
-      "n_pairs": 2,
+      "n_pairs": 0,
       "has_lens_params": true,
       "has_per_image_kappa": false,
-      "max_shift_logmu_days": 0.626,
-      "max_mu_proxy": 6.25,
-      "log_max_mu": 0.796
+      "max_shift_logmu_days": null,
+      "max_mu_proxy": null,
+      "log_max_mu": null
     },
     {
       "system": "B1608+656",
@@ -87,7 +87,7 @@
       "n_pairs": 3,
       "has_lens_params": true,
       "has_per_image_kappa": false,
-      "max_shift_logmu_days": 3.3706,
+      "max_shift_logmu_days": 2.0957,
       "max_mu_proxy": 6.25,
       "log_max_mu": 0.796
     },
@@ -116,5 +116,14 @@
       "log_max_mu": 0.172
     }
   ],
-  "verdict": "A genuine cross-system kernel test is not possible with the current TDCOSMO2025 public release. Per-image convergence or potential values (\u03ba_i or \u03c8_i at each image position) are required for an independent transport prediction, but these are not published for any of the 8 systems. The public release contains power-law lens parameters (\u03b3, \u03b8_E, \u03ba_ext) and LOS convergence samples, but not per-image lensing quantities. Future releases that include per-image convergence tables or lens-model posterior maps would enable this test."
+  "positive_control": {
+    "system": "RXJ1131-1231",
+    "pair": "D-B",
+    "kappa_D": 1.041,
+    "kappa_B": 0.581,
+    "delta_kappa": 0.46,
+    "model": "time-delay-favoured f_*=0.2 microlensing lens model (Dai et al. / Kochanek et al.)",
+    "note": "The pair with the largest Step 05 predicted shift (RXJ1131 D-B) is also the pair with the largest published per-image convergence contrast. This is the qualitative pattern expected if the TEP response tracks environmental depth rather than flux alone; it does not validate the numerical proxy amplitude."
+  },
+  "verdict": "A cross-system kernel test cannot yet be run from the TDCOSMO2025 public release alone, which lacks per-image convergence/potential tables for all 8 systems. However, this is a data-curation gap, not a fundamental impossibility: published lens-model and microlensing papers already provide per-image kappa/gamma values for several systems. Reconstruction plan: (1) curate per-image inverse magnification tensors, kappa/gamma, and model potentials from published lens models (evaluating published posterior parameters at the image positions with lenstronomy or equivalent where needed); (2) use RXJ1131-1231 D-B as the positive control, where literature models already imply kappa_D ~= 1.041 vs kappa_B ~= 0.581; (3) prioritize the long-baseline D-B pairs of RXJ1131 and B1608+656, the only quasar pairs above the Step 05 light-curve noise ceiling. These lens-model mass distributions should be treated as empirically reconstructed total matter/curvature environments, not as particulate-CDM assumptions."
 }

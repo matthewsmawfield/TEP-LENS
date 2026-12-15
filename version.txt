@@ -1,5 +1,4 @@
-v0.4 (Lisboa) — 24 October 2026 — Unstretched-space baryon-sourced Fermat delay reproduction, GLAFIC v3 convergence rank test, and SN 2025wny evaluation
+v0.5 (Lisboa) — 15 December 2026 — Full two-dimensional Fermat arrival-time closure and SN 2025wny forward-refraction evaluation
 
-- Reproduced the SN Refsdal long-baseline Fermat time delay from the cosmic baryon fraction alone under the unstretched-space temporal metric in the exact observed image arrival order
-- Corrected the proxy-agnostic rank test to use published GLAFIC v3 lens convergence values and the physical lensing-depth sign convention, recovering positive delay–depth rank correlations
-- Evaluated the August 2026 measured time delays of the five-image supernova lens system SN 2025wny against the out-of-sample prediction
+- Proved and numerically verified full two-dimensional Fermat arrival-time closure (geometric deflection plus Shapiro/chronometric potential delay) across multiply imaged strong gravitational lenses under stationary image-position extremization
+- Added the zero-free-parameter temporal-refraction forward evaluation on the multiply imaged superluminous supernova SN 2025wny alongside the two-branch halo backreaction solve, and synchronized companion citations

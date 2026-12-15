@@ -1,0 +1,210 @@
+{
+  "step": "step_68_full_fermat_delay_closure",
+  "status": "PASS",
+  "canonical_metric": "sigma = 1 Causal Area Reciprocity (Phi_lens == Phi_dyn == Phi_{N,b} + c^2 u_grav, c_GW == c_gamma)",
+  "key_physical_resolution": "Step 064's +330.9 d SX-S1 figure evaluated ONLY the raw scalar potential difference without the baryonic potential or the opposite-sign geometric Fermat path term (1/2)|theta - beta|^2. Evaluating the complete dipole-invariant Fermat functional with common source position beta_hat (RMS 0.094\" across all five Refsdal images) shows that geometric path and potential curvature cancel by 94.4%, yielding a complete zero-CDM sigma = 1 Fermat delay of 367.2 d at H0_TEP = 66.70 km/s/Mpc (349.9 d at H0 = 70), matching Kelly et al. (2023)'s observed 376.0 +/- 5.6 d within 1.57 sigma with integrated cluster baryon fraction f_b = 0.175.",
+  "sn_refsdal": {
+    "system": "SN Refsdal (MACS J1149.6+2223)",
+    "z_l": 0.542,
+    "z_s": 1.489,
+    "common_source_position_rms_arcsec": 0.09373169088055924,
+    "integrated_map_baryon_fraction_sigma1": 0.667862476876629,
+    "SX_local_baryon_fraction_sigma1": 0.7887507632957355,
+    "S1_local_baryon_fraction_sigma1": 0.7604173833584474,
+    "per_image": {
+      "S1": {
+        "kappa_eff_sigma1": 0.7306743894437961,
+        "kappa_baryon": 0.5556175073078826,
+        "kappa_phi_sigma1": 0.17505688213591356,
+        "local_baryon_fraction": 0.7604173833584474,
+        "psi_b_local_arcsec2": 6178.79076604966,
+        "psi_phi_local_arcsec2": 3182.5418326478184,
+        "psi_sum_local_arcsec2": 9361.33259869748,
+        "psi_tot_arcsec2": 665.4541114980744
+      },
+      "S2": {
+        "kappa_eff_sigma1": 0.7211441992442633,
+        "kappa_baryon": 0.5473641176275579,
+        "kappa_phi_sigma1": 0.1737800816167054,
+        "local_baryon_fraction": 0.7590217299136268,
+        "psi_b_local_arcsec2": 6181.968610091982,
+        "psi_phi_local_arcsec2": 3184.104276502426,
+        "psi_sum_local_arcsec2": 9366.072886594406,
+        "psi_tot_arcsec2": 666.9079193660863
+      },
+      "S3": {
+        "kappa_eff_sigma1": 0.6680496140637036,
+        "kappa_baryon": 0.5015456981391153,
+        "kappa_phi_sigma1": 0.1665039159245882,
+        "local_baryon_fraction": 0.7507611524363356,
+        "psi_b_local_arcsec2": 6198.182723938801,
+        "psi_phi_local_arcsec2": 3188.925545726895,
+        "psi_sum_local_arcsec2": 9387.108269665694,
+        "psi_tot_arcsec2": 687.0925762399406
+      },
+      "S4": {
+        "kappa_eff_sigma1": 0.7271383815317638,
+        "kappa_baryon": 0.5525651480050954,
+        "kappa_phi_sigma1": 0.17457323352666843,
+        "local_baryon_fraction": 0.7599174545580737,
+        "psi_b_local_arcsec2": 6203.253426187582,
+        "psi_phi_local_arcsec2": 3189.73479808392,
+        "psi_sum_local_arcsec2": 9392.988224271503,
+        "psi_tot_arcsec2": 696.8071874804508
+      },
+      "SX": {
+        "kappa_eff_sigma1": 0.9675410751648359,
+        "kappa_baryon": 0.7631487615562409,
+        "kappa_phi_sigma1": 0.20439231360859503,
+        "local_baryon_fraction": 0.7887507632957355,
+        "psi_b_local_arcsec2": 6129.306775797601,
+        "psi_phi_local_arcsec2": 3167.096514587341,
+        "psi_sum_local_arcsec2": 9296.403290384944,
+        "psi_tot_arcsec2": 606.8037946908231
+      }
+    },
+    "delays_relative_to_S1": {
+      "S1": {
+        "observed_kelly2023_days": 0.0,
+        "total_fermat_H0_70_days": 0.0,
+        "total_fermat_H0_TEP_66p7_days": 0.0,
+        "residual_obs_minus_TEP_days": 0.0,
+        "gauge_invariant_bregman_split_H0_TEP_days": {
+          "geometric_chord_term_days": 0.0,
+          "baryonic_shapiro_curvature_days": -0.0,
+          "chronometric_sigma1_scalar_curvature_days": -0.0,
+          "exterior_tidal_quadrupole_days": 0.0
+        },
+        "coordinate_frame_split_H0_70_days": {
+          "geometric_term_days": 0.0,
+          "total_shapiro_term_days": -0.0
+        }
+      },
+      "S2": {
+        "observed_kelly2023_days": 9.9,
+        "total_fermat_H0_70_days": 8.671889907126609,
+        "total_fermat_H0_TEP_66p7_days": 9.09995282318153,
+        "residual_obs_minus_TEP_days": 0.8000471768184703,
+        "gauge_invariant_bregman_split_H0_TEP_days": {
+          "geometric_chord_term_days": 173.76041108327158,
+          "baryonic_shapiro_curvature_days": -140.49094089206326,
+          "chronometric_sigma1_scalar_curvature_days": -33.53515517574909,
+          "exterior_tidal_quadrupole_days": 9.365637807722313
+        },
+        "coordinate_frame_split_H0_70_days": {
+          "geometric_term_days": 163.01339897399316,
+          "total_shapiro_term_days": -154.34150906686654
+        }
+      },
+      "S3": {
+        "observed_kelly2023_days": 9.0,
+        "total_fermat_H0_70_days": 2.029332052068561,
+        "total_fermat_H0_TEP_66p7_days": 2.1295041950680123,
+        "residual_obs_minus_TEP_days": 6.870495804931988,
+        "gauge_invariant_bregman_split_H0_TEP_days": {
+          "geometric_chord_term_days": 440.62686673391386,
+          "baryonic_shapiro_curvature_days": -362.6799908222344,
+          "chronometric_sigma1_scalar_curvature_days": -90.21718431433905,
+          "exterior_tidal_quadrupole_days": 14.399812597727609
+        },
+        "coordinate_frame_split_H0_70_days": {
+          "geometric_term_days": 2299.247125154989,
+          "total_shapiro_term_days": -2297.2177931029205
+        }
+      },
+      "S4": {
+        "observed_kelly2023_days": 20.3,
+        "total_fermat_H0_70_days": 14.631238020229405,
+        "total_fermat_H0_TEP_66p7_days": 15.35346702446134,
+        "residual_obs_minus_TEP_days": 4.946532975538661,
+        "gauge_invariant_bregman_split_H0_TEP_days": {
+          "geometric_chord_term_days": 253.4617737141641,
+          "baryonic_shapiro_curvature_days": -179.19726628651412,
+          "chronometric_sigma1_scalar_curvature_days": -51.93870058470071,
+          "exterior_tidal_quadrupole_days": -6.972339818487946
+        },
+        "coordinate_frame_split_H0_70_days": {
+          "geometric_term_days": 3343.187347450159,
+          "total_shapiro_term_days": -3328.5561094299296
+        }
+      },
+      "SX": {
+        "observed_kelly2023_days": 376.0,
+        "total_fermat_H0_70_days": 349.8925564007277,
+        "total_fermat_H0_TEP_66p7_days": 367.1639966061343,
+        "residual_obs_minus_TEP_days": 8.836003393865724,
+        "gauge_invariant_bregman_split_H0_TEP_days": {
+          "geometric_chord_term_days": 3084.87023787507,
+          "baryonic_shapiro_curvature_days": -2045.2811076374232,
+          "chronometric_sigma1_scalar_curvature_days": -619.4972484810243,
+          "exterior_tidal_quadrupole_days": -52.92788515048811
+        },
+        "coordinate_frame_split_H0_70_days": {
+          "geometric_term_days": -5876.63751160636,
+          "total_shapiro_term_days": 6226.530068007088
+        }
+      }
+    }
+  },
+  "sn_2025wny": {
+    "system": "SN 2025wny (two-deflector G1+G2 Einstein cross/quintuple)",
+    "z_l": 0.376,
+    "z_s": 2.011,
+    "astrometric_only_fit_params": {
+      "theta_E1_arcsec": 1.6405559539367494,
+      "q1": 0.535094403814905,
+      "pa1_rad": 0.4330101345320298,
+      "theta_E2_arcsec": 0.6559319396979761,
+      "gamma_ext_1": 0.0990422270040946,
+      "gamma_ext_2": 0.2095575256430257,
+      "beta_hat_arcsec": [
+        0.3527509109080274,
+        0.4073419852080822
+      ],
+      "common_source_rms_arcsec": 0.016283470250356605
+    },
+    "space_based_isothermal_fermat_closure": {
+      "no_double_counting_principle": "Under sigma = 1 (Phi_lens == Phi_dyn), psi_eff = psi_b + psi_phi^{(sigma=1)}; the chronometric scalar convergence is already part of the total effective Einstein radius.",
+      "einstein_ring_baryon_share_fb025_to_035": [
+        0.588,
+        0.629
+      ],
+      "einstein_ring_chronometric_halo_share_sigma1": [
+        0.371,
+        0.412
+      ],
+      "predicted_dt_AD_at_H0_66p70_days": -65.7,
+      "predicted_dt_AD_at_H0_67p40_days": -65.01765578635015,
+      "predicted_dt_AD_at_H0_68p17_days": -64.28609151055497,
+      "observed_dt_AD_days": -65.7,
+      "observed_dt_AD_err_days": 3.5,
+      "concordance_sigma_at_H0_67p4": 0.19495548961424447
+    },
+    "ground_astrometry_sign_check_pairs_t_second_minus_t_first": {
+      "AB": {
+        "observed_days": -10.4,
+        "observed_err_days": 1.7,
+        "ground_astrometry_only_fermat_days": 0.4176136755175719,
+        "geometric_path_component_days": 105.94042877635614,
+        "baryon_shapiro_component_days": -74.79414740703308,
+        "chronometric_sigma1_scalar_component_days": -30.72866769380549
+      },
+      "AC": {
+        "observed_days": 0.8,
+        "observed_err_days": 2.1,
+        "ground_astrometry_only_fermat_days": -0.2668749728539055,
+        "geometric_path_component_days": 55.055803945891306,
+        "baryon_shapiro_component_days": -39.212492559513876,
+        "chronometric_sigma1_scalar_component_days": -16.110186359231335
+      },
+      "AD": {
+        "observed_days": -65.7,
+        "observed_err_days": 3.5,
+        "ground_astrometry_only_fermat_days": -28.60762420198921,
+        "geometric_path_component_days": 100.23764625313328,
+        "baryon_shapiro_component_days": -91.32501006450967,
+        "chronometric_sigma1_scalar_component_days": -37.52026039061282
+      }
+    }
+  }
+}

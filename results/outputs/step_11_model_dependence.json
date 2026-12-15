@@ -358,7 +358,7 @@
     "sensitivity_exploration": "block_bootstrap_wilcoxon"
   },
   "permutation_test_wilcoxon": {
-    "description": "Exact family-sign-flip test for the Wilcoxon statistic. Enumerates all method-family sign assignments; exact under sharp null; no superpopulation assumption. More rigorous than bootstrap for tiny samples.",
+    "description": "Exact family-sign-flip test for the Wilcoxon statistic. Enumerates all block flips of the signed residuals; exact when the joint null distribution is invariant to those flips.",
     "all_models": {
       "p_value_one_sided": 0.03125,
       "n_permutations": 32,
@@ -372,7 +372,7 @@
         "WSLAP+"
       ],
       "observed_statistic": 36.0,
-      "description": "Exact family-sign-flip test: enumerates all method-family sign assignments. Exact under sharp null; no superpopulation assumption."
+      "description": "Exact family-sign-flip test: enumerates block flips of the signed residuals. Exact under joint invariance to method-family block flips."
     },
     "delay_blind": {
       "p_value_one_sided": 0.03125,
@@ -387,7 +387,7 @@
         "WSLAP+"
       ],
       "observed_statistic": 28.0,
-      "description": "Exact family-sign-flip test: enumerates all method-family sign assignments. Exact under sharp null; no superpopulation assumption."
+      "description": "Exact family-sign-flip test: enumerates block flips of the signed residuals. Exact under joint invariance to method-family block flips."
     },
     "strictly_blind": {
       "p_value_one_sided": 0.09375,
@@ -402,7 +402,7 @@
         "WSLAP+"
       ],
       "observed_statistic": 24.0,
-      "description": "Exact family-sign-flip test: enumerates all method-family sign assignments. Exact under sharp null; no superpopulation assumption."
+      "description": "Exact family-sign-flip test: enumerates block flips of the signed residuals. Exact under joint invariance to method-family block flips."
     }
   },
   "block_bootstrap_wilcoxon": {
@@ -566,5 +566,5 @@
     "n_cases_tep_better": 8,
     "n_cases_total": 8
   },
-  "figure": "/Users/matthewsmawfield/Library/CloudStorage/Dropbox/www/Temporal Equivalence Principle/TEP-LENS/results/figures/step_11_model_dependence.png"
+  "figure": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LENS/results/figures/step_11_model_dependence.png"
 }

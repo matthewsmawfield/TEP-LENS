@@ -1,0 +1,507 @@
+{
+ "step": "36c",
+ "channel": "action-derived canonical sigma=1 reciprocal light-cone temporal refraction (channel U; 2x canonical, 1x sigma=0 diagnostic)",
+ "inputs": {
+  "z_lens_common": 0.376,
+  "z_source": 2.011,
+  "theta_E_arcsec": [
+   1.6,
+   0.75
+  ],
+  "sigma_kms_derived": [
+   278.1488679386941,
+   190.43551164318527
+  ],
+  "D_l_Mpc": 1094.547537341023,
+  "D_s_Mpc": 1768.028544414278,
+  "D_ls_Mpc": 1267.8301347891545,
+  "image_positions_arcsec": {
+   "A": [
+    -1.05,
+    1.29
+   ],
+   "B": [
+    -1.81,
+    -0.87
+   ],
+   "C": [
+    0.18,
+    -1.73
+   ],
+   "D": [
+    2.73,
+    1.09
+   ],
+   "E": [
+    1.14,
+    2.19
+   ],
+   "G1": [
+    0.04,
+    -0.1
+   ],
+   "G2": [
+    1.06,
+    2.08
+   ]
+  },
+  "sources": [
+   "arXiv:2608.28430 (fiducial isothermal, theta_E, M_E)",
+   "arXiv:2605.11090 (Witt-Wynne geometry, image/lens centroids)"
+  ],
+  "g_t_m_s2": 3.3114205785895675e-10,
+  "k_two_branch": 16.03,
+  "fb_brackets": [
+   0.16,
+   0.25,
+   0.35,
+   1.0
+  ],
+  "finite_halo_model": "virially truncated isothermal sphere; SIS inside Rvir, continuous finite-mass Keplerian exterior",
+  "Delta_vir_fiducial": 200.0,
+  "Rvir_fiducial_Mpc": [
+   0.4734170300034367,
+   0.32412648304997793
+  ],
+  "Mvir_fiducial_Msun": [
+   17031552751410.139,
+   5465956424581.938
+  ],
+  "hmax_fiducial_Mpc": 2.0
+ },
+ "measured_reference": {
+  "dt_AD_days": -65.7,
+  "sigma_dt_AD": 3.5,
+  "sigma_model_days": 6.8
+ },
+ "per_image": {
+  "A": {
+   "fb_0.16": {
+    "b_G1_kpc": 9.373476852699653,
+    "b_G2_kpc": 11.955805945101426,
+    "u_midplane": 4.251480632401627e-06,
+    "y_midplane": 0.5374606368183409,
+    "g_midplane_m_s2": 6.231973790491584e-10,
+    "q_midplane": 0.30111421452341,
+    "dt_U_1x_days": 7978.562816814301,
+    "dt_U_2x_days": 15957.125633628602
+   },
+   "fb_0.25": {
+    "b_G1_kpc": 9.373476852699653,
+    "b_G2_kpc": 11.955805945101426,
+    "u_midplane": 5.31216778125617e-06,
+    "y_midplane": 0.42922047714504685,
+    "g_midplane_m_s2": 6.231973790491584e-10,
+    "q_midplane": 0.47049096019282804,
+    "dt_U_1x_days": 9971.500522448,
+    "dt_U_2x_days": 19943.001044896
+   },
+   "fb_0.35": {
+    "b_G1_kpc": 9.373476852699653,
+    "b_G2_kpc": 11.955805945101426,
+    "u_midplane": 6.283083645085334e-06,
+    "y_midplane": 0.3621831349402622,
+    "g_midplane_m_s2": 6.231973790491584e-10,
+    "q_midplane": 0.6586873442699592,
+    "dt_U_1x_days": 11796.595109715,
+    "dt_U_2x_days": 23593.19021943
+   },
+   "fb_1.0": {
+    "b_G1_kpc": 9.373476852699653,
+    "b_G2_kpc": 11.955805945101426,
+    "u_midplane": 1.0602738458235692e-05,
+    "y_midplane": 0.21278734123151935,
+    "g_midplane_m_s2": 6.231973790491584e-10,
+    "q_midplane": 1.8819638407713122,
+    "dt_U_1x_days": 19926.042696363493,
+    "dt_U_2x_days": 39852.085392726985
+   }
+  },
+  "B": {
+   "fb_0.16": {
+    "b_G1_kpc": 10.63344287575475,
+    "b_G2_kpc": 21.84029532912754,
+    "u_midplane": 4.181843499951684e-06,
+    "y_midplane": 0.5611195890782442,
+    "g_midplane_m_s2": 5.720875438678209e-10,
+    "q_midplane": 0.2764191525856809,
+    "dt_U_1x_days": 7970.970561177259,
+    "dt_U_2x_days": 15941.941122354518
+   },
+   "fb_0.25": {
+    "b_G1_kpc": 10.63344287575475,
+    "b_G2_kpc": 21.84029532912754,
+    "u_midplane": 5.225253483514226e-06,
+    "y_midplane": 0.4481464157167825,
+    "g_midplane_m_s2": 5.720875438678209e-10,
+    "q_midplane": 0.4319049259151264,
+    "dt_U_1x_days": 9962.019941645785,
+    "dt_U_2x_days": 19924.03988329157
+   },
+   "fb_0.35": {
+    "b_G1_kpc": 10.63344287575475,
+    "b_G2_kpc": 21.84029532912754,
+    "u_midplane": 6.180387415929466e-06,
+    "y_midplane": 0.3781773413514454,
+    "g_midplane_m_s2": 5.720875438678209e-10,
+    "q_midplane": 0.604666896281177,
+    "dt_U_1x_days": 11785.38803148979,
+    "dt_U_2x_days": 23570.77606297958
+   },
+   "fb_1.0": {
+    "b_G1_kpc": 10.63344287575475,
+    "b_G2_kpc": 21.84029532912754,
+    "u_midplane": 1.0430201296431984e-05,
+    "y_midplane": 0.22224547179952486,
+    "g_midplane_m_s2": 5.720875438678209e-10,
+    "q_midplane": 1.7276197036605057,
+    "dt_U_1x_days": 19907.1772241124,
+    "dt_U_2x_days": 39814.3544482248
+   }
+  },
+  "C": {
+   "fb_0.16": {
+    "b_G1_kpc": 8.681467002286025,
+    "b_G2_kpc": 20.75010690486542,
+    "u_midplane": 4.2155645904867835e-06,
+    "y_midplane": 0.5119827047887111,
+    "g_midplane_m_s2": 6.862915745245183e-10,
+    "q_midplane": 0.33159983553249783,
+    "dt_U_1x_days": 7973.862655513684,
+    "dt_U_2x_days": 15947.725311027369
+   },
+   "fb_0.25": {
+    "b_G1_kpc": 8.681467002286025,
+    "b_G2_kpc": 20.75010690486542,
+    "u_midplane": 5.267331820973376e-06,
+    "y_midplane": 0.40883956939452437,
+    "g_midplane_m_s2": 6.862915745245183e-10,
+    "q_midplane": 0.5181247430195278,
+    "dt_U_1x_days": 9965.630981121742,
+    "dt_U_2x_days": 19931.261962243483
+   },
+   "fb_0.35": {
+    "b_G1_kpc": 8.681467002286025,
+    "b_G2_kpc": 20.75010690486542,
+    "u_midplane": 6.230096673024607e-06,
+    "y_midplane": 0.34495945269097644,
+    "g_midplane_m_s2": 6.862915745245183e-10,
+    "q_midplane": 0.7253746402273388,
+    "dt_U_1x_days": 11789.656278126331,
+    "dt_U_2x_days": 23579.312556252662
+   },
+   "fb_1.0": {
+    "b_G1_kpc": 8.681467002286025,
+    "b_G2_kpc": 20.75010690486542,
+    "u_midplane": 1.0513646105795507e-05,
+    "y_midplane": 0.20260256214900166,
+    "g_midplane_m_s2": 6.862915745245183e-10,
+    "q_midplane": 2.0724989720781113,
+    "dt_U_1x_days": 19914.359307628336,
+    "dt_U_2x_days": 39828.71861525667
+   }
+  },
+  "D": {
+   "fb_0.16": {
+    "b_G1_kpc": 15.608916951020554,
+    "b_G2_kpc": 10.302024152502543,
+    "u_midplane": 4.182651654894593e-06,
+    "y_midplane": 0.6064434256595016,
+    "g_midplane_m_s2": 4.902591682435449e-10,
+    "q_midplane": 0.2368816194057045,
+    "dt_U_1x_days": 7971.88934413261,
+    "dt_U_2x_days": 15943.77868826522
+   },
+   "fb_0.25": {
+    "b_G1_kpc": 15.608916951020554,
+    "b_G2_kpc": 10.302024152502543,
+    "u_midplane": 5.2262735620385305e-06,
+    "y_midplane": 0.48440339770187274,
+    "g_midplane_m_s2": 4.902591682435449e-10,
+    "q_midplane": 0.3701275303214133,
+    "dt_U_1x_days": 9963.167743309581,
+    "dt_U_2x_days": 19926.335486619162
+   },
+   "fb_0.35": {
+    "b_G1_kpc": 15.608916951020554,
+    "b_G2_kpc": 10.302024152502543,
+    "u_midplane": 6.181604950221774e-06,
+    "y_midplane": 0.4088181522255798,
+    "g_midplane_m_s2": 4.902591682435449e-10,
+    "q_midplane": 0.5181785424499786,
+    "dt_U_1x_days": 11786.745394948432,
+    "dt_U_2x_days": 23573.490789896863
+   },
+   "fb_1.0": {
+    "b_G1_kpc": 15.608916951020554,
+    "b_G2_kpc": 10.302024152502543,
+    "u_midplane": 1.0432335995292879e-05,
+    "y_midplane": 0.24036568268911943,
+    "g_midplane_m_s2": 4.902591682435449e-10,
+    "q_midplane": 1.4805101212856533,
+    "dt_U_1x_days": 19909.466060688414,
+    "dt_U_2x_days": 39818.93212137683
+   }
+  },
+  "E": {
+   "fb_0.16": {
+    "b_G1_kpc": 13.481162388056395,
+    "b_G2_kpc": 0.7217642369740163,
+    "u_midplane": 4.342203679473556e-06,
+    "y_midplane": 0.22075462626172854,
+    "g_midplane_m_s2": 3.6232283564155107e-09,
+    "q_midplane": 1.750658133777136,
+    "dt_U_1x_days": 7978.6623545850125,
+    "dt_U_2x_days": 15957.324709170025
+   },
+   "fb_0.25": {
+    "b_G1_kpc": 13.481162388056395,
+    "b_G2_kpc": 0.7217642369740163,
+    "u_midplane": 5.425272849211041e-06,
+    "y_midplane": 0.17589475204948893,
+    "g_midplane_m_s2": 3.6232283564155107e-09,
+    "q_midplane": 2.7354033340267754,
+    "dt_U_1x_days": 9971.623067828908,
+    "dt_U_2x_days": 19943.246135657817
+   },
+   "fb_0.35": {
+    "b_G1_kpc": 13.481162388056395,
+    "b_G2_kpc": 0.7217642369740163,
+    "u_midplane": 6.416591696108974e-06,
+    "y_midplane": 0.14811958651094154,
+    "g_midplane_m_s2": 3.6232283564155107e-09,
+    "q_midplane": 3.8295646676374853,
+    "dt_U_1x_days": 11796.738099816355,
+    "dt_U_2x_days": 23593.47619963271
+   },
+   "fb_1.0": {
+    "b_G1_kpc": 13.481162388056395,
+    "b_G2_kpc": 0.7217642369740163,
+    "u_midplane": 1.082607667812403e-05,
+    "y_midplane": 0.08627393886729476,
+    "g_midplane_m_s2": 3.6232283564155107e-09,
+    "q_midplane": 10.941613336107102,
+    "dt_U_1x_days": 19926.26976888626,
+    "dt_U_2x_days": 39852.53953777252
+   }
+  }
+ },
+ "differential_delays_dt_i_minus_dt_j_days": {
+  "fb_0.16_1x": {
+   "A-B": 7.592255637042399,
+   "A-C": 4.700161300616855,
+   "A-D": 6.673472681691237,
+   "A-E": -0.09953777071132208,
+   "B-C": -2.8920943364255436,
+   "B-D": -0.918782955351162,
+   "B-E": -7.691793407753721,
+   "C-D": 1.9733113810743816,
+   "C-E": -4.7996990713281775,
+   "D-E": -6.773010452402559
+  },
+  "fb_0.16_2x": {
+   "A-B": 15.184511274084798,
+   "A-C": 9.40032260123371,
+   "A-D": 13.346945363382474,
+   "A-E": -0.19907554142264416,
+   "B-C": -5.784188672851087,
+   "B-D": -1.837565910702324,
+   "B-E": -15.383586815507442,
+   "C-D": 3.9466227621487633,
+   "C-E": -9.599398142656355,
+   "D-E": -13.546020904805118
+  },
+  "fb_0.25_1x": {
+   "A-B": 9.480580802213808,
+   "A-C": 5.869541326257604,
+   "A-D": 8.332779138418118,
+   "A-E": -0.1225453809092869,
+   "B-C": -3.611039475956204,
+   "B-D": -1.1478016637956898,
+   "B-E": -9.603126183123095,
+   "C-D": 2.4632378121605143,
+   "C-E": -5.992086707166891,
+   "D-E": -8.455324519327405
+  },
+  "fb_0.25_2x": {
+   "A-B": 18.961161604427616,
+   "A-C": 11.739082652515208,
+   "A-D": 16.665558276836236,
+   "A-E": -0.2450907618185738,
+   "B-C": -7.222078951912408,
+   "B-D": -2.2956033275913796,
+   "B-E": -19.20625236624619,
+   "C-D": 4.926475624321029,
+   "C-E": -11.984173414333782,
+   "D-E": -16.91064903865481
+  },
+  "fb_0.35_1x": {
+   "A-B": 11.207078225208534,
+   "A-C": 6.9388315886681085,
+   "A-D": 9.849714766567558,
+   "A-E": -0.14299010135619028,
+   "B-C": -4.268246636540425,
+   "B-D": -1.3573634586409753,
+   "B-E": -11.350068326564724,
+   "C-D": 2.91088317789945,
+   "C-E": -7.081821690024299,
+   "D-E": -9.992704867923749
+  },
+  "fb_0.35_2x": {
+   "A-B": 22.414156450417067,
+   "A-C": 13.877663177336217,
+   "A-D": 19.699429533135117,
+   "A-E": -0.28598020271238056,
+   "B-C": -8.53649327308085,
+   "B-D": -2.7147269172819506,
+   "B-E": -22.700136653129448,
+   "C-D": 5.8217663557989,
+   "C-E": -14.163643380048597,
+   "D-E": -19.985409735847497
+  },
+  "fb_1.0_1x": {
+   "A-B": 18.865472251090978,
+   "A-C": 11.683388735156768,
+   "A-D": 16.57663567507916,
+   "A-E": -0.2270725227681396,
+   "B-C": -7.18208351593421,
+   "B-D": -2.2888365760118177,
+   "B-E": -19.092544773859117,
+   "C-D": 4.893246939922392,
+   "C-E": -11.910461257924908,
+   "D-E": -16.8037081978473
+  },
+  "fb_1.0_2x": {
+   "A-B": 37.730944502181956,
+   "A-C": 23.366777470313536,
+   "A-D": 33.15327135015832,
+   "A-E": -0.4541450455362792,
+   "B-C": -14.36416703186842,
+   "B-D": -4.577673152023635,
+   "B-E": -38.185089547718235,
+   "C-D": 9.786493879844784,
+   "C-E": -23.820922515849816,
+   "D-E": -33.6074163956946
+  }
+ },
+ "hmax_convergence_truncated_1x_fb035": {
+  "hmax_0.5_Mpc": {
+   "dt_A_minus_dt_D_1x_days": 8.809868959461255,
+   "dt_D_minus_dt_A_1x_days": -8.809868959461255,
+   "dt_A": 2243.744340449568,
+   "dt_D": 2234.9344714901067
+  },
+  "hmax_1.0_Mpc": {
+   "dt_A_minus_dt_D_1x_days": 9.502778664365906,
+   "dt_D_minus_dt_A_1x_days": -9.502778664365906,
+   "dt_A": 5426.6236273208015,
+   "dt_D": 5417.120848656436
+  },
+  "hmax_2.0_Mpc": {
+   "dt_A_minus_dt_D_1x_days": 9.849714766567558,
+   "dt_D_minus_dt_A_1x_days": -9.849714766567558,
+   "dt_A": 11796.595109715,
+   "dt_D": 11786.745394948432
+  },
+  "hmax_4.0_Mpc": {
+   "dt_A_minus_dt_D_1x_days": 10.023232551357069,
+   "dt_D_minus_dt_A_1x_days": -10.023232551357069,
+   "dt_A": 24540.31131370633,
+   "dt_D": 24530.288081154973
+  }
+ },
+ "virial_overdensity_scan_1x_fb035": {
+  "Delta_100": {
+   "Rvir_G1_Mpc": 0.6695127844892507,
+   "Rvir_G2_Mpc": 0.4583840682535718,
+   "Mvir_G1_Msun": 24086252889317.02,
+   "Mvir_G2_Msun": 7730029706984.126,
+   "dt_A_minus_dt_D_1x_fb035_days": 9.869189948085477
+  },
+  "Delta_200": {
+   "Rvir_G1_Mpc": 0.4734170300034367,
+   "Rvir_G2_Mpc": 0.32412648304997793,
+   "Mvir_G1_Msun": 17031552751410.139,
+   "Mvir_G2_Msun": 5465956424581.938,
+   "dt_A_minus_dt_D_1x_fb035_days": 9.849714766567558
+  },
+  "Delta_500": {
+   "Rvir_G1_Mpc": 0.29941521958462625,
+   "Rvir_G2_Mpc": 0.20499558728357797,
+   "Mvir_G1_Msun": 10771699756752.713,
+   "Mvir_G2_Msun": 3456974378581.8574,
+   "dt_A_minus_dt_D_1x_fb035_days": 9.783007320769684
+  }
+ },
+ "virial_radius_scale_scan_1x_fb035": {
+  "scale_0.75": {
+   "Rvir_G1_Mpc": 0.35506277250257756,
+   "Rvir_G2_Mpc": 0.24309486228748342,
+   "dt_A_minus_dt_D_1x_fb035_days": 9.813471155483057
+  },
+  "scale_1": {
+   "Rvir_G1_Mpc": 0.4734170300034367,
+   "Rvir_G2_Mpc": 0.32412648304997793,
+   "dt_A_minus_dt_D_1x_fb035_days": 9.849714766567558
+  },
+  "scale_1.25": {
+   "Rvir_G1_Mpc": 0.5917712875042959,
+   "Rvir_G2_Mpc": 0.40515810381247236,
+   "dt_A_minus_dt_D_1x_fb035_days": 9.865235338216735
+  }
+ },
+ "hmax_convergence_untruncated_sis_control_1x_fb035": {
+  "hmax_0.25_Mpc": {
+   "dt_A_minus_dt_D_1x_days": 7.9753455095464005,
+   "dt_D_minus_dt_A_1x_days": -7.9753455095464005,
+   "dt_A": 797.9446697314914,
+   "dt_D": 789.969324221945
+  },
+  "hmax_0.5_Mpc": {
+   "dt_A_minus_dt_D_1x_days": 8.780580740825371,
+   "dt_D_minus_dt_A_1x_days": -8.780580740825371,
+   "dt_A": 2282.6431554979185,
+   "dt_D": 2273.862574757093
+  },
+  "hmax_1.0_Mpc": {
+   "dt_A_minus_dt_D_1x_days": 9.351523123980769,
+   "dt_D_minus_dt_A_1x_days": -9.351523123980769,
+   "dt_A": 6486.021672592691,
+   "dt_D": 6476.67014946871
+  },
+  "hmax_2.0_Mpc": {
+   "dt_A_minus_dt_D_1x_days": 9.755657689427608,
+   "dt_D_minus_dt_A_1x_days": -9.755657689427608,
+   "dt_A": 18380.824043815173,
+   "dt_D": 18371.068386125746
+  }
+ },
+ "comparison": {
+  "proxy_prediction_p16_p84_days": [
+   2.3,
+   7.1
+  ],
+  "proxy_median_days": 4.37,
+  "sigma_model_on_AD_days": 6.8
+ },
+ "headline_AD_loop": {
+  "note": "Raw coordinate scalar potential difference dt_A - dt_D at supplied image positions (canonical sigma=1 is 2x; 1x is the excluded sigma=0 diagnostic). In the complete Fermat arrival-time functional (step_68_full_fermat_delay_closure.py), this coordinate scalar curvature is already incorporated into psi_eff = psi_b + psi_phi^{(sigma=1)} and cancels against the geometric Fermat chord (1/2)|theta - beta_hat|^2 to predict dt_AD = -65.02 d at H0 = 67.4 (-64.29 d at H0 = 68.17) vs observed -65.7 +/- 3.5 d (0.19 sigma) without double-counting.",
+  "dt_A_minus_dt_D_days_sigma1_2x_fb025": 16.665558276836236,
+  "dt_A_minus_dt_D_days_sigma1_2x_fb035": 19.699429533135117,
+  "dt_A_minus_dt_D_days_sigma1_2x_fb016": 13.346945363382474,
+  "dt_A_minus_dt_D_days_1x_fb025": 8.332779138418118,
+  "dt_A_minus_dt_D_days_1x_fb035": 9.849714766567558,
+  "dt_A_minus_dt_D_days_2x_fb035": 19.699429533135117,
+  "dt_A_minus_dt_D_days_1x_fb016": 6.673472681691237,
+  "dt_A_minus_dt_D_days_1x_fb100": 16.57663567507916,
+  "full_fermat_closure_dt_AD_at_H0_67p4_days": -65.01765578635015,
+  "H0_GR_fiducial_isothermal": 66.7,
+  "H0_corrected_1x_fb035": 78.46316239360556,
+  "H0_corrected_1x_fb025": 76.38839626855096
+ },
+ "notes": [
+  "The primary per-image and differential delays use finite virially truncated isothermal halos. At Delta_vir=200 the overdensity calculation gives Rvir=(0.473,0.324) Mpc and Mvir=(1.70e13,5.47e12) Msun for (G1,G2); the exterior acceleration is continuous and falls as r^-2 with fixed enclosed mass. The A-D differential at hmax=2 Mpc changes by only +0.17 d when hmax is doubled to 4 Mpc, and by less than 0.1 d under a +/-25% rescaling of the fiducial virial radii, so the finite-halo forward solve is converged at the precision relevant to the present 6.8 d model error. The old untruncated-SIS hmax scan is retained only as a control because its infinite-mass logarithmic tail is not a physical outer-halo model.",
+  "External shear gamma_ext ~ 0.1-0.15 perturbs image positions (already used as inputs); its far-field contribution to u is common-mode and cancels in differences.",
+  "dt_U_2x applies the dynamical force normalization a_phi = 2 beta_A^2 y g_N as the conservative upper bracket (Step 064 convention)."
+ ]
+}

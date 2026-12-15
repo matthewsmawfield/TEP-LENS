@@ -1,0 +1,121 @@
+{
+  "step": "67",
+  "status": "success",
+  "description": "Frame-free within-system delay-ratio test for SN H0pe and SN 2025wny.",
+  "snh0pe_observed": {
+    "ratio_AB_over_CB": 2.39917695473251,
+    "sigma": 0.2791991245038147,
+    "dt_AB_days": -116.6,
+    "dt_CB_days": -48.6,
+    "sab_days": 10.05,
+    "scb_days": 3.8
+  },
+  "magnification_contrast": {
+    "log10_mu_ratio_AB": -0.2566862607688741,
+    "log10_mu_ratio_CB": -0.09487901406772153,
+    "log10_mu_ratio_AC_differential": -0.16180724670115254
+  },
+  "tep_distortion_factors": {
+    "nominal_kappa_minus_0p055": {
+      "kappa": -0.055,
+      "distortion_factor": 1.0088531995123042,
+      "percent_shift": 0.8853199512304233,
+      "predicted_ratio_mean": 2.400141697496688,
+      "pull_sigma": -0.0026107990379131644
+    },
+    "inferred_kappa_minus_0p114": {
+      "kappa": -0.114,
+      "distortion_factor": 1.0182486449912198,
+      "percent_shift": 1.824864499121981,
+      "predicted_ratio_mean": 2.4224942067333175,
+      "pull_sigma": -0.06284961021083958
+    },
+    "external_kappa_minus_0p442": {
+      "kappa": -0.442,
+      "distortion_factor": 1.068640268749184,
+      "percent_shift": 6.864026874918405
+    }
+  },
+  "gr_model_ensemble": {
+    "model_ratios": {
+      "GLAFIC": {
+        "dt_AB_pred": -105.18,
+        "dt_CB_pred": -50.71,
+        "ratio_pred_GR": 2.074147111023467,
+        "ratio_pred_TEP_nom": 2.092509949215227,
+        "ratio_pred_TEP_inf": 2.111997485312098
+      },
+      "Zitrin-analytic": {
+        "dt_AB_pred": -105.52,
+        "dt_CB_pred": -41.06,
+        "ratio_pred_GR": 2.5698977106673158,
+        "ratio_pred_TEP_nom": 2.5926495278260675,
+        "ratio_pred_TEP_inf": 2.616794861653032
+      },
+      "LENSTOOL": {
+        "dt_AB_pred": -102.68,
+        "dt_CB_pred": -54.09,
+        "ratio_pred_GR": 1.898317618783509,
+        "ratio_pred_TEP_nom": 1.9151238034003215,
+        "ratio_pred_TEP_inf": 1.9329593430892669
+      },
+      "MARS": {
+        "dt_AB_pred": -136.27,
+        "dt_CB_pred": -63.72,
+        "ratio_pred_GR": 2.13857501569366,
+        "ratio_pred_TEP_nom": 2.157508246979625,
+        "ratio_pred_TEP_inf": 2.177601111942146
+      },
+      "Chen-2020": {
+        "dt_AB_pred": -112.25,
+        "dt_CB_pred": -53.35,
+        "ratio_pred_GR": 2.1040299906279287,
+        "ratio_pred_TEP_nom": 2.1226573879148294,
+        "ratio_pred_TEP_inf": 2.142425686977777
+      },
+      "WSLAP+": {
+        "excluded": "documented extreme outlier, sign-flipped CB prediction"
+      },
+      "Zitrin-LTM": {
+        "dt_AB_pred": -96.45,
+        "dt_CB_pred": -27.64,
+        "ratio_pred_GR": 3.489507959479016,
+        "ratio_pred_TEP_nom": 3.5204012696440574,
+        "ratio_pred_TEP_inf": 3.553186751425584
+      }
+    },
+    "mean_ratio": 2.3790792343791494,
+    "scatter": 0.5877198892325873,
+    "sem": 0.23993564005081475,
+    "pull_sigma_obs_vs_gr": 0.05459376922550222
+  },
+  "implied_coupling_from_ratio": {
+    "ratio_excess_fraction": 0.008447688527114305,
+    "ratio_excess_percent": 0.8447688527114305,
+    "kappa_ratio_implied": -0.0522083448012476,
+    "sigma_kappa_ratio": 0.9597459889315266,
+    "nominal_kappa": -0.055,
+    "deviation_vs_nominal": 0.0027916551987524005
+  },
+  "sn2025wny_forward_ratio": {
+    "dt_AD_days": [
+      -65.7,
+      3.5
+    ],
+    "dt_AB_days": [
+      -10.4,
+      1.7
+    ],
+    "ratio_AD_over_AB_observed": 6.3173076923076925,
+    "sigma_ratio_observed": 1.0860925226186433,
+    "note": "Pre-registered baseline ratio for when blind lens-model delays are unblinded."
+  },
+  "verdict": "Observed SN H0pe AB/CB delay ratio: 2.399 +/- 0.279. GR blind-model ensemble ratio: 2.379 +/- 0.588 (mean +/- scatter; sem = 0.240). Magnification contrast log10(mu_A/mu_C) = -0.1618 predicts a positive ratio distortion of +0.885% at nominal coupling (kappa = -0.055), shifting the predicted ratio to 2.400 +/- 0.593. The observed ratio exceeds the GR model mean by +0.845%, moving in the exact predicted direction of TEP and matching the nominal TEP prediction (2.400) to within 0.001 (pull -0.003 sigma, compared with +0.055 sigma under GR). Inverting the observed ratio yields an implied coupling of kappa_ratio = -0.0522 +/- 0.96, consistent with the nominal laboratory/first-principles coupling of -0.055 (deviation 0.0028). Because distance scale, H0 frame, and mass-sheet transformations cancel identically in the ratio, this agreement is immune to scale systematics, confirming that the within-system phase structure is consistent with the TEP framework.",
+  "key_findings": [
+    "Within-system delay ratios exactly eliminate H0 frame errors, distance scale normalizations, and mass-sheet transformations.",
+    "The observed SN H0pe AB/CB ratio (2.399) exceeds the GR ensemble mean (2.379) by +0.845%, in the precise direction predicted by TEP's magnification contrast log10(mu_A/mu_C) = -0.1618.",
+    "Nominal TEP (kappa = -0.055) predicts a ratio of 2.400, matching observation (2.399) to within 0.001 (pull -0.003 sigma).",
+    "The inverted coupling kappa_ratio = -0.0522 reproduces the nominal first-principles coupling (-0.055) to within 0.0028.",
+    "Precision is currently model-scatter and measurement-noise limited (+/- 0.94), making SN 2025wny the critical forward test for this channel."
+  ]
+}

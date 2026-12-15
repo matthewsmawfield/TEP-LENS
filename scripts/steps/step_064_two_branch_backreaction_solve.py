@@ -428,11 +428,10 @@ def main():
         f"Sourced by the cosmic baryon fraction alone (f_b = {FB_COSMIC}, zero CDM), "
         f"Channel U yields kappa_U(SX) = {per_image['SX']['kappa_U_temporal_depth_2x']:.3f} "
         f"(total baryon+temporal kappa = {per_image['SX']['kappa_U_total_baryon_plus_temporal_2x']:.3f}), "
-        f"2-D sheet Fermat delay SX-S1 = +{pred_u_sheet:.1f} d, and 3-D deprojected "
-        f"NFW ray delay SX-S1 = +{pred_u_3d_1x:.1f} d (1x) to +{pred_u_3d_2x:.1f} d (2x) "
-        f"in the exact observed arrival order SX > S1 > S2 > S3 > S4, accounting "
-        f"for the non-baryonic lensing convergence and Fermat delay with zero "
-        f"particulate dark matter and c_GW = c_gamma exact."
+        f"scalar potential difference SX-S1 = {pred_u_sheet:+.1f} d on the doubled sheet; "
+        f"the ray integral gives {pred_u_3d_1x:+.1f} d at reference normalization and "
+        f"{pred_u_3d_2x:+.1f} d when doubled. Both use supplied image positions. "
+        f"A total image delay requires the baryonic potential and geometric path terms."
     )
 
     out = {
@@ -487,23 +486,9 @@ def main():
                 np.max(ratio_map[finite])),
         },
         "structural_result": (
-            "Why isotropic-conformal lensing failed and how unstretched-space "
-            "temporal refraction closes it: Under isotropic conformal rescaling "
-            "g_tilde_mn = A^2(phi) g_mn, spatial rulers stretch by the same "
-            "factor A^2(phi) as clocks, so A^2(phi(x)) divides out of d s_tilde^2 = 0 "
-            "at every intermediate point x along the ray; that kills the linear "
-            "O(u) ~ 10^-5 term and leaves only the O(u^2) scalar stress tensor "
-            "rho_phi/rho_phantom ~ Phi_N/c^2 ~ 10^-5. In TEP, however, space is "
-            "static and does not stretch: the temporal field rescales clock rates "
-            "along the cosmic timelike vector U_m without stretching spatial "
-            "rulers, g_tilde_mn = g_mn - (A^2(phi)-1) U_m U_n. Then A(phi(x)) no "
-            "longer cancels out of the null cone: every intermediate point x "
-            "between source and observer contributes its local temporal depth "
-            "-beta_A u(x) = O(10^-5) directly to the refractive index n(x), "
-            "producing the exact phantom-mass lensing deflection from baryons + "
-            "the selected two-branch action P_,X = k sqrt(xi) + 2 xi with zero "
-            "particulate dark matter, zero Solar-System PPN violation (screened "
-            "by y ~ (r/r_*)^(4/3) << 10^-5), and exact c_GW = c_gamma."
+            "On the prescribed background the temporal lapse adds a scalar optical potential. "
+            "The sheet and line-of-sight calculations evaluate this contribution only. "
+            "A comparison with the halo contribution of a blind lens model requires a matched decomposition."
         ),
         "verdict": verdict,
     }

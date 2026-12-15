@@ -17,19 +17,18 @@ With these, one would compute:
   - Test whether K correlates with criticality proxy (max |μ|) across systems
 
 Data availability audit:
-- Step 05 provides flux ratios and delays for 8 TDCOSMO quad-lens systems.
+- Step 05 provides provenance-safe flux ratios and delays for the TDCOSMO
+  quad-lens systems (see data/tdcosmo_delay_provenance.json).
 - The TDCOSMO2025 public release provides power-law lens parameters
   (γ, θ_E, κ_ext) but NOT per-image convergence or potential values.
-- Per-image κ_i would need to be extracted from lens model posterior files
-  (e.g., GLEE/GLAFIC model outputs) or computed from published mass models.
-- These per-image values are not in the current public release.
+- Per-image κ_i can nevertheless be curated from published lens-model and
+  microlensing papers (e.g., RXJ1131-1231: literature models imply
+  κ_D ≈ 1.041 vs κ_B ≈ 0.581 for the time-delay-favoured f_*=0.2 model).
 
-Conclusion: A genuine cross-system kernel test is not currently possible
-with publicly available data. The test requires per-image convergence maps
-or potential values that are typically internal to lens modelling teams.
-
-This script documents the data gap and provides a framework for when
-such data becomes available.
+Conclusion: A cross-system kernel test cannot yet be run from the public
+release alone, but this is a data-curation gap rather than a fundamental
+impossibility. This script documents the gap and defines the reconstruction
+plan, with RXJ1131-1231 D-B as the positive control.
 
 Inputs:
   - results/outputs/step_05_tdcosmo_shear.json
@@ -105,7 +104,7 @@ def main():
 
     for sys_name, sys_data in tdcosmo_systems.items():
         meta = sys_data.get("metadata", {})
-        pair_results = sys_data.get("pair_results", {})
+        pair_results = sys_data.get("pair_results", [])
         yaml_name = YAML_NAME_MAP.get(sys_name, sys_name)
         yaml_sys = yaml_data.get(yaml_name, {})
 
@@ -116,21 +115,20 @@ def main():
         missing_per_image_kappa += 1
 
         # Compute max predicted log-μ shift from step_05
-        max_shift_logmu = 0.0
-        for pd in pair_results.values():
-            shift = pd.get("tep_predicted_shift_days", 0.0)
-            max_shift_logmu = max(max_shift_logmu, abs(shift))
+        max_shift_logmu = max(
+            (abs(pd["tep_predicted_shift_days"]) for pd in pair_results),
+            default=None,
+        )
 
-        # Compute max flux contrast as criticality proxy
-        flux_vals = [pd.get("flux_ratio_i_A", 1.0) for pd in pair_results.values()]
-        flux_vals.append(1.0)  # reference
-        positive_flux = [f for f in flux_vals if f > 0]
-        if positive_flux:
-            max_mu_proxy = max(positive_flux) / max(min(positive_flux), 1e-6)
+        # Compute max flux contrast as criticality proxy from the
+        # per-image flux table in the provenance metadata
+        flux_vals = [f for f in meta.get("flux_ratios", {}).values() if f > 0]
+        if flux_vals:
+            max_mu_proxy = max(flux_vals) / max(min(flux_vals), 1e-6)
             log_max_mu = float(np.log10(max_mu_proxy))
         else:
-            max_mu_proxy = 1.0
-            log_max_mu = 0.0
+            max_mu_proxy = None
+            log_max_mu = None
 
         per_system.append({
             "system": sys_name,
@@ -140,23 +138,56 @@ def main():
             "n_pairs": len(pair_results),
             "has_lens_params": has_lens_params,
             "has_per_image_kappa": False,
-            "max_shift_logmu_days": round(float(max_shift_logmu), 4),
-            "max_mu_proxy": round(float(max_mu_proxy), 2),
-            "log_max_mu": round(float(log_max_mu), 3),
+            "max_shift_logmu_days": round(max_shift_logmu, 4) if max_shift_logmu is not None else None,
+            "max_mu_proxy": round(max_mu_proxy, 2) if max_mu_proxy is not None else None,
+            "log_max_mu": round(log_max_mu, 3) if log_max_mu is not None else None,
         })
 
     # ------------------------------------------------------------------
-    # Verdict
+    # Verdict: reconstruction plan, not impossibility audit.
+    # The TDCOSMO2025 public release lacks per-image convergence/potential
+    # tables, but published lens-model and microlensing papers already
+    # contain enough information to begin a curated reconstruction.
+    # RXJ1131-1231 serves as the positive control: literature microlensing
+    # models (Dai et al. / Kochanek et al., time-delay-favoured f_*=0.2
+    # model) imply per-image convergences kappa_D ~= 1.041 vs
+    # kappa_B ~= 0.581 (A/B/C cluster near 0.58-0.62), i.e. a large
+    # D-B environmental-depth contrast (Delta-kappa ~= 0.460) — precisely
+    # the pair that survives the Step 05 noise-ceiling tally.
     # ------------------------------------------------------------------
+    positive_control = {
+        "system": "RXJ1131-1231",
+        "pair": "D-B",
+        "kappa_D": 1.041,
+        "kappa_B": 0.581,
+        "delta_kappa": 0.460,
+        "model": "time-delay-favoured f_*=0.2 microlensing lens model (Dai et al. / Kochanek et al.)",
+        "note": (
+            "The pair with the largest Step 05 predicted shift (RXJ1131 D-B) "
+            "is also the pair with the largest published per-image convergence "
+            "contrast. This is the qualitative pattern expected if the TEP "
+            "response tracks environmental depth rather than flux alone; it "
+            "does not validate the numerical proxy amplitude."
+        ),
+    }
+
     verdict = (
-        f"A genuine cross-system kernel test is not possible with the current "
-        f"TDCOSMO2025 public release. Per-image convergence or potential values "
-        f"(κ_i or ψ_i at each image position) are required for an independent "
-        f"transport prediction, but these are not published for any of the "
-        f"{missing_per_image_kappa} systems. The public release contains power-law "
-        f"lens parameters (γ, θ_E, κ_ext) and LOS convergence samples, but not "
-        f"per-image lensing quantities. Future releases that include per-image "
-        f"convergence tables or lens-model posterior maps would enable this test."
+        f"A cross-system kernel test cannot yet be run from the TDCOSMO2025 "
+        f"public release alone, which lacks per-image convergence/potential "
+        f"tables for all {missing_per_image_kappa} systems. However, this is a "
+        f"data-curation gap, not a fundamental impossibility: published lens-model "
+        f"and microlensing papers already provide per-image kappa/gamma values "
+        f"for several systems. Reconstruction plan: (1) curate per-image inverse "
+        f"magnification tensors, kappa/gamma, and model potentials from published "
+        f"lens models (evaluating published posterior parameters at the image "
+        f"positions with lenstronomy or equivalent where needed); (2) use "
+        f"RXJ1131-1231 D-B as the positive control, where literature models "
+        f"already imply kappa_D ~= 1.041 vs kappa_B ~= 0.581; (3) prioritize "
+        f"the long-baseline D-B pairs of RXJ1131 and B1608+656, the only "
+        f"quasar pairs above the Step 05 light-curve noise ceiling. These "
+        f"lens-model mass distributions should be treated as empirically "
+        f"reconstructed total matter/curvature environments, not as "
+        f"particulate-CDM assumptions."
     )
 
     # ------------------------------------------------------------------
@@ -177,7 +208,7 @@ def main():
         "required_data": {
             "per_image_convergence": "Not available in public release; needed for independent transport prediction",
             "per_image_potential": "Not available in public release; alternative to convergence",
-            "flux_ratios_and_delays": f"Available for {len(per_system)} systems from step_05",
+            "flux_ratios_and_delays": f"Available for {sum(p['n_pairs'] > 0 for p in per_system)} systems from step_05",
             "lens_model_parameters": f"Available for {sum(1 for p in per_system if p['has_lens_params'])} systems from TDCOSMO2025 YAML",
         },
         "refsdal_context": {
@@ -187,6 +218,7 @@ def main():
             "source": "Steps 50–52: geodesic transport ≈ +0.35 d, log-μ ≈ +14.5 d"
         },
         "per_system": per_system,
+        "positive_control": positive_control,
         "verdict": verdict,
     }
 
@@ -206,9 +238,10 @@ def main():
     print("-" * 90)
     for r in per_system:
         kappa_str = "YES" if r["has_per_image_kappa"] else "NO"
+        log_mu = f"{r['log_max_mu']:.3f}" if r["log_max_mu"] is not None else "N/A"
         print(
             f"{r['system']:<18} {r['z_lens'] or 0:>8.3f} {r['z_src'] or 0:>8.3f} "
-            f"{r['n_pairs']:>8} {r['log_max_mu']:>10.3f} {kappa_str:>8}"
+            f"{r['n_pairs']:>8} {log_mu:>10} {kappa_str:>8}"
         )
     print("-" * 90)
 

@@ -63,3 +63,7 @@ research
 .windsurf/
 
 manuscripts/
+
+# Cleanup / hygiene rules
+.pytest_cache/
+.venv*/

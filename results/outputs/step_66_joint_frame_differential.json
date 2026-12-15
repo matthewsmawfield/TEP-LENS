@@ -1,0 +1,111 @@
+{
+  "step": "66",
+  "status": "success",
+  "description": "Frame-anchored joint decomposition of cross-system delay residuals.",
+  "h0_tep_canonical": 68.18,
+  "scenarios": {
+    "H0_assumed_70.0": {
+      "frame_fraction_pct": 2.6694045174537884,
+      "per_system": {
+        "Refsdal": {
+          "residual_raw_days": 29.61802483463657,
+          "frame_correction_days": 9.246336092709871,
+          "residual_after_frame_days": 20.3716887419267,
+          "implied_kappa": -0.07706976052616453,
+          "implied_kappa_sigma": 0.038634675497441436,
+          "frame_fraction_of_residual": 0.3121861145141865
+        },
+        "Encore": {
+          "residual_raw_days": -4.084240871406756,
+          "frame_correction_days": -0.9533980876215817,
+          "residual_after_frame_days": -3.130842783785174,
+          "implied_kappa": -0.35516274331452313,
+          "implied_kappa_sigma": 0.4355290724865564,
+          "frame_fraction_of_residual": 0.23343336439733486
+        },
+        "H0pe-AB": {
+          "residual_raw_days": -12.00549715132432,
+          "frame_correction_days": -2.7920503840508797,
+          "residual_after_frame_days": -9.21344676727344,
+          "implied_kappa": -0.32712513729575915,
+          "implied_kappa_sigma": 0.36971989254627746,
+          "frame_fraction_of_residual": 0.23256432856201129
+        }
+      },
+      "weighted_mean_kappa": -0.08189788206926613,
+      "weighted_mean_kappa_sigma": 0.03827676415304282,
+      "coherence_chi2": 0.8492263884012989,
+      "coherence_dof": 2,
+      "max_min_kappa_ratio": 4.608328102874387
+    },
+    "H0_assumed_72.0": {
+      "frame_fraction_pct": 5.602816075095318,
+      "per_system": {
+        "Refsdal": {
+          "residual_raw_days": 29.61802483463657,
+          "frame_correction_days": 19.407144985797654,
+          "residual_after_frame_days": 10.210879848838918,
+          "implied_kappa": -0.038629593976263886,
+          "implied_kappa_sigma": 0.038634675497441436,
+          "frame_fraction_of_residual": 0.6552477788154907
+        },
+        "Encore": {
+          "residual_raw_days": -4.084240871406756,
+          "frame_correction_days": -2.0010882937991457,
+          "residual_after_frame_days": -2.0831525776076103,
+          "implied_kappa": -0.23631278709924675,
+          "implied_kappa_sigma": 0.4355290724865564,
+          "frame_fraction_of_residual": 0.48995354505374716
+        },
+        "H0pe-AB": {
+          "residual_raw_days": -12.00549715132432,
+          "frame_correction_days": -5.860237619271631,
+          "residual_after_frame_days": -6.145259532052689,
+          "implied_kappa": -0.21818858011763526,
+          "implied_kappa_sigma": 0.36971989254627746,
+          "frame_fraction_of_residual": 0.48812952478400207
+        }
+      },
+      "weighted_mean_kappa": -0.04208103954722533,
+      "weighted_mean_kappa_sigma": 0.03827676415304282,
+      "coherence_chi2": 0.43375504206866355,
+      "coherence_dof": 2,
+      "max_min_kappa_ratio": 6.11740281931128
+    },
+    "H0_assumed_73.0": {
+      "frame_fraction_pct": 7.069521853916094,
+      "per_system": {
+        "Refsdal": {
+          "residual_raw_days": 29.61802483463657,
+          "frame_correction_days": 24.487549432341584,
+          "residual_after_frame_days": 5.130475402294987,
+          "implied_kappa": -0.019409510701313415,
+          "implied_kappa_sigma": 0.038634675497441436,
+          "frame_fraction_of_residual": 0.8267786109661441
+        },
+        "Encore": {
+          "residual_raw_days": -4.084240871406756,
+          "frame_correction_days": -2.5249333968879317,
+          "residual_after_frame_days": -1.5593074745188242,
+          "implied_kappa": -0.1768878089916081,
+          "implied_kappa_sigma": 0.4355290724865564,
+          "frame_fraction_of_residual": 0.6182136353819544
+        },
+        "H0pe-AB": {
+          "residual_raw_days": -12.00549715132432,
+          "frame_correction_days": -7.394331236882018,
+          "residual_after_frame_days": -4.611165914442302,
+          "implied_kappa": -0.1637203015285729,
+          "implied_kappa_sigma": 0.36971989254627746,
+          "frame_fraction_of_residual": 0.6159121228949984
+        }
+      },
+      "weighted_mean_kappa": -0.02217261828620478,
+      "weighted_mean_kappa_sigma": 0.03827676415304282,
+      "coherence_chi2": 0.2778818821508088,
+      "coherence_dof": 2,
+      "max_min_kappa_ratio": 9.113460494377035
+    }
+  },
+  "verdict": "At the canonical anchor H0_TEP=68.18 with modeler-assumed H0=70, the frame term is only 2.7% and removes little of the residuals. The implied proxy coefficients remain spread by a factor 4.6 across systems; the cross-system amplitude mismatch is therefore not dissolved by the frame correction, which is uniform-fractional while the residuals do not scale with baseline alone. The surviving evidence structure is unchanged: directional sign consistency across systems, with amplitudes inconsistent with a single universal kappa_lens transfer coefficient at present precision. The coherence of the obs/pred ratios reported in Step 65 is a property of the raw ratios and remains valid, but it cannot be reinterpreted as a measurement of the canonical H0 scale."
+}

@@ -9,8 +9,8 @@ enabling multiple independent closure loops.
 
 Secondary system: SN H0pe (PLCK G165.7+67.0), three images (Pierel et al. 2024).
 
-Prediction target: SN 2025wny (z=2.011), four images, no time delays yet
-(Johansson et al. 2025, ApJ 995, L17).
+Prediction target: SN 2025wny, with measured delays from Mörtsell et al. (2026),
+arXiv:2608.28430, Table 6.
 """
 
 import json
@@ -166,20 +166,25 @@ def main():
             "name": "SN 2025wny",
             "host_galaxy_lens": "PS1J0716+3821 (z_lens=0.3754)",
             "z_lens": 0.3754,
-            "z_src": 2.011,
-            "images": ["A", "B", "C", "D"],
+            "z_src": 2.0151,
+            "images": ["A", "B", "C", "D", "E"],
             "image_separation_arcsec": 1.7,
             "notes": (
                 "Johansson et al. 2025, ApJ 995, L17; Taubenberger et al. 2025 (HOLISMOKES XIX). "
-                "First lensed SLSN-I. Four images in Einstein cross pattern. "
+                "First lensed SLSN-I. Four discovery images in an Einstein cross; "
+                "space-based data also resolve image E. "
                 "Host galaxy PS1J0716+3821 known quadruple since Cañameras et al. 2020. "
-                "Time delays not yet measured. HST (PID 17611) and JWST (PID 5564) "
-                "follow-up ongoing (PI: Goobar). High magnification contrast makes this "
-                "the most promising future TEP test after Refsdal."
+                "The measured A–D baseline is shorter than the discovery-era prediction."
             )
         },
         "time_delays_days": {
-            "note": "Not yet measured. Ongoing photometric monitoring by Maidanak, Lulin, COLIBRI, Wendelstein. HST/JWST follow-up scheduled.",
+            "measured_reference": "Mörtsell et al. (2026), arXiv:2608.28430, Table 6; signs as published.",
+            "measured": {
+                "dt_AB": {"value": -10.4, "err": 1.7, "method": "combined"},
+                "dt_AC": {"value": 0.8, "err": 2.1, "method": "combined"},
+                "dt_AD": {"value": -65.7, "err": 3.5, "method": "spectroscopic"},
+                "dt_AE": {"value": 3.7, "err": 8.8, "method": "spectroscopic"},
+            },
             "post_hoc_predictions": {
                 "reference": "Witt-Wynne model, Wynne & Schechter 2018, as applied in arXiv:2605.11090. NOTE: post-hoc, not blind.",
                 "dt_CA_days": {"value": -20, "note": "A trails C by ~20 d"},
@@ -193,11 +198,11 @@ def main():
             "note": "Very high magnification contrast expected. If mu_A ~ 20-50 and other images are mu ~ 1-5, contrast ratio could exceed 10x, comparable to Refsdal S4-SX."
         },
         "monitoring_status": {
-            "time_delays_measured": False,
+            "time_delays_measured": True,
             "blind_lens_models_available": False,
             "hst_program": "PID 17611 (PI: Goobar)",
             "jwst_program": "PID 5564 (PI: Goobar)",
-            "priority_for_tep": "HIGH — 4 images, high magnification contrast, long baseline (~175 d predicted)"
+            "priority_for_tep": "Measured A–D baseline is 65.7 d; see Step 36b for current sensitivity."
         }
     }
 

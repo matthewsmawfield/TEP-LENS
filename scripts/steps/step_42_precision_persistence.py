@@ -47,6 +47,18 @@ def safe_json_default(obj):
     raise TypeError(f"Object of type {type(obj)} is not JSON serializable")
 
 
+def fit_precision_limit(sigma_model, residuals, sigma_observed):
+    """Fit using the quoted model variances and one shared measured delay."""
+    design = np.column_stack((np.ones_like(sigma_model), sigma_model))
+    covariance = np.diag(sigma_model**2) + sigma_observed**2
+    weighted_design = np.linalg.solve(covariance, design)
+    parameter_cov = np.linalg.inv(design.T @ weighted_design)
+    parameters = parameter_cov @ weighted_design.T @ residuals
+    fit_residuals = residuals - design @ parameters
+    chi2 = fit_residuals @ np.linalg.solve(covariance, fit_residuals)
+    return parameters, np.sqrt(np.diag(parameter_cov)), float(chi2), len(residuals) - 2
+
+
 def main():
     print_status(f"STEP {STEP_NUM}: Precision-Persistence Test — SN Refsdal SX", "TITLE")
 
@@ -58,39 +70,19 @@ def main():
     sig_model = np.array([m["sigma_model_days"] for m in models], dtype=float)
     blind = np.array([m["blind"] for m in models], dtype=bool)
     n_blind = int(blind.sum())
+    sigma_observed = float(s07["observed"]["err_days"])
 
     print_status("Per-model (sigma_model, residual):")
     for n, s, r, b in zip(names, sig_model, resid, blind):
         print_status(f"  {n:12s} sigma={s:5.1f} d  resid={r:+6.1f} d  blind={b}")
 
-    # Weighted linear regression resid = r0 + slope * sigma_model.
-    # Weights = 1/sigma_model^2 (more precise models constrain the intercept more).
-    # The intercept r0 is the residual extrapolated to a perfectly precise GR model.
-    def weighted_linfit(x, y, w):
-        W = np.sum(w)
-        mx = np.sum(w * x) / W
-        my = np.sum(w * y) / W
-        Sxx = np.sum(w * (x - mx) ** 2)
-        Sxy = np.sum(w * (x - mx) * (y - my))
-        slope = Sxy / Sxx
-        intercept = my - slope * mx
-        # Parameter covariance (assuming weights are inverse-variance up to a scale).
-        n = len(x)
-        resid_fit = y - (intercept + slope * x)
-        dof = max(n - 2, 1)
-        chi2 = np.sum(w * resid_fit ** 2)
-        scale = chi2 / dof  # reduced chi2; inflate errors if model misfit
-        var_int = scale * (1.0 / W + mx ** 2 / Sxx)
-        var_slope = scale * (1.0 / Sxx)
-        return (float(intercept), float(np.sqrt(var_int)),
-                float(slope), float(np.sqrt(var_slope)),
-                float(chi2), int(dof))
-
+    fits = {}
     for subset_name, mask in (("all", np.ones_like(blind)), ("blind", blind)):
         x = sig_model[mask]
         y = resid[mask]
-        w = 1.0 / x ** 2  # precision weighting
-        intercept, sig_int, slope, sig_slope, chi2, dof = weighted_linfit(x, y, w)
+        (intercept, slope), (sig_int, sig_slope), chi2, dof = fit_precision_limit(
+            x, y, sigma_observed
+        )
         z_int = intercept / sig_int if sig_int > 0 else float("nan")
         p_int = float(stats.norm.sf(z_int)) if np.isfinite(z_int) else float("nan")
 
@@ -105,8 +97,7 @@ def main():
         print_status(f"  slope                   = {slope:+.3f} +/- {sig_slope:.3f} d per d")
         print_status(f"  most-precise model      = {best_name} (sigma={best_sigma:.0f} d, resid={best_resid:+.1f} d)")
 
-        out_key = subset_name
-        globals().setdefault("_fit", {})[out_key] = {
+        fits[subset_name] = {
             "intercept_r0_days": intercept,
             "intercept_sigma_days": sig_int,
             "intercept_z": z_int,
@@ -120,7 +111,6 @@ def main():
                                    "residual_days": best_resid},
         }
 
-    fits = globals()["_fit"]
     r0_blind = fits["blind"]["intercept_r0_days"]
     p_blind = fits["blind"]["intercept_p_one_sided"]
 
@@ -144,7 +134,8 @@ def main():
     caveats = [
         f"Small N ({n_blind} blind / {n_total} total) and shared lens inputs limit the regression.",
         "The intercept is an extrapolation beyond the data's precision range.",
-        "Residual and sigma_model may be mildly correlated across method families.",
+        "The diagnostic p-value assumes Gaussian errors with the quoted variances "
+        "and accounts for the shared observed delay, but not model-family covariance.",
         "Grillo+2024 is a post-blind precision update; it still retains a ~+14 d residual, "
         "which is the single strongest data point against the immaturity explanation, but "
         "post-blind models are not independent confirmations.",

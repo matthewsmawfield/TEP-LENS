@@ -2,6 +2,7 @@
   "step": "05",
   "status": "success",
   "kappa_tep": -0.055,
+  "provenance_file": "data/tdcosmo_delay_provenance.json",
   "systems": {
     "HE0435-1223": {
       "metadata": {
@@ -16,40 +17,57 @@
           "C",
           "D"
         ],
-        "reference_image": "A"
+        "reference_image": "A",
+        "orientation": "A-referenced",
+        "flux_ratios": {
+          "A": 1.0,
+          "B": 0.736,
+          "C": 0.617,
+          "D": 0.56
+        },
+        "flux_note": "HST imaging flux ratios relative to A; resolved per-image; used as relative-magnification proxy."
       },
-      "pair_results": {
-        "dt_BA": {
-          "image": "B",
+      "pair_results": [
+        {
+          "pair": "B-A",
           "dt_obs_days": -9.0,
           "dt_err_days": 0.9,
-          "flux_ratio_i_A": 0.736,
+          "dt_err_plus_days": 0.9,
+          "dt_err_minus_days": 0.9,
           "log10_flux_ratio": -0.13312218566250114,
           "tep_fractional_residual": 0.007321720211437563,
-          "tep_predicted_shift_days": 0.06589548190293806,
-          "tep_shift_err_days": 0.0065895481902938065
+          "tep_predicted_shift_days": -0.06589548190293806,
+          "proxy_propagated_err_days": 0.0065895481902938065,
+          "passes_noise_ceiling": false,
+          "publication": "Bonvin et al. 2017, MNRAS 465, 4914"
         },
-        "dt_CA": {
-          "image": "C",
+        {
+          "pair": "C-A",
           "dt_obs_days": -3.0,
           "dt_err_days": 1.4,
-          "flux_ratio_i_A": 0.617,
+          "dt_err_plus_days": 1.4,
+          "dt_err_minus_days": 1.4,
           "log10_flux_ratio": -0.20971483596675833,
           "tep_fractional_residual": 0.011534315978171708,
-          "tep_predicted_shift_days": 0.03460294793451513,
-          "tep_shift_err_days": 0.01614804236944039
+          "tep_predicted_shift_days": -0.03460294793451513,
+          "proxy_propagated_err_days": 0.01614804236944039,
+          "passes_noise_ceiling": false,
+          "publication": "Bonvin et al. 2017, MNRAS 465, 4914"
         },
-        "dt_DA": {
-          "image": "D",
+        {
+          "pair": "D-A",
           "dt_obs_days": -13.8,
           "dt_err_days": 0.8,
-          "flux_ratio_i_A": 0.56,
+          "dt_err_plus_days": 0.8,
+          "dt_err_minus_days": 0.8,
           "log10_flux_ratio": -0.25181197299379954,
           "tep_fractional_residual": 0.013849658514658974,
-          "tep_predicted_shift_days": 0.19112528750229385,
-          "tep_shift_err_days": 0.01107972681172718
+          "tep_predicted_shift_days": -0.19112528750229385,
+          "proxy_propagated_err_days": 0.01107972681172718,
+          "passes_noise_ceiling": false,
+          "publication": "Bonvin et al. 2017, MNRAS 465, 4914"
         }
-      }
+      ]
     },
     "WFI2033-4723": {
       "metadata": {
@@ -63,37 +81,50 @@
           "B",
           "C"
         ],
-        "reference_image": "A"
+        "reference_image": "A",
+        "orientation": "A-referenced",
+        "flux_ratios": {
+          "A": 1.0,
+          "B": 0.658,
+          "C": 0.424
+        },
+        "flux_note": "HST imaging flux ratios relative to A; resolved per-image."
       },
-      "pair_results": {
-        "dt_BA": {
-          "image": "B",
+      "pair_results": [
+        {
+          "pair": "B-A",
           "dt_obs_days": -36.2,
           "dt_err_days": 0.8,
-          "flux_ratio_i_A": 0.658,
+          "dt_err_plus_days": 0.8,
+          "dt_err_minus_days": 0.8,
           "log10_flux_ratio": -0.1817741063860445,
           "tep_fractional_residual": 0.009997575851232447,
-          "tep_predicted_shift_days": 0.3619122458146146,
-          "tep_shift_err_days": 0.007998060680985958
+          "tep_predicted_shift_days": -0.3619122458146146,
+          "proxy_propagated_err_days": 0.007998060680985958,
+          "passes_noise_ceiling": false,
+          "publication": "Bonvin et al. 2019, A&A 629, A97"
         },
-        "dt_CA": {
-          "image": "C",
+        {
+          "pair": "C-A",
           "dt_obs_days": 22.7,
           "dt_err_days": 1.4,
-          "flux_ratio_i_A": 0.424,
+          "dt_err_plus_days": 1.4,
+          "dt_err_minus_days": 1.4,
           "log10_flux_ratio": -0.37263414340726736,
           "tep_fractional_residual": 0.020494877887399704,
           "tep_predicted_shift_days": 0.4652337280439733,
-          "tep_shift_err_days": 0.028692829042359584
+          "proxy_propagated_err_days": 0.028692829042359584,
+          "passes_noise_ceiling": false,
+          "publication": "Bonvin et al. 2019, A&A 629, A97"
         }
-      }
+      ]
     },
     "DES0408-5354": {
       "metadata": {
         "type": "quasar",
         "z_lens": 0.597,
         "z_src": 2.375,
-        "ref_delays": "Courbin et al. 2018 / Wong et al. 2020, MNRAS 498, 1420",
+        "ref_delays": "Courbin et al. 2018, A&A 609, A71 (arXiv:1706.09424)",
         "ref_fluxes": "Shajib et al. 2020",
         "images": [
           "A",
@@ -101,47 +132,72 @@
           "C",
           "D"
         ],
-        "reference_image": "A"
+        "reference_image": null,
+        "orientation": "mixed (AB, AD, BD as published; closure AB - AD + BD = 0 within rounding)",
+        "flux_ratios": {
+          "A": 1.0,
+          "B": 0.715,
+          "C": 0.248,
+          "D": 0.191
+        },
+        "flux_note": "HST imaging flux ratios relative to A; resolved per-image.",
+        "removed_rows": [
+          {
+            "pair": "D-A",
+            "value_days": -128.4,
+            "err_days": 5.1,
+            "removal_reason": "Cross-system contamination: -128.4 +/- 5.1 d is the DES0407-5006 AB delay from Millon et al. 2020 (arXiv:2006.10066), not a DES0408-5354 pair. Removed after provenance audit (issues.md #67)."
+          }
+        ]
       },
-      "pair_results": {
-        "dt_BA": {
-          "image": "B",
+      "pair_results": [
+        {
+          "pair": "A-B",
           "dt_obs_days": -112.1,
           "dt_err_days": 2.1,
-          "flux_ratio_i_A": 0.715,
-          "log10_flux_ratio": -0.1456939581989194,
-          "tep_fractional_residual": 0.008013167700940566,
-          "tep_predicted_shift_days": 0.8982760992754374,
-          "tep_shift_err_days": 0.01682765217197519
+          "dt_err_plus_days": 2.1,
+          "dt_err_minus_days": 2.1,
+          "log10_flux_ratio": 0.14569395819891942,
+          "tep_fractional_residual": -0.008013167700940568,
+          "tep_predicted_shift_days": 0.8982760992754376,
+          "proxy_propagated_err_days": 0.016827652171975193,
+          "passes_noise_ceiling": false,
+          "publication": "Courbin et al. 2018, A&A 609, A71 (arXiv:1706.09424)"
         },
-        "dt_CA": {
-          "image": "C",
+        {
+          "pair": "A-D",
           "dt_obs_days": -155.5,
           "dt_err_days": 12.8,
-          "flux_ratio_i_A": 0.248,
-          "log10_flux_ratio": -0.6055483191737837,
-          "tep_fractional_residual": 0.0333051575545581,
-          "tep_predicted_shift_days": 5.178951999733785,
-          "tep_shift_err_days": 0.4263060166983437
+          "dt_err_plus_days": 12.8,
+          "dt_err_minus_days": 12.8,
+          "log10_flux_ratio": 0.7189666327522725,
+          "tep_fractional_residual": -0.039543164801374986,
+          "tep_predicted_shift_days": 6.14896212661381,
+          "proxy_propagated_err_days": 0.5061525094575998,
+          "passes_noise_ceiling": false,
+          "publication": "Courbin et al. 2018, A&A 609, A71 (arXiv:1706.09424)"
         },
-        "dt_DA": {
-          "image": "D",
-          "dt_obs_days": -128.4,
-          "dt_err_days": 5.1,
-          "flux_ratio_i_A": 0.191,
-          "log10_flux_ratio": -0.7189666327522725,
-          "tep_fractional_residual": 0.039543164801374986,
-          "tep_predicted_shift_days": 5.077342360496549,
-          "tep_shift_err_days": 0.2016701404870124
+        {
+          "pair": "B-D",
+          "dt_obs_days": -42.4,
+          "dt_err_days": 17.6,
+          "dt_err_plus_days": 17.6,
+          "dt_err_minus_days": 17.6,
+          "log10_flux_ratio": 0.5732726745533531,
+          "tep_fractional_residual": -0.03152999710043442,
+          "tep_predicted_shift_days": 1.3368718770584194,
+          "proxy_propagated_err_days": 0.5549279489676459,
+          "passes_noise_ceiling": false,
+          "publication": "Courbin et al. 2018, A&A 609, A71 (arXiv:1706.09424)"
         }
-      }
+      ]
     },
     "RXJ1131-1231": {
       "metadata": {
         "type": "quasar",
         "z_lens": 0.295,
         "z_src": 0.654,
-        "ref_delays": "Tewes et al. 2013",
+        "ref_delays": "Tewes et al. 2013; as tabulated relative to image B in Suyu et al. 2013, ApJ 766, 70",
         "ref_fluxes": "Claeskens et al. 2006",
         "images": [
           "A",
@@ -149,85 +205,94 @@
           "C",
           "D"
         ],
-        "reference_image": "A"
+        "reference_image": "B",
+        "orientation": "B-referenced",
+        "flux_ratios": {
+          "A": 1.0,
+          "B": 0.95,
+          "C": 0.53,
+          "D": 0.11
+        },
+        "flux_note": "HST imaging flux ratios relative to A; resolved per-image."
       },
-      "pair_results": {
-        "dt_BA": {
-          "image": "B",
+      "pair_results": [
+        {
+          "pair": "A-B",
           "dt_obs_days": 0.7,
           "dt_err_days": 1.4,
-          "flux_ratio_i_A": 0.95,
-          "log10_flux_ratio": -0.022276394711152253,
-          "tep_fractional_residual": 0.001225201709113374,
-          "tep_predicted_shift_days": 0.0008576411963793617,
-          "tep_shift_err_days": 0.0017152823927587234
+          "dt_err_plus_days": 1.4,
+          "dt_err_minus_days": 1.4,
+          "log10_flux_ratio": 0.022276394711152208,
+          "tep_fractional_residual": -0.0012252017091133715,
+          "tep_predicted_shift_days": -0.00085764119637936,
+          "proxy_propagated_err_days": 0.00171528239275872,
+          "passes_noise_ceiling": false,
+          "publication": "Suyu et al. 2013, ApJ 766, 70 (B-referenced tabulation of Tewes et al. 2013)"
         },
-        "dt_CA": {
-          "image": "C",
+        {
+          "pair": "C-B",
           "dt_obs_days": -0.4,
           "dt_err_days": 2.0,
-          "flux_ratio_i_A": 0.53,
-          "log10_flux_ratio": -0.27572413039921095,
-          "tep_fractional_residual": 0.015164827171956602,
-          "tep_predicted_shift_days": 0.006065930868782641,
-          "tep_shift_err_days": 0.030329654343913205
+          "dt_err_plus_days": 2.0,
+          "dt_err_minus_days": 2.0,
+          "log10_flux_ratio": -0.2534477356880587,
+          "tep_fractional_residual": 0.013939625462843228,
+          "tep_predicted_shift_days": -0.005575850185137291,
+          "proxy_propagated_err_days": 0.027879250925686456,
+          "passes_noise_ceiling": false,
+          "publication": "Suyu et al. 2013, ApJ 766, 70 (B-referenced tabulation of Tewes et al. 2013)"
         },
-        "dt_DA": {
-          "image": "D",
+        {
+          "pair": "D-B",
           "dt_obs_days": 91.4,
           "dt_err_days": 1.5,
-          "flux_ratio_i_A": 0.11,
-          "log10_flux_ratio": -0.958607314841775,
-          "tep_fractional_residual": 0.05272340231629762,
-          "tep_predicted_shift_days": 4.818918971709603,
-          "tep_shift_err_days": 0.07908510347444643
+          "dt_err_plus_days": 1.5,
+          "dt_err_minus_days": 1.5,
+          "log10_flux_ratio": -0.9363309201306227,
+          "tep_fractional_residual": 0.05149820060718425,
+          "tep_predicted_shift_days": 4.7069355354966405,
+          "proxy_propagated_err_days": 0.07724730091077638,
+          "passes_noise_ceiling": true,
+          "publication": "Suyu et al. 2013, ApJ 766, 70 (B-referenced tabulation of Tewes et al. 2013)"
         }
-      }
+      ]
     },
     "PG1115+080": {
       "metadata": {
         "type": "quasar",
         "z_lens": 0.311,
         "z_src": 1.722,
-        "ref_delays": "Bonvin et al. 2018",
-        "ref_fluxes": "Weymann et al. 1997 / Chiba et al. 2005",
+        "ref_delays": "Bonvin et al. 2018, A&A 616, L7 (arXiv:1804.09183), combined estimates",
         "images": [
           "A1",
           "A2",
           "B",
           "C"
         ],
-        "reference_image": "A1"
-      },
-      "pair_results": {
-        "dt_A2A1": {
-          "image": "A2",
-          "dt_obs_days": -14.3,
-          "dt_err_days": 3.4,
-          "flux_ratio_i_A": 0.16,
-          "log10_flux_ratio": -0.7958800173440752,
-          "tep_fractional_residual": 0.04377340095392414,
-          "tep_predicted_shift_days": 0.6259596336411152,
-          "tep_shift_err_days": 0.14882956324334207
+        "reference_image": "A (blended A1+A2)",
+        "orientation": "blended-A referenced",
+        "flux_ratios": {},
+        "flux_note": "Bonvin et al. 2018 measure image A as the blended A1+A2 component; no matched blended-A flux proxy was curated, and resolved A1/A2 fluxes cannot be paired with blended-A delays.",
+        "proxy_exclusion": "Excluded from the proxy tally: blended-A delays cannot be matched to resolved per-image flux proxies.",
+        "delay_magnitudes_days": {
+          "AB": 8.3,
+          "AC": 9.9,
+          "BC": {
+            "value": 18.8,
+            "err": 1.6
+          }
         },
-        "dt_CA1": {
-          "image": "C",
-          "dt_obs_days": 9.4,
-          "dt_err_days": 3.4,
-          "flux_ratio_i_A": 0.17,
-          "log10_flux_ratio": -0.769551078621726,
-          "tep_fractional_residual": 0.04232530932419493,
-          "tep_predicted_shift_days": 0.3978579076474324,
-          "tep_shift_err_days": 0.14390605170226278
-        }
-      }
+        "delay_note": "Bonvin et al. 2018 combined delays: AB = 8.3 d, AC = 9.9 d, BC = 18.8 +/- 1.6 d. Recorded for provenance (Step 58 characteristic-baseline use) but not used as proxy rows.",
+        "validation_status": "excluded_from_proxy_tally"
+      },
+      "pair_results": []
     },
     "B1608+656": {
       "metadata": {
         "type": "quasar",
         "z_lens": 0.63,
         "z_src": 1.394,
-        "ref_delays": "Fassnacht et al. 2002",
+        "ref_delays": "Fassnacht et al. 2002; tabulated as A/C/D relative to image B (Suyu et al. 2006, MNRAS 366, 39)",
         "ref_fluxes": "Surpi et al. 2003",
         "images": [
           "A",
@@ -235,40 +300,57 @@
           "C",
           "D"
         ],
-        "reference_image": "A"
+        "reference_image": "B",
+        "orientation": "B-referenced",
+        "flux_ratios": {
+          "A": 1.0,
+          "B": 0.5,
+          "C": 0.53,
+          "D": 0.16
+        },
+        "flux_note": "HST imaging flux ratios relative to A; resolved per-image."
       },
-      "pair_results": {
-        "dt_BA": {
-          "image": "B",
+      "pair_results": [
+        {
+          "pair": "A-B",
           "dt_obs_days": 31.5,
           "dt_err_days": 1.5,
-          "flux_ratio_i_A": 0.5,
-          "log10_flux_ratio": -0.3010299956639812,
-          "tep_fractional_residual": 0.016556649761518966,
-          "tep_predicted_shift_days": 0.5215344674878474,
-          "tep_shift_err_days": 0.02483497464227845
+          "dt_err_plus_days": 1.5,
+          "dt_err_minus_days": 1.5,
+          "log10_flux_ratio": 0.3010299956639812,
+          "tep_fractional_residual": -0.016556649761518966,
+          "tep_predicted_shift_days": -0.5215344674878474,
+          "proxy_propagated_err_days": 0.02483497464227845,
+          "passes_noise_ceiling": false,
+          "publication": "Fassnacht et al. 2002 (B-referenced per Suyu et al. 2006, MNRAS 366, 39)"
         },
-        "dt_CA": {
-          "image": "C",
+        {
+          "pair": "C-B",
           "dt_obs_days": 36.0,
           "dt_err_days": 1.5,
-          "flux_ratio_i_A": 0.53,
-          "log10_flux_ratio": -0.27572413039921095,
-          "tep_fractional_residual": 0.015164827171956602,
-          "tep_predicted_shift_days": 0.5459337781904376,
-          "tep_shift_err_days": 0.022747240757934904
+          "dt_err_plus_days": 1.5,
+          "dt_err_minus_days": 1.5,
+          "log10_flux_ratio": 0.02530586526477026,
+          "tep_fractional_residual": -0.0013918225895623644,
+          "tep_predicted_shift_days": -0.05010561322424512,
+          "proxy_propagated_err_days": 0.0020877338843435468,
+          "passes_noise_ceiling": false,
+          "publication": "Fassnacht et al. 2002 (B-referenced per Suyu et al. 2006, MNRAS 366, 39)"
         },
-        "dt_DA": {
-          "image": "D",
+        {
+          "pair": "D-B",
           "dt_obs_days": 77.0,
           "dt_err_days": 1.5,
-          "flux_ratio_i_A": 0.16,
-          "log10_flux_ratio": -0.7958800173440752,
-          "tep_fractional_residual": 0.04377340095392414,
-          "tep_predicted_shift_days": 3.3705518734521585,
-          "tep_shift_err_days": 0.06566010143088621
+          "dt_err_plus_days": 1.5,
+          "dt_err_minus_days": 1.5,
+          "log10_flux_ratio": -0.494850021680094,
+          "tep_fractional_residual": 0.02721675119240517,
+          "tep_predicted_shift_days": 2.095689841815198,
+          "proxy_propagated_err_days": 0.04082512678860775,
+          "passes_noise_ceiling": true,
+          "publication": "Fassnacht et al. 2002 (B-referenced per Suyu et al. 2006, MNRAS 366, 39)"
         }
-      }
+      ]
     },
     "J1206+4332": {
       "metadata": {
@@ -281,20 +363,29 @@
           "A",
           "B"
         ],
-        "reference_image": "A"
+        "reference_image": "A",
+        "orientation": "A-referenced (double)",
+        "flux_ratios": {
+          "A": 1.0,
+          "B": 0.47
+        },
+        "flux_note": "HST imaging flux ratios relative to A; resolved per-image."
       },
-      "pair_results": {
-        "dt_BA": {
-          "image": "B",
+      "pair_results": [
+        {
+          "pair": "B-A",
           "dt_obs_days": 111.3,
           "dt_err_days": 3.0,
-          "flux_ratio_i_A": 0.47,
+          "dt_err_plus_days": 3.0,
+          "dt_err_minus_days": 3.0,
           "log10_flux_ratio": -0.3279021420642826,
           "tep_fractional_residual": 0.018034617813535544,
           "tep_predicted_shift_days": 2.007252962646506,
-          "tep_shift_err_days": 0.05410385344060663
+          "proxy_propagated_err_days": 0.05410385344060663,
+          "passes_noise_ceiling": false,
+          "publication": "Eulaers et al. 2013"
         }
-      }
+      ]
     },
     "SN Encore": {
       "metadata": {
@@ -307,30 +398,85 @@
           "1a",
           "1b"
         ],
-        "reference_image": "1a"
+        "reference_image": "1a",
+        "orientation": "1a-referenced",
+        "flux_ratios": {
+          "1a": 1.0,
+          "1b": 1.486
+        },
+        "flux_note": "mu_1b/mu_1a = 32.4/21.8 (Pierel et al. 2026), matches step_38.",
+        "category_note": "Lensed supernova comparison row, reported separately from the TDCOSMO quasar-pair tally."
       },
-      "pair_results": {
-        "dt_1b1a": {
-          "image": "1b",
+      "pair_results": [
+        {
+          "pair": "1b-1a",
           "dt_obs_days": -39.8,
-          "dt_err_days": 3.6,
-          "flux_ratio_i_A": 1.486,
+          "dt_err_days": 3.9,
+          "dt_err_plus_days": 3.9,
+          "dt_err_minus_days": 3.3,
           "log10_flux_ratio": 0.1720188094245565,
           "tep_fractional_residual": -0.009461034518350607,
-          "tep_predicted_shift_days": -0.37654917383035413,
-          "tep_shift_err_days": 0.034059724266062186
+          "tep_predicted_shift_days": 0.37654917383035413,
+          "proxy_propagated_err_days": 0.03689803462156737,
+          "passes_noise_ceiling": false,
+          "publication": "Pierel et al. 2026"
         }
-      }
+      ]
     }
   },
   "summary": {
     "n_systems": 8,
-    "n_pairs_total": 18,
-    "n_detectable_pairs": 16,
-    "spearman_rho": -0.7334714657637699,
-    "spearman_pval": 0.0005322591726799869,
+    "n_quasar_pairs_total": 15,
+    "n_detectable_quasar_pairs": 2,
+    "detectable_quasar_pairs": [
+      "RXJ1131-1231 D-B",
+      "B1608+656 D-B"
+    ],
+    "n_sn_comparison_rows": 1,
+    "n_detectable_sn_rows": 0,
+    "n_pairs_total_all_rows": 16,
+    "spearman_rho": -0.14705882352941177,
+    "spearman_pval": 0.5867933937012054,
     "test_type": "predicted_sensitivity_check",
-    "interpretation": "TEP-predicted delay shifts for TDCOSMO quad lenses and SN Encore. These are PREDICTED shifts at the empirically measured coupling kappa_lens=-0.055; they are NOT observed detections of TEP in these systems. The physically meaningful quantity is the predicted shift magnitude versus published delay measurement uncertainties. The Spearman correlation between log(flux_ratio) and predicted shift is tautological (sign set by kappa_lens < 0; computed rho=-0.733) and therefore not independent evidence.",
-    "caveat": "These systems do not permit a full geometric blind-prediction residual test because all independent pairwise delays are referenced to the same image. Any closure sum is arithmetically zero by construction. The analysis here is a structural consistency check: it asks whether the predicted TEP shift pattern is compatible with the data, not whether TEP is detected."
+    "monte_carlo_tally": {
+      "flux_noise_10pct": {
+        "median_count": 2.0,
+        "p_count_exactly_2": 0.9801,
+        "p_count_ge_3": 0.00665,
+        "count_histogram": {
+          "1": 265,
+          "2": 19602,
+          "3": 131,
+          "4": 2
+        }
+      },
+      "flux_noise_30pct": {
+        "median_count": 2.0,
+        "p_count_exactly_2": 0.51295,
+        "p_count_ge_3": 0.3604,
+        "count_histogram": {
+          "0": 10,
+          "1": 2523,
+          "2": 10259,
+          "3": 5761,
+          "4": 1304,
+          "5": 138,
+          "6": 5
+        }
+      },
+      "joint_kappa_envelope": {
+        "kappa_draws": "N(KAPPA_LENS, SIGMA_KAPPA_LENS)",
+        "median_count": 2.0,
+        "p_count_exactly_2": 0.3581,
+        "p_count_ge_3": 0.28585,
+        "p_count_ge_1": 0.84925
+      },
+      "survivor_pass_probability_10pct": {
+        "RXJ1131-1231 D-B": 1.0,
+        "B1608+656 D-B": 0.9885
+      }
+    },
+    "interpretation": "Light-curve measurement-noise sensitivity ceiling for the operational log-magnification proxy at kappa_lens=-0.055. These are PREDICTED shifts, NOT observed detections of TEP. Only the long-baseline, high-contrast D-B pairs of RXJ1131-1231 and B1608+656 sit above the published delay noise; galaxy-scale quasar pairs are otherwise sub-noise at current light-curve precision. The tally is proxy-fragile (see monte_carlo_tally) and is NOT a measurement of the canonical TEP environmental transfer function, which requires per-image potential/convergence reconstruction (Step 055). The Spearman correlation is tautological by construction because the shift is computed from the flux ratio and delay.",
+    "caveat": "These systems do not permit a full geometric blind-prediction residual test because the independent pairwise delays close by construction. The analysis here is a structural sensitivity check: it asks whether the predicted TEP proxy shift pattern exceeds measurement noise, not whether TEP is detected."
   }
 }

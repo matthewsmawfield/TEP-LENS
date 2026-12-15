@@ -1,0 +1,160 @@
+{
+  "description": "Provenance-safe input table for the TDCOSMO quad-lens temporal shear proxy test (Step 05). Each delay row records the exact measured image pair, its orientation convention, reference image, publication, uncertainty, and validation status. Pair 'X-Y' means value_days = t_X - t_Y (positive: image X arrives later than image Y). This file replaces the hard-coded table that previously contained a cross-system contaminated DES0408 row, mislabelled RXJ1131/B1608 pair orientations, malformed PG1115 rows, and a supernova row silently mixed into the quasar denominator. See issues.md #67.",
+  "delay_convention": "pair 'X-Y': value_days = t_X - t_Y",
+  "systems": {
+    "HE0435-1223": {
+      "type": "quasar",
+      "z_lens": 0.454,
+      "z_src": 1.693,
+      "ref_delays": "Bonvin et al. 2017, MNRAS 465, 4914",
+      "ref_fluxes": "Bonvin et al. 2017 / Chen et al. 2016",
+      "images": ["A", "B", "C", "D"],
+      "reference_image": "A",
+      "orientation": "A-referenced",
+      "flux_ratios": {"A": 1.000, "B": 0.736, "C": 0.617, "D": 0.560},
+      "flux_note": "HST imaging flux ratios relative to A; resolved per-image; used as relative-magnification proxy.",
+      "delays": [
+        {"pair": "B-A", "value_days": -9.0, "err_plus_days": 0.9, "err_minus_days": 0.9,
+         "publication": "Bonvin et al. 2017, MNRAS 465, 4914", "orientation_note": "B leads A by 9.0 d", "validation_status": "verified"},
+        {"pair": "C-A", "value_days": -3.0, "err_plus_days": 1.4, "err_minus_days": 1.4,
+         "publication": "Bonvin et al. 2017, MNRAS 465, 4914", "orientation_note": "C leads A by 3.0 d", "validation_status": "verified"},
+        {"pair": "D-A", "value_days": -13.8, "err_plus_days": 0.8, "err_minus_days": 0.8,
+         "publication": "Bonvin et al. 2017, MNRAS 465, 4914", "orientation_note": "D leads A by 13.8 d", "validation_status": "verified"}
+      ]
+    },
+    "WFI2033-4723": {
+      "type": "quasar",
+      "z_lens": 0.6575,
+      "z_src": 1.662,
+      "ref_delays": "Bonvin et al. 2019, A&A 629, A97",
+      "ref_fluxes": "Vuissoz et al. 2008 / Bonvin et al. 2019",
+      "images": ["A", "B", "C"],
+      "reference_image": "A",
+      "orientation": "A-referenced",
+      "flux_ratios": {"A": 1.000, "B": 0.658, "C": 0.424},
+      "flux_note": "HST imaging flux ratios relative to A; resolved per-image.",
+      "delays": [
+        {"pair": "B-A", "value_days": -36.2, "err_plus_days": 0.8, "err_minus_days": 0.8,
+         "publication": "Bonvin et al. 2019, A&A 629, A97", "orientation_note": "B leads A by 36.2 d", "validation_status": "verified"},
+        {"pair": "C-A", "value_days": 22.7, "err_plus_days": 1.4, "err_minus_days": 1.4,
+         "publication": "Bonvin et al. 2019, A&A 629, A97", "orientation_note": "C arrives 22.7 d after A", "validation_status": "verified"}
+      ]
+    },
+    "DES0408-5354": {
+      "type": "quasar",
+      "z_lens": 0.597,
+      "z_src": 2.375,
+      "ref_delays": "Courbin et al. 2018, A&A 609, A71 (arXiv:1706.09424)",
+      "ref_fluxes": "Shajib et al. 2020",
+      "images": ["A", "B", "C", "D"],
+      "reference_image": null,
+      "orientation": "mixed (AB, AD, BD as published; closure AB - AD + BD = 0 within rounding)",
+      "flux_ratios": {"A": 1.000, "B": 0.715, "C": 0.248, "D": 0.191},
+      "flux_note": "HST imaging flux ratios relative to A; resolved per-image.",
+      "delays": [
+        {"pair": "A-B", "value_days": -112.1, "err_plus_days": 2.1, "err_minus_days": 2.1,
+         "publication": "Courbin et al. 2018, A&A 609, A71 (arXiv:1706.09424)", "orientation_note": "A leads B by 112.1 d", "validation_status": "verified"},
+        {"pair": "A-D", "value_days": -155.5, "err_plus_days": 12.8, "err_minus_days": 12.8,
+         "publication": "Courbin et al. 2018, A&A 609, A71 (arXiv:1706.09424)", "orientation_note": "A leads D by 155.5 d; previously mislabelled as dt_CA and paired with the C flux", "validation_status": "verified"},
+        {"pair": "B-D", "value_days": -42.4, "err_plus_days": 17.6, "err_minus_days": 17.6,
+         "publication": "Courbin et al. 2018, A&A 609, A71 (arXiv:1706.09424)", "orientation_note": "B leads D by 42.4 d", "validation_status": "verified"}
+      ],
+      "removed_rows": [
+        {"pair": "D-A", "value_days": -128.4, "err_days": 5.1,
+         "removal_reason": "Cross-system contamination: -128.4 +/- 5.1 d is the DES0407-5006 AB delay from Millon et al. 2020 (arXiv:2006.10066), not a DES0408-5354 pair. Removed after provenance audit (issues.md #67)."}
+      ]
+    },
+    "RXJ1131-1231": {
+      "type": "quasar",
+      "z_lens": 0.295,
+      "z_src": 0.654,
+      "ref_delays": "Tewes et al. 2013; as tabulated relative to image B in Suyu et al. 2013, ApJ 766, 70",
+      "ref_fluxes": "Claeskens et al. 2006",
+      "images": ["A", "B", "C", "D"],
+      "reference_image": "B",
+      "orientation": "B-referenced",
+      "flux_ratios": {"A": 1.000, "B": 0.95, "C": 0.53, "D": 0.11},
+      "flux_note": "HST imaging flux ratios relative to A; resolved per-image.",
+      "delays": [
+        {"pair": "A-B", "value_days": 0.7, "err_plus_days": 1.4, "err_minus_days": 1.4,
+         "publication": "Suyu et al. 2013, ApJ 766, 70 (B-referenced tabulation of Tewes et al. 2013)", "orientation_note": "A arrives 0.7 d after B", "validation_status": "verified"},
+        {"pair": "C-B", "value_days": -0.4, "err_plus_days": 2.0, "err_minus_days": 2.0,
+         "publication": "Suyu et al. 2013, ApJ 766, 70 (B-referenced tabulation of Tewes et al. 2013)", "orientation_note": "C leads B by 0.4 d", "validation_status": "verified"},
+        {"pair": "D-B", "value_days": 91.4, "err_plus_days": 1.5, "err_minus_days": 1.5,
+         "publication": "Suyu et al. 2013, ApJ 766, 70 (B-referenced tabulation of Tewes et al. 2013)", "orientation_note": "D arrives 91.4 d after B; previously mislabelled dt_DA (D relative to A)", "validation_status": "verified"}
+      ]
+    },
+    "PG1115+080": {
+      "type": "quasar",
+      "z_lens": 0.311,
+      "z_src": 1.722,
+      "ref_delays": "Bonvin et al. 2018, A&A 616, L7 (arXiv:1804.09183), combined estimates",
+      "images": ["A1", "A2", "B", "C"],
+      "reference_image": "A (blended A1+A2)",
+      "orientation": "blended-A referenced",
+      "flux_ratios": {},
+      "flux_note": "Bonvin et al. 2018 measure image A as the blended A1+A2 component; no matched blended-A flux proxy was curated, and resolved A1/A2 fluxes cannot be paired with blended-A delays.",
+      "proxy_exclusion": "Excluded from the proxy tally: blended-A delays cannot be matched to resolved per-image flux proxies.",
+      "delay_magnitudes_days": {
+        "AB": 8.3,
+        "AC": 9.9,
+        "BC": {"value": 18.8, "err": 1.6}
+      },
+      "delay_note": "Bonvin et al. 2018 combined delays: AB = 8.3 d, AC = 9.9 d, BC = 18.8 +/- 1.6 d. Recorded for provenance (Step 58 characteristic-baseline use) but not used as proxy rows.",
+      "validation_status": "excluded_from_proxy_tally"
+    },
+    "B1608+656": {
+      "type": "quasar",
+      "z_lens": 0.63,
+      "z_src": 1.394,
+      "ref_delays": "Fassnacht et al. 2002; tabulated as A/C/D relative to image B (Suyu et al. 2006, MNRAS 366, 39)",
+      "ref_fluxes": "Surpi et al. 2003",
+      "images": ["A", "B", "C", "D"],
+      "reference_image": "B",
+      "orientation": "B-referenced",
+      "flux_ratios": {"A": 1.000, "B": 0.50, "C": 0.53, "D": 0.16},
+      "flux_note": "HST imaging flux ratios relative to A; resolved per-image.",
+      "delays": [
+        {"pair": "A-B", "value_days": 31.5, "err_plus_days": 1.5, "err_minus_days": 1.5,
+         "publication": "Fassnacht et al. 2002 (B-referenced per Suyu et al. 2006, MNRAS 366, 39)", "orientation_note": "A arrives 31.5 d after B; previously mislabelled dt_BA", "validation_status": "verified"},
+        {"pair": "C-B", "value_days": 36.0, "err_plus_days": 1.5, "err_minus_days": 1.5,
+         "publication": "Fassnacht et al. 2002 (B-referenced per Suyu et al. 2006, MNRAS 366, 39)", "orientation_note": "C arrives 36.0 d after B; previously mislabelled dt_CA", "validation_status": "verified"},
+        {"pair": "D-B", "value_days": 77.0, "err_plus_days": 1.5, "err_minus_days": 1.5,
+         "publication": "Fassnacht et al. 2002 (B-referenced per Suyu et al. 2006, MNRAS 366, 39)", "orientation_note": "D arrives 77.0 d after B; previously mislabelled dt_DA", "validation_status": "verified"}
+      ]
+    },
+    "J1206+4332": {
+      "type": "quasar",
+      "z_lens": 0.745,
+      "z_src": 1.789,
+      "ref_delays": "Eulaers et al. 2013",
+      "ref_fluxes": "Agnello et al. 2016",
+      "images": ["A", "B"],
+      "reference_image": "A",
+      "orientation": "A-referenced (double)",
+      "flux_ratios": {"A": 1.000, "B": 0.47},
+      "flux_note": "HST imaging flux ratios relative to A; resolved per-image.",
+      "delays": [
+        {"pair": "B-A", "value_days": 111.3, "err_plus_days": 3.0, "err_minus_days": 3.0,
+         "publication": "Eulaers et al. 2013", "orientation_note": "B arrives 111.3 d after A", "validation_status": "verified"}
+      ]
+    },
+    "SN Encore": {
+      "type": "supernova",
+      "z_lens": 0.338,
+      "z_src": 1.95,
+      "ref_delays": "Pierel et al. 2026",
+      "ref_fluxes": "Pierel et al. 2026",
+      "images": ["1a", "1b"],
+      "reference_image": "1a",
+      "orientation": "1a-referenced",
+      "flux_ratios": {"1a": 1.000, "1b": 1.486},
+      "flux_note": "mu_1b/mu_1a = 32.4/21.8 (Pierel et al. 2026), matches step_38.",
+      "delays": [
+        {"pair": "1b-1a", "value_days": -39.8, "err_plus_days": 3.9, "err_minus_days": 3.3,
+         "publication": "Pierel et al. 2026", "orientation_note": "1b leads 1a by 39.8 d", "validation_status": "verified"}
+      ],
+      "category_note": "Lensed supernova comparison row, reported separately from the TDCOSMO quasar-pair tally."
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "step": "65",
+  "status": "success",
+  "description": "Cosmological frame-term decomposition of cross-system lens-delay residuals.",
+  "per_system": {
+    "Refsdal": {
+      "observed_delay_days": 376.0,
+      "combined_prediction_days": 346.38197516536343,
+      "residual_sigma_days": 10.212223036712578,
+      "obs_over_pred": 1.0855068304882114,
+      "ratio_sigma": 0.031266828567651846,
+      "frame_correction_pct": 8.550683048821138
+    },
+    "Encore": {
+      "observed_delay_days": -39.8,
+      "combined_prediction_days": -35.71575912859324,
+      "residual_sigma_days": 3.8392908022890215,
+      "obs_over_pred": 1.1143540266553373,
+      "ratio_sigma": 0.10905385894360364,
+      "frame_correction_pct": 11.435402665533733
+    },
+    "H0pe-AB": {
+      "observed_delay_days": -116.6,
+      "combined_prediction_days": -104.59450284867567,
+      "residual_sigma_days": 10.413123787846995,
+      "obs_over_pred": 1.1147813395957675,
+      "ratio_sigma": 0.10038169485035206,
+      "frame_correction_pct": 11.478133959576752
+    }
+  },
+  "mean_ratio": 1.089926278375888,
+  "mean_ratio_sigma": 0.028792942068645164,
+  "coherence_chi2": 0.1314619448883344,
+  "coherence_dof": 2,
+  "direction_coherent": true,
+  "h0_tep_canonical": 68.18,
+  "implied_h0": {
+    "70.0": {
+      "h0_true_central": 64.22452728115503,
+      "h0_true_sigma": 1.6966405252178633
+    },
+    "71.1": {
+      "h0_true_central": 65.23376985271604,
+      "h0_true_sigma": 1.7233020191855724
+    },
+    "72.0": {
+      "h0_true_central": 66.05951377490233,
+      "h0_true_sigma": 1.7451159687955164
+    },
+    "73.0": {
+      "h0_true_central": 66.97700702177596,
+      "h0_true_sigma": 1.769353690584343
+    },
+    "73.3": {
+      "h0_true_central": 67.25225499583806,
+      "h0_true_sigma": 1.776625007120991
+    }
+  },
+  "pull_vs_tep_h0_sigma": {
+    "70.0": -2.3313557940254057,
+    "71.1": -1.7096423694068146,
+    "72.0": -1.2150975998238351,
+    "73.0": -0.6799053149326791,
+    "73.3": -0.5221951736823481
+  },
+  "verdict": "The per-system distance-scale ratios obs/pred are Refsdal=1.086, Encore=1.114, H0pe-AB=1.115. The inverse-variance mean ratio is 1.090 +/- 0.029 (coherence chi2/dof = 0.1/2). All ratios lie on the same side of unity: the observed delays are uniformly longer than the blind-model predictions, the signature of a distance scale larger than the modelers assumed, i.e. H0_true below the assumed ~71-73. For H0_assumed = 73.0 the implied true value is 67.0 +/- 1.8 km/s/Mpc, versus the TEP canonical normalization 68.18 (pull -0.7 sigma). The mass-sheet transform acts per system in either direction and does not explain cross-system coherence of sign.",
+  "caveats": [
+    "The modeler-assumed fiducial cosmologies are not documented in the upstream step artifacts; the implied-H0 interpretation brackets 70.0-73.3 as representative literature values; no per-model delay-normalization cosmology is yet documented in the upstream artifacts (the GLAFIC v3 json cites H0=70 only for the D_ls/D_s map-scaling computation, where H0 cancels exactly in the ratio \u2014 it does not document the delay normalization). The implied-H0 reading is unresolved until the per-model normalization cosmologies are traced to the source papers, and the obs/pred ratios themselves are the assumption-free observable. Per-system modeler cosmologies should be traced to the original modeling papers before the implied-H0 values are quoted as measurements.",
+    "Blind-model mass-sheet priors are per-system; the coherence argument is statistical (three independent systems, same direction).",
+    "The frame term is degenerate in a single system with mass-sheet rescaling; only cross-system coherence is diagnostic.",
+    "External-system residuals are individually ~1 sigma; the combined ratio is dominated by Refsdal leverage.",
+    "The lensing-implied H0 is not independent of the distance-ladder tension; it is a consistency relation, not a new measurement."
+  ]
+}

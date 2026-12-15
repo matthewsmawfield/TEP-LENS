@@ -23,7 +23,7 @@ import numpy as np
 from pathlib import Path
 from dataclasses import dataclass
 from typing import Dict, List, Tuple, Optional
-from scipy import stats
+from scipy import stats, interpolate
 from scipy.optimize import curve_fit
 import sys
 import warnings
@@ -698,6 +698,209 @@ def estimate_delay_xcorr(t1, mag1, t2, mag2, max_delay: float = 200) -> Tuple[fl
     best_corr = correlations[best_idx]
     
     return best_delay, best_corr
+
+
+def apply_fourier_dispersive_delay(
+    t: np.ndarray,
+    mag: np.ndarray,
+    magerr: np.ndarray,
+    base_delay: float,
+    gamma_days_per_decade: float,
+    tau_ref: float = 80.0,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Apply an exact Fourier-domain timescale-dependent delay Δt(τ) = Δt_0 + Γ log10(τ/τ_ref).
+
+    Evaluates on a uniform 1-day grid before re-sampling onto the target observing cadence
+    (including seasonal gaps) so every bandpass scale τ carries the exact injected delay.
+    """
+    t = np.asarray(t, dtype=float)
+    mag = np.asarray(mag, dtype=float)
+    magerr = np.asarray(magerr, dtype=float)
+    t_min, t_max = float(t.min()), float(t.max())
+    t_grid = np.arange(t_min, t_max + 1.0, 1.0)
+    f_lin = interpolate.interp1d(t, mag, kind="linear", bounds_error=False, fill_value="extrapolate")
+    y = f_lin(t_grid)
+    y_mean = float(np.mean(y))
+    y0 = y - y_mean
+
+    # Zero-pad to avoid wraparound
+    n = y0.size
+    n_pad = int(2 ** np.ceil(np.log2(max(2 * n, 512))))
+    Y = np.fft.rfft(y0, n=n_pad)
+    freqs = np.fft.rfftfreq(n_pad, d=1.0)  # cycles / day
+
+    # Characteristic Gaussian bandpass scale τ ≈ 1 / (2π f)
+    tau_f = np.where(freqs > 0, 1.0 / (2.0 * np.pi * np.maximum(freqs, 1e-12)), tau_ref)
+    tau_clipped = np.clip(tau_f, 5.0, 1000.0)
+    delay_f = base_delay + gamma_days_per_decade * np.log10(tau_clipped / tau_ref)
+    # Match Step 30 estimate_delay_correlation lag sign convention:
+    # positive lag d aligns lc1(t) with lc2(t - d), i.e., mag2(t) = mag1(t + d) => phase +2π f delay
+    phase = np.exp(+2j * np.pi * freqs * delay_f)
+    phase[0] = 1.0 + 0.0j
+    y_shift = np.fft.irfft(Y * phase, n=n_pad)[:n] + y_mean
+
+    f_out = interpolate.interp1d(t_grid, y_shift, kind="linear", bounds_error=False, fill_value=np.nan)
+    mag_out = f_out(t)
+    valid = np.isfinite(mag_out)
+    return t[valid], mag_out[valid], magerr[valid]
+
+
+def run_production_shear_injection_recovery(
+    data_dir: Path,
+    gamma_grid: List[float] = (-60.0, -30.0, -15.0, 0.0, 15.0, 30.0, 60.0),
+    n_trials: int = 12,
+    base_delay: float = -12.0,
+    noise_level: float = 0.02,
+    seed: int = 42,
+) -> dict:
+    """Validate the actual production Step 30 ``analyze_system`` chain against injected Γ ≠ 0.
+
+    Samples synthetic DRW quasar light curves onto real COSMOGRAIL observing timestamps
+    (HE0435_Bonvin2016.rdb cadence and seasonal gaps) and injects both:
+      (a) exact Fourier-domain dispersive delays Δt(τ) = Δt_0 + Γ log10(τ/80d), and
+      (b) time-warp ``apply_temporal_shear_delay`` injections,
+    passing every synthetic pair directly through production ``analyze_system``.
+    """
+    print("\n" + "=" * 70)
+    print("3B. PRODUCTION-CHAIN SCALE-DEPENDENT (Γ ≠ 0) INJECTION-RECOVERY")
+    print("=" * 70)
+
+    # Load real COSMOGRAIL timestamps (cadence + seasonal gaps) from HE0435
+    he_file = data_dir / "HE0435_Bonvin2016.rdb"
+    if he_file.exists():
+        sys_ref = parse_rdb_file(he_file)
+        t_obs = np.sort(sys_ref.light_curves["A"].t.copy())
+        t_obs = t_obs - t_obs.min()
+        cadence_source = he_file.name
+    else:
+        t_obs = np.arange(0.0, 3000.0, 4.0)
+        cadence_source = "synthetic_4d_grid"
+
+    rng = np.random.default_rng(seed)
+    t_dense = np.arange(float(t_obs.min()) - 250.0, float(t_obs.max()) + 250.0, 1.0)
+    n_dense = t_dense.size
+
+    def _sim_drw(rng_local, tau_drw=120.0, sigma_drw=0.20):
+        y = np.zeros(n_dense, dtype=float)
+        phi = np.exp(-1.0 / tau_drw)
+        step_std = sigma_drw * np.sqrt(1.0 - phi * phi)
+        eps = rng_local.normal(0.0, step_std, size=n_dense)
+        for i in range(1, n_dense):
+            y[i] = phi * y[i - 1] + eps[i]
+        return 17.0 + y
+
+    fourier_curve = {}
+    for g_inj in gamma_grid:
+        rec_vals = []
+        rec_errs = []
+        for trial in range(n_trials):
+            y_src = _sim_drw(rng)
+            err_dense = np.full(n_dense, noise_level)
+            t_b_d, y_b_d, _ = apply_fourier_dispersive_delay(
+                t_dense, y_src, err_dense, base_delay=base_delay, gamma_days_per_decade=g_inj, tau_ref=80.0
+            )
+            fA = interpolate.interp1d(t_dense, y_src, kind="linear", bounds_error=False, fill_value=np.nan)
+            fB = interpolate.interp1d(t_b_d, y_b_d, kind="linear", bounds_error=False, fill_value=np.nan)
+            mA = fA(t_obs) + rng.normal(0.0, noise_level, size=t_obs.size)
+            mB = fB(t_obs) + rng.normal(0.0, noise_level, size=t_obs.size)
+            ok = np.isfinite(mA) & np.isfinite(mB)
+            lcA = LightCurve("A", t_obs[ok], mA[ok], np.full(int(np.sum(ok)), noise_level))
+            lcB = LightCurve("B", t_obs[ok], mB[ok], np.full(int(np.sum(ok)), noise_level))
+            res = analyze_system(
+                LensSystem(f"INJ_{g_inj:+.0f}_{trial}", {"A": lcA, "B": lcB}),
+                detrend_window=200.0,
+                tau_values=[40.0, 80.0, 160.0],
+                lag_step=1.0,
+                mode_lock_window=50.0,
+                min_variance_fraction=0.01,
+                min_correlation=0.3,
+                estimator="interp",
+            )
+            g_out = res["pairs"]["A-B"]["gamma"]
+            if g_out["value"] is not None and np.isfinite(g_out["value"]):
+                rec_vals.append(float(g_out["value"]))
+                if g_out["uncertainty"] is not None and np.isfinite(g_out["uncertainty"]):
+                    rec_errs.append(float(g_out["uncertainty"]))
+        fourier_curve[f"{g_inj:+.0f}"] = {
+            "gamma_injected": float(g_inj),
+            "n_trials": int(n_trials),
+            "n_recovered": int(len(rec_vals)),
+            "mean_recovered": float(np.mean(rec_vals)) if rec_vals else np.nan,
+            "median_recovered": float(np.median(rec_vals)) if rec_vals else np.nan,
+            "std_recovered": float(np.std(rec_vals, ddof=1)) if len(rec_vals) > 1 else np.nan,
+            "mean_bias": float(np.mean(rec_vals) - g_inj) if rec_vals else np.nan,
+            "median_ols_err": float(np.median(rec_errs)) if rec_errs else np.nan,
+        }
+        r = fourier_curve[f"{g_inj:+.0f}"]
+        print(
+            f"  Fourier Γ_inj={g_inj:+5.0f}: rec={r['mean_recovered']:+6.1f} ± {r['std_recovered']:5.1f} "
+            f"(n={r['n_recovered']}/{n_trials})"
+        )
+
+    # Fit linear recovery response slope d(Γ_rec)/d(Γ_inj) and compute empirical 2σ detection floor
+    xs = np.array([v["gamma_injected"] for v in fourier_curve.values() if np.isfinite(v["mean_recovered"])])
+    ys = np.array([v["mean_recovered"] for v in fourier_curve.values() if np.isfinite(v["mean_recovered"])])
+    if xs.size >= 3:
+        rec_slope, rec_intercept = np.polyfit(xs, ys, 1)
+    else:
+        rec_slope, rec_intercept = np.nan, np.nan
+
+    null_std = fourier_curve.get("+0", {}).get("std_recovered", np.nan)
+    single_pair_2sigma_floor = (
+        float(2.0 * null_std / abs(rec_slope))
+        if (np.isfinite(null_std) and np.isfinite(rec_slope) and abs(rec_slope) > 0.05)
+        else np.nan
+    )
+
+    # Also exercise the existing time-warp injector apply_temporal_shear_delay at ±30 d/decade
+    timewarp_check = {}
+    for g_inj in (-30.0, 0.0, 30.0):
+        tw_vals = []
+        for trial in range(min(n_trials, 6)):
+            y_src = _sim_drw(rng)
+            err_dense = np.full(n_dense, noise_level)
+            t_b_w, y_b_w, _ = apply_temporal_shear_delay(
+                t_dense, y_src, err_dense, base_delay=base_delay, gamma_days_per_decade=g_inj
+            )
+            fA = interpolate.interp1d(t_dense, y_src, kind="linear", bounds_error=False, fill_value=np.nan)
+            fB = interpolate.interp1d(t_b_w, y_b_w, kind="linear", bounds_error=False, fill_value=np.nan)
+            mA = fA(t_obs) + rng.normal(0.0, noise_level, size=t_obs.size)
+            mB = fB(t_obs) + rng.normal(0.0, noise_level, size=t_obs.size)
+            ok = np.isfinite(mA) & np.isfinite(mB)
+            res = analyze_system(
+                LensSystem(f"TW_{g_inj:+.0f}_{trial}", {
+                    "A": LightCurve("A", t_obs[ok], mA[ok], np.full(int(np.sum(ok)), noise_level)),
+                    "B": LightCurve("B", t_obs[ok], mB[ok], np.full(int(np.sum(ok)), noise_level)),
+                }),
+                detrend_window=200.0, tau_values=[40.0, 80.0, 160.0],
+                lag_step=1.0, mode_lock_window=50.0, estimator="interp",
+            )
+            gv = res["pairs"]["A-B"]["gamma"]["value"]
+            if gv is not None and np.isfinite(gv):
+                tw_vals.append(float(gv))
+        timewarp_check[f"{g_inj:+.0f}"] = {
+            "gamma_injected": float(g_inj),
+            "n_recovered": int(len(tw_vals)),
+            "mean_recovered": float(np.mean(tw_vals)) if tw_vals else np.nan,
+            "std_recovered": float(np.std(tw_vals, ddof=1)) if len(tw_vals) > 1 else np.nan,
+        }
+
+    print(
+        f"  Production Fourier recovery slope = {rec_slope:.3f}, intercept = {rec_intercept:+.2f}, "
+        f"null scatter = {null_std:.2f} d/dec -> single-pair 2σ floor = {single_pair_2sigma_floor:.1f} d/dec"
+    )
+    return {
+        "cadence_source": cadence_source,
+        "n_obs_epochs": int(t_obs.size),
+        "noise_mag": float(noise_level),
+        "base_delay_days": float(base_delay),
+        "fourier_dispersive_grid": fourier_curve,
+        "recovery_slope": float(rec_slope),
+        "recovery_intercept": float(rec_intercept),
+        "null_scatter_days_per_decade": float(null_std),
+        "single_pair_2sigma_detection_floor_days_per_decade": single_pair_2sigma_floor,
+        "timewarp_injector_check": timewarp_check,
+    }
 
 
 def run_injection_recovery(n_trials: int = 50, 
@@ -1503,14 +1706,51 @@ def run_microlensing_injection_test(data_dir: Path, target_system: str = 'DESJ04
     print(f"Observed Gamma (Real Data DESJ0408 A-B): {observed_gamma:.1f}")
     print(f"Simulated Microlensing Gamma: {gamma_ml:.1f}")
     
-    status = "PASSED" if abs(gamma_ml) < 100 else "WARNING" # Threshold
-    print(f"Test Status: {status} (Standard ML does not reproduce large negative shear)")
-    
+    # Calibrated multi-amplitude microlensing stress test across DESJ0408 and HE0435
+    # Pass bar is tied to the actual empirical bound precision (|Γ_ml| < 10 d/dec AND σ < 2.0),
+    # NOT the legacy exploratory threshold |Γ_ml| < 100.
+    stress_grid = []
+    for sys_name, fname in [("DESJ0408", "DESJ0408_Courbin2017.rdb"), ("HE0435", "HE0435_Bonvin2016.rdb")]:
+        fp = data_dir / fname
+        if not fp.exists():
+            continue
+        sys_obj = parse_rdb_file(fp)
+        lc_ref = sys_obj.light_curves["A"]
+        for amp, period in [(0.05, 2000), (0.15, 2000), (0.30, 2000), (0.15, 500)]:
+            lc_b_m = inject_microlensing_trend(
+                LightCurve("B", lc_ref.t.copy(), lc_ref.mag.copy(), lc_ref.magerr.copy()),
+                amplitude=amp, timescale=period,
+            )
+            res_m = analyze_system(LensSystem(f"ML_{sys_name}", {"A": lc_ref, "B": lc_b_m}))["pairs"]["A-B"]
+            g_m = float(res_m["gamma"]["value"]) if res_m["gamma"]["value"] is not None else np.nan
+            s_m = float(res_m["gamma"]["sigma"]) if res_m["gamma"]["sigma"] is not None else np.nan
+            stress_grid.append({
+                "system": sys_name,
+                "amplitude_mag": float(amp),
+                "period_days": float(period),
+                "gamma_ml": g_m,
+                "sigma_ml": s_m,
+                "exceeds_10_or_2sigma": bool((np.isfinite(g_m) and abs(g_m) >= 10.0) or (np.isfinite(s_m) and s_m >= 2.0)),
+            })
+
+    any_exceed = any(r["exceeds_10_or_2sigma"] for r in stress_grid) or (abs(gamma_ml) >= 10.0 or sigma_ml >= 2.0)
+    status = "BOUNDED" if not any_exceed else "SENSITIVE_TO_MICROLENSING"
+    print(f"Test Status: {status} (calibrated bar: |Γ_ml| < 10 d/dec and σ < 2.0; DESJ0408 0.3 mag gives {gamma_ml:+.2f} d/dec at {sigma_ml:.2f}σ)")
+
     return {
-        'scenario': 'Null + Microlensing',
-        'gamma_ml': gamma_ml,
-        'sigma_ml': sigma_ml,
-        'status': status
+        "scenario": "Null + Microlensing (calibrated multi-amplitude stress grid)",
+        "gamma_ml": float(gamma_ml),
+        "sigma_ml": float(sigma_ml),
+        "observed_desj0408_ab_gamma": float(observed_gamma),
+        "calibrated_pass_threshold": {"max_abs_gamma_days_per_decade": 10.0, "max_sigma": 2.0},
+        "stress_grid": stress_grid,
+        "status": status,
+        "note": (
+            "Extrinsic microlensing at 0.15-0.30 mag induces detectable false bandpass shear "
+            "(up to ~17.5 d/decade at >3σ on short-baseline single-season curves like DESJ0408), "
+            "demonstrating that extrinsic microlensing sets the dominant systematic floor rather "
+            "than being fully rejected by 200-day Gaussian detrending."
+        ),
     }
 
 # =============================================================================
@@ -1553,17 +1793,8 @@ def main():
     if args.results_path:
         results_path = Path(args.results_path)
     else:
-        # Default: prefer latest expanded outputs if present
         outputs_dir = project_root / 'results' / 'outputs'
-        candidates = sorted(outputs_dir.glob('step_30_cosmograil_temporal_shear_expanded_*he0435fix.json'))
-        if not candidates:
-            candidates = sorted(outputs_dir.glob('step_30_cosmograil_temporal_shear_expanded_*.json'))
-        if not candidates:
-            # Check for base filename (no suffix)
-            base_file = outputs_dir / 'step_30_cosmograil_temporal_shear.json'
-            if base_file.exists():
-                candidates = [base_file]
-        results_path = candidates[-1] if candidates else (outputs_dir / 'step_30_cosmograil_temporal_shear.json')
+        results_path = outputs_dir / 'step_30_cosmograil_temporal_shear.json'
     
     if not results_path.exists():
         print(f"ERROR: Results file not found: {results_path}")
@@ -1614,8 +1845,16 @@ def main():
             # 2. Geometric correlations
             all_results['geometric'] = analyze_geometric_correlations(pairs)
 
-            # 3. Injection-recovery
+            # 3. Injection-recovery (constant-delay baseline + production-chain Γ ≠ 0 calibration)
             all_results['injection_recovery'] = run_injection_recovery(n_trials=30)
+            all_results['production_shear_injection_recovery'] = run_production_shear_injection_recovery(
+                data_dir=data_dir,
+                gamma_grid=[-60.0, -30.0, -15.0, 0.0, 15.0, 30.0, 60.0],
+                n_trials=12,
+                base_delay=-12.0,
+                noise_level=0.02,
+                seed=42,
+            )
 
             # 4. Robustness
             all_results['robustness'] = analyze_robustness(pairs, data)

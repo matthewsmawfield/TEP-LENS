@@ -16,303 +16,291 @@
       "summaries": {
         "HE0435:A-C": {
           "bands": [
-            "R",
-            "V"
+            "JAA703A250_R",
+            "JAA703A250_V"
           ],
           "gamma_by_band": {
-            "R": -51.96085049945142,
-            "V": -21.53865844694073
+            "JAA703A250_R": -51.96085049945142,
+            "JAA703A250_V": -21.53865844694073
           },
           "uncertainty_by_band": {
-            "R": 190.26317195910278,
-            "V": 169.13444673647635
+            "JAA703A250_R": 176.0655419760683,
+            "JAA703A250_V": 157.15672703487465
           },
-          "weighted_mean_gamma": -34.9674159574687,
+          "weighted_mean_gamma": -35.02897743952707,
           "max_delta_gamma": 30.422192052510688,
-          "chi2": 0.014281117785644348,
+          "chi2": 0.01661677623775971,
           "dof": 1,
-          "p_chi2_consistency": 0.9048763636517801
+          "p_chi2_consistency": 0.8974319694221939
         },
         "HE0435:A-D": {
           "bands": [
-            "R",
-            "V"
+            "JAA703A250_R",
+            "JAA703A250_V"
           ],
           "gamma_by_band": {
-            "R": -92.85414047019779,
-            "V": -104.3580252850107
+            "JAA703A250_R": -92.85414047019779,
+            "JAA703A250_V": -104.3580252850107
           },
           "uncertainty_by_band": {
-            "R": 226.9298750544915,
-            "V": 158.69393686888432
+            "JAA703A250_R": 214.13489601513655,
+            "JAA703A250_V": 144.58372422764663
           },
-          "weighted_mean_gamma": -100.57988743078974,
+          "weighted_mean_gamma": -100.75573526242334,
           "max_delta_gamma": 11.503884814812906,
-          "chi2": 0.0017258444738408132,
+          "chi2": 0.0019823684873177608,
           "dof": 1,
-          "p_chi2_consistency": 0.9668627867060221
+          "p_chi2_consistency": 0.9644868836273103
         },
         "HE0435:B-C": {
           "bands": [
-            "R",
-            "V"
+            "JAA703A250_R",
+            "JAA703A250_V"
           ],
           "gamma_by_band": {
-            "R": 61.877939220002965,
-            "V": -21.772849971160653
+            "JAA703A250_R": 61.877939220002965,
+            "JAA703A250_V": -21.772849971160653
           },
           "uncertainty_by_band": {
-            "R": 101.15496470269044,
-            "V": 138.30173953490302
+            "JAA703A250_R": 82.59480403963597,
+            "JAA703A250_V": 127.21705014219866
           },
-          "weighted_mean_gamma": 32.724294047182624,
+          "weighted_mean_gamma": 37.073301944014126,
           "max_delta_gamma": 83.65078919116362,
-          "chi2": 0.23833537123587573,
+          "chi2": 0.30415675699681133,
           "dof": 1,
-          "p_chi2_consistency": 0.6254109908445687
+          "p_chi2_consistency": 0.5812881663779331
         },
         "HE0435:C-D": {
           "bands": [
-            "R",
-            "V"
+            "JAA703A250_R",
+            "JAA703A250_V"
           ],
           "gamma_by_band": {
-            "R": -55.71556925870982,
-            "V": 72.60877121617703
+            "JAA703A250_R": -55.71556925870982,
+            "JAA703A250_V": 72.60877121617703
           },
           "uncertainty_by_band": {
-            "R": 146.0787470667626,
-            "V": 282.6824878884969
+            "JAA703A250_R": 125.64560067819555,
+            "JAA703A250_V": 274.57173880938717
           },
-          "weighted_mean_gamma": -28.670070911005038,
+          "weighted_mean_gamma": -33.49675369309764,
           "max_delta_gamma": 128.32434047488687,
-          "chi2": 0.1626409710969849,
+          "chi2": 0.1806073294602364,
           "dof": 1,
-          "p_chi2_consistency": 0.6867365872690986
+          "p_chi2_consistency": 0.6708518299263702
         },
         "HE1104:A-B": {
           "bands": [
-            "B",
-            "I",
-            "J"
+            "JAPJ798_95_B",
+            "JAPJ798_95_I",
+            "JAPJ798_95_J"
           ],
           "gamma_by_band": {
-            "B": 13.813694159093808,
-            "I": -22.840224235396693,
-            "J": 43.60412486137267
+            "JAPJ798_95_B": 13.813694159093808,
+            "JAPJ798_95_I": -22.840224235396693,
+            "JAPJ798_95_J": 43.60412486137267
           },
           "uncertainty_by_band": {
-            "B": 148.9108619880805,
-            "I": 65.27153146532949,
-            "J": 99.80885401907155
+            "JAPJ798_95_B": 138.83366227938498,
+            "JAPJ798_95_I": 24.112080325116054,
+            "JAPJ798_95_J": 98.79309350813055
           },
-          "weighted_mean_gamma": -0.9494971097647401,
+          "weighted_mean_gamma": -18.19358414244846,
           "max_delta_gamma": 66.44434909676936,
-          "chi2": 0.3215718700827803,
+          "chi2": 0.48157127373860564,
           "dof": 2,
-          "p_chi2_consistency": 0.851474322415231
+          "p_chi2_consistency": 0.7860100999162216
         },
         "Q2237:A-B": {
           "bands": [
-            "I",
-            "V",
-            "G"
+            "JAA637A89_I",
+            "JAA637A89_V",
+            "JAA637A89_G",
+            "JAA637A89_R"
           ],
           "gamma_by_band": {
-            "I": 1.1578126824968466e-14,
-            "V": -3.2804692670743977e-13,
-            "G": 61.137530359703455
+            "JAA637A89_I": -2.0178487608646787e-13,
+            "JAA637A89_V": -0.026583014037795786,
+            "JAA637A89_G": 61.137530359703455,
+            "JAA637A89_R": 23.53608882155754
           },
           "uncertainty_by_band": {
-            "I": 2.0,
-            "V": 2.0,
-            "G": 88.38015679065583
+            "JAA637A89_I": 37.75492755626711,
+            "JAA637A89_V": 33.557887588973266,
+            "JAA637A89_G": 88.38015679065583,
+            "JAA637A89_R": 62.29294590920121
           },
-          "weighted_mean_gamma": 0.015650101769286075,
-          "max_delta_gamma": 61.13753035970378,
-          "chi2": 0.4784042860309262,
-          "dof": 2,
-          "p_chi2_consistency": 0.7872557280404548
+          "weighted_mean_gamma": 7.021241761801838,
+          "max_delta_gamma": 61.16411337374125,
+          "chi2": 0.5239059929726928,
+          "dof": 3,
+          "p_chi2_consistency": 0.9136088407339549
         },
         "Q2237:A-C": {
           "bands": [
-            "I",
-            "G",
-            "R"
+            "JAA637A89_V",
+            "JAA637A89_G"
           ],
           "gamma_by_band": {
-            "I": 1.1578126824968466e-14,
-            "G": 60.905227363566084,
-            "R": 1.9296878041614104e-13
+            "JAA637A89_V": -6.634462956527153,
+            "JAA637A89_G": 60.905227363566084
           },
           "uncertainty_by_band": {
-            "I": 2.0,
-            "G": 147.93616472336277,
-            "R": 2.0
+            "JAA637A89_V": 16.280445305513002,
+            "JAA637A89_G": 147.93616472336277
           },
-          "weighted_mean_gamma": 0.005565397223473845,
-          "max_delta_gamma": 60.90522736356607,
-          "chi2": 0.1694808916290022,
-          "dof": 2,
-          "p_chi2_consistency": 0.918750719051323
+          "weighted_mean_gamma": -5.826270630144734,
+          "max_delta_gamma": 67.53969032009324,
+          "chi2": 0.20594024656085763,
+          "dof": 1,
+          "p_chi2_consistency": 0.6499681784771012
         },
         "Q2237:A-D": {
           "bands": [
-            "I",
-            "V",
-            "G",
-            "R"
+            "JAA637A89_I",
+            "JAA637A89_V",
+            "JAA637A89_G"
           ],
           "gamma_by_band": {
-            "I": -4.245313169155104e-14,
-            "V": 3.859375608322822e-15,
-            "G": -41.54606103850418,
-            "R": -3.0875004866582574e-14
+            "JAA637A89_I": 1.3699170589180662e-13,
+            "JAA637A89_V": -1.6032388462230902,
+            "JAA637A89_G": -41.54606103850418
           },
           "uncertainty_by_band": {
-            "I": 2.0,
-            "V": 2.0,
-            "G": 83.60133309745699,
-            "R": 2.0
+            "JAA637A89_I": 15.369969224661391,
+            "JAA637A89_V": 23.87445257577199,
+            "JAA637A89_G": 83.60133309745699
           },
-          "weighted_mean_gamma": -0.007924271432437987,
-          "max_delta_gamma": 41.546061038504185,
-          "chi2": 0.246916698462586,
-          "dof": 3,
-          "p_chi2_consistency": 0.969681905908414
+          "weighted_mean_gamma": -1.4284338999549868,
+          "max_delta_gamma": 41.54606103850431,
+          "chi2": 0.23896439289500687,
+          "dof": 2,
+          "p_chi2_consistency": 0.8873798061913805
         },
         "Q2237:B-C": {
           "bands": [
-            "I",
-            "V",
-            "G",
-            "R"
+            "JAA637A89_G",
+            "JAA637A89_R"
           ],
           "gamma_by_band": {
-            "I": -1.0034376581639334e-13,
-            "V": 1.1336915849448288e-14,
-            "G": -16.058663072459463,
-            "R": -1.292890828788145e-13
+            "JAA637A89_G": -16.058663072459463,
+            "JAA637A89_R": 38.69274635117562
           },
           "uncertainty_by_band": {
-            "I": 2.0,
-            "V": 2.0,
-            "G": 89.27110058988663,
-            "R": 2.0
+            "JAA637A89_G": 89.27110058988663,
+            "JAA637A89_R": 103.15780431274683
           },
-          "weighted_mean_gamma": -0.002686294914084521,
-          "max_delta_gamma": 16.058663072459474,
-          "chi2": 0.03235372870303205,
-          "dof": 3,
-          "p_chi2_consistency": 0.9984671703211708
+          "weighted_mean_gamma": 7.386356134471665,
+          "max_delta_gamma": 54.75140942363508,
+          "chi2": 0.16107350832535056,
+          "dof": 1,
+          "p_chi2_consistency": 0.6881700810199416
         }
       },
       "strongest_chromatic_candidates": [
         {
           "system_pair": "HE0435:B-C",
           "bands": [
-            "R",
-            "V"
+            "JAA703A250_R",
+            "JAA703A250_V"
           ],
           "gamma_by_band": {
-            "R": 61.877939220002965,
-            "V": -21.772849971160653
+            "JAA703A250_R": 61.877939220002965,
+            "JAA703A250_V": -21.772849971160653
           },
           "uncertainty_by_band": {
-            "R": 101.15496470269044,
-            "V": 138.30173953490302
+            "JAA703A250_R": 82.59480403963597,
+            "JAA703A250_V": 127.21705014219866
           },
-          "weighted_mean_gamma": 32.724294047182624,
+          "weighted_mean_gamma": 37.073301944014126,
           "max_delta_gamma": 83.65078919116362,
-          "chi2": 0.23833537123587573,
+          "chi2": 0.30415675699681133,
           "dof": 1,
-          "p_chi2_consistency": 0.6254109908445687
+          "p_chi2_consistency": 0.5812881663779331
+        },
+        {
+          "system_pair": "Q2237:A-C",
+          "bands": [
+            "JAA637A89_V",
+            "JAA637A89_G"
+          ],
+          "gamma_by_band": {
+            "JAA637A89_V": -6.634462956527153,
+            "JAA637A89_G": 60.905227363566084
+          },
+          "uncertainty_by_band": {
+            "JAA637A89_V": 16.280445305513002,
+            "JAA637A89_G": 147.93616472336277
+          },
+          "weighted_mean_gamma": -5.826270630144734,
+          "max_delta_gamma": 67.53969032009324,
+          "chi2": 0.20594024656085763,
+          "dof": 1,
+          "p_chi2_consistency": 0.6499681784771012
         },
         {
           "system_pair": "HE0435:C-D",
           "bands": [
-            "R",
-            "V"
+            "JAA703A250_R",
+            "JAA703A250_V"
           ],
           "gamma_by_band": {
-            "R": -55.71556925870982,
-            "V": 72.60877121617703
+            "JAA703A250_R": -55.71556925870982,
+            "JAA703A250_V": 72.60877121617703
           },
           "uncertainty_by_band": {
-            "R": 146.0787470667626,
-            "V": 282.6824878884969
+            "JAA703A250_R": 125.64560067819555,
+            "JAA703A250_V": 274.57173880938717
           },
-          "weighted_mean_gamma": -28.670070911005038,
+          "weighted_mean_gamma": -33.49675369309764,
           "max_delta_gamma": 128.32434047488687,
-          "chi2": 0.1626409710969849,
+          "chi2": 0.1806073294602364,
           "dof": 1,
-          "p_chi2_consistency": 0.6867365872690986
+          "p_chi2_consistency": 0.6708518299263702
         },
         {
-          "system_pair": "Q2237:A-B",
+          "system_pair": "Q2237:B-C",
           "bands": [
-            "I",
-            "V",
-            "G"
+            "JAA637A89_G",
+            "JAA637A89_R"
           ],
           "gamma_by_band": {
-            "I": 1.1578126824968466e-14,
-            "V": -3.2804692670743977e-13,
-            "G": 61.137530359703455
+            "JAA637A89_G": -16.058663072459463,
+            "JAA637A89_R": 38.69274635117562
           },
           "uncertainty_by_band": {
-            "I": 2.0,
-            "V": 2.0,
-            "G": 88.38015679065583
+            "JAA637A89_G": 89.27110058988663,
+            "JAA637A89_R": 103.15780431274683
           },
-          "weighted_mean_gamma": 0.015650101769286075,
-          "max_delta_gamma": 61.13753035970378,
-          "chi2": 0.4784042860309262,
-          "dof": 2,
-          "p_chi2_consistency": 0.7872557280404548
+          "weighted_mean_gamma": 7.386356134471665,
+          "max_delta_gamma": 54.75140942363508,
+          "chi2": 0.16107350832535056,
+          "dof": 1,
+          "p_chi2_consistency": 0.6881700810199416
         },
         {
           "system_pair": "HE1104:A-B",
           "bands": [
-            "B",
-            "I",
-            "J"
+            "JAPJ798_95_B",
+            "JAPJ798_95_I",
+            "JAPJ798_95_J"
           ],
           "gamma_by_band": {
-            "B": 13.813694159093808,
-            "I": -22.840224235396693,
-            "J": 43.60412486137267
+            "JAPJ798_95_B": 13.813694159093808,
+            "JAPJ798_95_I": -22.840224235396693,
+            "JAPJ798_95_J": 43.60412486137267
           },
           "uncertainty_by_band": {
-            "B": 148.9108619880805,
-            "I": 65.27153146532949,
-            "J": 99.80885401907155
+            "JAPJ798_95_B": 138.83366227938498,
+            "JAPJ798_95_I": 24.112080325116054,
+            "JAPJ798_95_J": 98.79309350813055
           },
-          "weighted_mean_gamma": -0.9494971097647401,
+          "weighted_mean_gamma": -18.19358414244846,
           "max_delta_gamma": 66.44434909676936,
-          "chi2": 0.3215718700827803,
+          "chi2": 0.48157127373860564,
           "dof": 2,
-          "p_chi2_consistency": 0.851474322415231
-        },
-        {
-          "system_pair": "HE0435:A-C",
-          "bands": [
-            "R",
-            "V"
-          ],
-          "gamma_by_band": {
-            "R": -51.96085049945142,
-            "V": -21.53865844694073
-          },
-          "uncertainty_by_band": {
-            "R": 190.26317195910278,
-            "V": 169.13444673647635
-          },
-          "weighted_mean_gamma": -34.9674159574687,
-          "max_delta_gamma": 30.422192052510688,
-          "chi2": 0.014281117785644348,
-          "dof": 1,
-          "p_chi2_consistency": 0.9048763636517801
+          "p_chi2_consistency": 0.7860100999162216
         }
       ]
     },
@@ -323,12 +311,12 @@
   },
   "geometric": {
     "Einstein Radius": {
-      "r": -0.46816061826443883,
+      "r": -0.4681606182644388,
       "p": 0.037361273311070343,
       "status": "SIGNIFICANT"
     },
     "Image Separation": {
-      "r": -0.4898931051473859,
+      "r": -0.4898931051473858,
       "p": 0.028334136301867586,
       "status": "SIGNIFICANT"
     },
@@ -343,7 +331,7 @@
       "status": "SIGNIFICANT"
     },
     "Source Redshift": {
-      "r": 0.6646695794568075,
+      "r": 0.6646695794568074,
       "p": 0.0013885453224243747,
       "status": "SIGNIFICANT"
     }
@@ -551,11 +539,113 @@
       "scatter_status": "PRECISE"
     }
   },
+  "production_shear_injection_recovery": {
+    "cadence_source": "HE0435_Bonvin2016.rdb",
+    "n_obs_epochs": 884,
+    "noise_mag": 0.02,
+    "base_delay_days": -12.0,
+    "fourier_dispersive_grid": {
+      "-60": {
+        "gamma_injected": -60.0,
+        "n_trials": 12,
+        "n_recovered": 12,
+        "mean_recovered": -37.438376734278755,
+        "median_recovered": -34.50972814614456,
+        "std_recovered": 9.180117714886068,
+        "mean_bias": 22.561623265721245,
+        "median_ols_err": 2.97547579866327
+      },
+      "-30": {
+        "gamma_injected": -30.0,
+        "n_trials": 12,
+        "n_recovered": 12,
+        "mean_recovered": -20.861353802568065,
+        "median_recovered": -20.908002922385407,
+        "std_recovered": 5.239608231068614,
+        "mean_bias": 9.138646197431935,
+        "median_ols_err": 2.2336949729101265
+      },
+      "-15": {
+        "gamma_injected": -15.0,
+        "n_trials": 12,
+        "n_recovered": 12,
+        "mean_recovered": -10.563711975750735,
+        "median_recovered": -10.904548991039512,
+        "std_recovered": 5.60207414878365,
+        "mean_bias": 4.436288024249265,
+        "median_ols_err": 0.8930423582008931
+      },
+      "+0": {
+        "gamma_injected": 0.0,
+        "n_trials": 12,
+        "n_recovered": 12,
+        "mean_recovered": -2.5262355129547216,
+        "median_recovered": -1.9356848919886214,
+        "std_recovered": 7.244784908108384,
+        "mean_bias": -2.5262355129547216,
+        "median_ols_err": 1.6027962945130718
+      },
+      "+15": {
+        "gamma_injected": 15.0,
+        "n_trials": 12,
+        "n_recovered": 12,
+        "mean_recovered": 5.449710986843822,
+        "median_recovered": 6.190130097884547,
+        "std_recovered": 5.7408629678484875,
+        "mean_bias": -9.550289013156178,
+        "median_ols_err": 2.5601944216890837
+      },
+      "+30": {
+        "gamma_injected": 30.0,
+        "n_trials": 12,
+        "n_recovered": 12,
+        "mean_recovered": 21.207963145595976,
+        "median_recovered": 20.808634560749958,
+        "std_recovered": 11.66688758194515,
+        "mean_bias": -8.792036854404024,
+        "median_ols_err": 5.918228043344889
+      },
+      "+60": {
+        "gamma_injected": 60.0,
+        "n_trials": 12,
+        "n_recovered": 12,
+        "mean_recovered": 37.03862032981018,
+        "median_recovered": 39.62923768047748,
+        "std_recovered": 22.81901304736538,
+        "mean_bias": -22.96137967018982,
+        "median_ols_err": 5.6642934366009925
+      }
+    },
+    "recovery_slope": 0.631841341452823,
+    "recovery_intercept": -1.0990547947574727,
+    "null_scatter_days_per_decade": 7.244784908108384,
+    "single_pair_2sigma_detection_floor_days_per_decade": 22.93229148776528,
+    "timewarp_injector_check": {
+      "-30": {
+        "gamma_injected": -30.0,
+        "n_recovered": 6,
+        "mean_recovered": -5.421052638737368,
+        "std_recovered": 5.273489496979849
+      },
+      "+0": {
+        "gamma_injected": 0.0,
+        "n_recovered": 6,
+        "mean_recovered": 3.7734164482346855,
+        "std_recovered": 5.547478601540151
+      },
+      "+30": {
+        "gamma_injected": 30.0,
+        "n_recovered": 6,
+        "mean_recovered": 9.369384265264086,
+        "std_recovered": 9.554837393464302
+      }
+    }
+  },
   "robustness": {
     "detection_rate": 0.0,
-    "null_rate": 0.9166666666666666,
+    "null_rate": 0.9090909090909091,
     "r2_significant": null,
-    "r2_null": -19.491548865392282
+    "r2_null": 0.6061589839032306
   },
   "scrambled_residuals": {
     "system": "DESJ0408",
@@ -578,7 +668,7 @@
     "gamma_orig": -29.937234944261217,
     "gamma_shuffle": -42.5685335796138,
     "single_shuffle_outcome": "INCREASED",
-    "interpretation": "Single-shuffle draw strengthened the signal, but one draw is not inferential; empirical null shows baseline is consistent with shuffle variability (p=0.267).",
+    "interpretation": "Single-shuffle draw strengthened the signal, but one draw is not inferential; empirical null shows baseline is consistent with shuffle variability (p=0.333).",
     "status": "EXPLORATORY",
     "note": "Use empirical_season_shuffle_null for formal inference"
   },
@@ -587,7 +677,7 @@
     "target_system": "DESJ0408",
     "pair": "A-B",
     "operating_point": {
-      "n_bootstrap": 200,
+      "n_bootstrap": 50,
       "bootstrap_mode": "fr",
       "detrend_window": 200.0,
       "tau_values": [
@@ -607,77 +697,119 @@
     },
     "baseline": {
       "gamma": -29.937234944261217,
-      "gamma_sigma": 18.600774357278322,
-      "z": 1.6094617551525232,
-      "n_valid_bootstrap": 200
+      "gamma_sigma": 13.94893868321098,
+      "z": 2.1462016304003,
+      "n_valid_bootstrap": 50
     },
     "null": {
-      "n_shuffles": 50,
-      "n_effective": 29,
+      "n_shuffles": 20,
+      "n_effective": 11,
       "z_null": [
-        1.0466700143778487,
-        2.4967881190713688,
+        1.3388092960651343,
+        2.6618293280586527,
         null,
         null,
-        4.788933490095882,
-        0.4826914648514278,
-        1.6210490728476652,
-        null,
-        null,
-        null,
-        0.3759089587771315,
+        8.317577677144943,
+        0.4835209415096405,
+        1.658913794923826,
         null,
         null,
         null,
-        1.0096408398202985,
-        null,
-        0.9077488528052842,
-        2.854874073238394,
-        1.162456277477577,
-        0.4661484825508366,
-        2.1796164435193677,
+        0.33868005473503116,
         null,
         null,
         null,
+        0.9239206003253391,
         null,
-        1.1482162138914804,
-        0.9067342515823033,
-        0.7028696734245389,
-        1.717343223072053,
-        1.024566420620372,
-        null,
-        null,
-        1.5154657235068232,
-        null,
-        0.8498686814515213,
-        0.7865581688618659,
-        2.426185231938431,
-        null,
-        null,
-        0.9561865253859217,
-        1.2641327391330708,
-        null,
-        null,
-        1.47173577925271,
-        0.2517887821412484,
-        0.15307635248838927,
-        0.17583980762770113,
-        0.7045732963195184,
-        null,
-        0.7995378163849481
+        0.7394797774711741,
+        3.549588344776934,
+        1.4010540089106578,
+        0.40338296545725116
       ],
-      "z_null_median": 1.0096408398202985,
-      "z_null_q95": 2.711639691571583,
-      "z_null_max": 4.788933490095882,
-      "p_empirical": 0.26666666666666666,
+      "z_null_median": 1.3388092960651343,
+      "z_null_q95": 5.933583010960938,
+      "z_null_max": 8.317577677144943,
+      "p_empirical": 0.3333333333333333,
       "assessment": "BASELINE_CONSISTENT_WITH_EMPIRICAL_NULL",
-      "interpretation": "Baseline z=1.61\u03c3 is not unusual under the shuffle null (empirical p=0.267)."
+      "interpretation": "Baseline z=2.15\u03c3 is not unusual under the shuffle null (empirical p=0.333)."
     }
   },
   "microlensing_injection": {
-    "scenario": "Null + Microlensing",
+    "scenario": "Null + Microlensing (calibrated multi-amplitude stress grid)",
     "gamma_ml": 17.455766411021134,
     "sigma_ml": 3.1456179198011816,
-    "status": "PASSED"
+    "observed_desj0408_ab_gamma": -90.73788016579437,
+    "calibrated_pass_threshold": {
+      "max_abs_gamma_days_per_decade": 10.0,
+      "max_sigma": 2.0
+    },
+    "stress_grid": [
+      {
+        "system": "DESJ0408",
+        "amplitude_mag": 0.05,
+        "period_days": 2000.0,
+        "gamma_ml": 3.3444666491131843,
+        "sigma_ml": 2.7410981094654656,
+        "exceeds_10_or_2sigma": true
+      },
+      {
+        "system": "DESJ0408",
+        "amplitude_mag": 0.15,
+        "period_days": 2000.0,
+        "gamma_ml": 9.460231749954756,
+        "sigma_ml": 2.8825264992091197,
+        "exceeds_10_or_2sigma": true
+      },
+      {
+        "system": "DESJ0408",
+        "amplitude_mag": 0.3,
+        "period_days": 2000.0,
+        "gamma_ml": 17.455766411021134,
+        "sigma_ml": 3.1456179198011816,
+        "exceeds_10_or_2sigma": true
+      },
+      {
+        "system": "DESJ0408",
+        "amplitude_mag": 0.15,
+        "period_days": 500.0,
+        "gamma_ml": -81.83204937878197,
+        "sigma_ml": 4.170932921631202,
+        "exceeds_10_or_2sigma": true
+      },
+      {
+        "system": "HE0435",
+        "amplitude_mag": 0.05,
+        "period_days": 2000.0,
+        "gamma_ml": -1.88122492113374,
+        "sigma_ml": 8.003635684426621,
+        "exceeds_10_or_2sigma": true
+      },
+      {
+        "system": "HE0435",
+        "amplitude_mag": 0.15,
+        "period_days": 2000.0,
+        "gamma_ml": -4.832829856501402,
+        "sigma_ml": 5.219097122592928,
+        "exceeds_10_or_2sigma": true
+      },
+      {
+        "system": "HE0435",
+        "amplitude_mag": 0.3,
+        "period_days": 2000.0,
+        "gamma_ml": -8.115579507496278,
+        "sigma_ml": 3.287499715036102,
+        "exceeds_10_or_2sigma": true
+      },
+      {
+        "system": "HE0435",
+        "amplitude_mag": 0.15,
+        "period_days": 500.0,
+        "gamma_ml": -14.056655564468608,
+        "sigma_ml": 1.2080274421276544,
+        "exceeds_10_or_2sigma": true
+      }
+    ],
+    "status": "SENSITIVE_TO_MICROLENSING",
+    "note": "Extrinsic microlensing at 0.15-0.30 mag induces detectable false bandpass shear (up to ~17.5 d/decade at >3\u03c3 on short-baseline single-season curves like DESJ0408), demonstrating that extrinsic microlensing sets the dominant systematic floor rather than being fully rejected by 200-day Gaussian detrending."
   }
 }

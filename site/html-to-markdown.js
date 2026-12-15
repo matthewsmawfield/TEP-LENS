@@ -46,7 +46,7 @@ class HTMLToMarkdownConverter {
                 .replace(/<br\s*\/?>/gi, ' ')
                 .replace(/<sub[^>]*>([\s\S]*?)<\/sub>/gi, '<sub>$1</sub>')
                 .replace(/<sup[^>]*>([\s\S]*?)<\/sup>/gi, '<sup>$1</sup>')
-                .replace(/<\/?(?!sub|sup)[a-zA-Z][^>]*>/g, '')
+                .replace(/<\/?(?!sub|sup)[a-zA-Z][^>]*>/g, ' ')
         )
             .replace(/\s+/g, ' ')
             .trim();

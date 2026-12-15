@@ -167,8 +167,17 @@ def main():
                     step05_name = k
         dt_char_d = np.nan
         if step05_name:
-            pairs = s05_systems[step05_name].get("pair_results", {})
-            vals = [abs(p.get("dt_obs_days", 0.0)) for p in pairs.values()]
+            step05_system = s05_systems[step05_name]
+            pairs = step05_system.get("pair_results", [])
+            vals = [abs(p.get("dt_obs_days", 0.0)) for p in pairs]
+            # Characteristic delay convention: MAXIMUM measured image-pair
+            # baseline, including provenance magnitudes. For PG1115 this
+            # picks up BC = 18.8 d (Bonvin et al. 2018), replacing the
+            # pre-audit 14.3 d (Schechter-era) and intermediate 9.9 d
+            # (AC-only) values. Magnitudes may be scalars or dicts
+            # {"value": ..., "err": ...} (issues.md #67).
+            for m in step05_system["metadata"].get("delay_magnitudes_days", {}).values():
+                vals.append(float(m["value"]) if isinstance(m, dict) else float(m))
             if vals:
                 dt_char_d = max(vals)
 

@@ -1,27 +1,32 @@
 #!/usr/bin/env python3
-"""Step 30: COSMOGRAIL Temporal Shear Analysis
-============================================
+"""Step 30: COSMOGRAIL Variability-Timescale Dispersion / Achromaticity Test
+===========================================================================
 
-This script tests the TEP-LENS prediction that time delays in strongly lensed quasars
-should exhibit scale-dependent behavior ("temporal shear") if gravitational lensing includes
-a temporal transport component beyond standard General Relativity.
+This script tests whether strongly lensed quasar time delays exhibit any
+variability-timescale dispersion Γ = d(Δt)/d(log₁₀ τ) across bandpass
+timescales τ in COSMOGRAIL and companion monitoring light curves.
 
 THEORETICAL BACKGROUND
 ----------------------
-In standard GR, the time delay between lensed images is a single constant value
-determined by the Shapiro delay and geometric path difference. TEP-LENS predicts
-that different frequency components of the quasar variability may experience
-slightly different effective delays due to temporal transport effects.
+Under the canonical unstretched-space temporal metric of TEP,
+g̃_00 = -A²(φ)(1 + 2Φ_N/c²), g̃_ij = (1 - 2Φ_N/c²) δ_ij, null geodesics are
+strictly non-dispersive and the scalar field φ(x) is quasi-static across
+quasar variability timescales (φ̇/φ ~ H_0 << τ⁻¹). Both GR and the canonical
+TEP temporal metric therefore predict strictly timescale-independent delays:
+
+    Γ ≡ d(Δt)/d(log₁₀ τ) = 0  [days per decade of variability timescale]
+
+while any differential image-to-image offset enters achromatically in the
+broadband delay. Measuring Γ on uniformly quality-gated monitoring curves
+(paired with production-chain injection–recovery sensitivity calibration in
+Step 31) places a quantitative empirical bound on dispersive transport.
 
 KEY OBSERVABLE
 --------------
-Γ = d(Δt)/d(log τ)  [units: days per decade of timescale]
+Γ = d(Δt)/d(log₁₀ τ)  [units: days per decade of timescale]
 
-This is the "temporal shear" - the slope of measured time delay versus the
-logarithm of the variability timescale τ being probed.
-
-- Null hypothesis (GR): Γ = 0 (single constant delay at all timescales)
-- TEP-LENS prediction: Γ ≠ 0 (scale-dependent delay, should be achromatic)
+- GR and canonical unstretched-space TEP prediction: Γ = 0 (non-dispersive)
+- Dispersive transport alternative: Γ ≠ 0 (bounded empirically by Step 30/31)
 
 METHODOLOGY OVERVIEW
 --------------------
@@ -364,14 +369,18 @@ def parse_multiband_csv(filepath: Path) -> Optional[LensSystem]:
     
     fname = filepath.stem.lower()
     
-    # Extract system ID and band from filename
-    # Patterns: he0435_JAA703A250_R.csv, he1104_JApJ798_95_B.csv, q2237_JAA637A89_g.csv
+    # Extract system ID, provenance source tag, and band from filename
+    # Patterns: he0435_JAA703A250_R.csv, he1104_JApJ798_95_B.csv,
+    #           q2237_JAA637A89_g.csv, q2237_vakulik_JAA420_447_V.csv
     parts = fname.split("_")
     if len(parts) < 2:
         return None
-    
+
     system_id = parts[0].upper()
     band = parts[-1].upper() if len(parts[-1]) <= 2 else "R"
+    middle_tokens = [p.upper() for p in parts[1:-1] if p]
+    source_tag = "_".join(middle_tokens) if middle_tokens else "SRC"
+    unique_system_id = f"{system_id}_{source_tag}_{band}"
     
     try:
         with open(filepath, "r") as f:
@@ -503,26 +512,31 @@ def parse_multiband_csv(filepath: Path) -> Optional[LensSystem]:
     
     # Build LightCurve objects
     light_curves = {}
+    # Pre-committed uniform minimum sampling gate across all RDB and CSV datasets
+    # (prevents sparse <40-epoch historical curves from bypassing bandpass filtering)
+    min_epochs = 40
+    max_median_cadence_days = 20.0
     for label in image_cols:
-        # Minimum epochs threshold: adaptive based on data quality
-        # Historical datasets (Vakulik et al.) have fewer epochs but longer baselines
-        # Modern datasets (COSMOGRAIL) have more epochs with denser sampling
-        # Threshold ensures sufficient data for reliable delay measurement
-        # - 15 epochs: minimum for historical data (e.g., Q2237 Vakulik has 17 epochs)
-        # - 20 epochs: standard for modern light curves with seasonal gaps
-        min_epochs = 15 if time_format == "calendar" else 20
-        if len(data[label]["t"]) >= min_epochs:
-            light_curves[label] = LightCurve(
-                label=label,
-                t=np.array(data[label]["t"]),
-                mag=np.array(data[label]["mag"]),
-                magerr=np.array(data[label]["err"]),
-            )
-    
+        t_arr = np.array(data[label]["t"], dtype=float)
+        if len(t_arr) < min_epochs:
+            continue
+        t_sorted = np.sort(t_arr)
+        dt_pos = np.diff(t_sorted)
+        dt_pos = dt_pos[dt_pos > 0]
+        med_cadence = float(np.median(dt_pos)) if dt_pos.size > 0 else np.inf
+        if med_cadence > max_median_cadence_days:
+            continue
+        light_curves[label] = LightCurve(
+            label=label,
+            t=t_arr,
+            mag=np.array(data[label]["mag"], dtype=float),
+            magerr=np.array(data[label]["err"], dtype=float),
+        )
+
     if len(light_curves) < 2:
         return None
-    
-    return LensSystem(system_id=f"{system_id}_{band}", light_curves=light_curves, band=band)
+
+    return LensSystem(system_id=unique_system_id, light_curves=light_curves, band=band)
 
 
 def detrend_lightcurve(lc: LightCurve, window_days: float = 200.0) -> LightCurve:
@@ -1012,18 +1026,38 @@ def bandpass_filter(
         filtered signal is noise-dominated and should not be used for delay
         estimation.
     """
-    if len(lc.t) < 20:
-        return lc
-    
+    def _nan_rejected_lc() -> LightCurve:
+        return LightCurve(
+            label=lc.label,
+            t=lc.t.copy(),
+            mag=np.full_like(lc.mag, np.nan, dtype=float),
+            magerr=lc.magerr.copy(),
+        )
+
+    # Never silently return the unfiltered curve for sparse light curves:
+    # doing so manufactures identical delays across tau and machine-zero Gamma.
+    if len(lc.t) < 40:
+        return _nan_rejected_lc()
+
+    t_min, t_max = float(np.min(lc.t)), float(np.max(lc.t))
+    if (t_max - t_min) < max(tau_center, 60.0):
+        return _nan_rejected_lc()
+
+    dt_pos = np.diff(np.sort(lc.t))
+    dt_pos = dt_pos[dt_pos > 0]
+    if dt_pos.size == 0 or float(np.median(dt_pos)) > 20.0:
+        return _nan_rejected_lc()
+
     # Interpolate to uniform grid
-    t_min, t_max = lc.t.min(), lc.t.max()
     dt = 1.0  # 1 day
     t_uniform = np.arange(t_min, t_max, dt)
-    
+    if t_uniform.size < 40:
+        return _nan_rejected_lc()
+
     # Use NaN for out-of-bounds instead of extrapolation
     f_interp = interpolate.interp1d(lc.t, lc.mag, kind="linear", bounds_error=False, fill_value=np.nan)
     mag_uniform = f_interp(t_uniform)
-    
+
     # Mark large gaps (>30 days) as NaN to avoid interpolating across seasons
     gap_threshold = 30.0  # days
     for i in range(len(lc.t) - 1):
@@ -1031,9 +1065,9 @@ def bandpass_filter(
             gap_start, gap_end = lc.t[i], lc.t[i+1]
             gap_mask = (t_uniform > gap_start) & (t_uniform < gap_end)
             mag_uniform[gap_mask] = np.nan
-    
+
     if not np.any(np.isfinite(mag_uniform)):
-        return lc
+        return _nan_rejected_lc()
     
     # Difference of Gaussians
     sigma_low = tau_center * (1 - tau_width_factor) / dt
@@ -1134,13 +1168,23 @@ def compute_multiscale_delays(
             lc2_bp = bandpass_filter(lc2, tau)
         
         # Check if bandpass filter preserves sufficient signal
-        var_bp_1 = np.nanvar(lc1_bp.mag)
-        var_bp_2 = np.nanvar(lc2_bp.mag)
-        
-        frac_1 = var_bp_1 / var_orig_1 if var_orig_1 > 0 else 0
-        frac_2 = var_bp_2 / var_orig_2 if var_orig_2 > 0 else 0
-        
-        if frac_1 < min_variance_fraction or frac_2 < min_variance_fraction:
+        fin1 = np.isfinite(lc1_bp.mag)
+        fin2 = np.isfinite(lc2_bp.mag)
+        if np.sum(fin1) < 20 or np.sum(fin2) < 20:
+            results[tau] = (np.nan, np.nan, np.nan)
+            continue
+        var_bp_1 = float(np.var(lc1_bp.mag[fin1]))
+        var_bp_2 = float(np.var(lc2_bp.mag[fin2]))
+
+        frac_1 = var_bp_1 / var_orig_1 if (np.isfinite(var_orig_1) and var_orig_1 > 0) else 0.0
+        frac_2 = var_bp_2 / var_orig_2 if (np.isfinite(var_orig_2) and var_orig_2 > 0) else 0.0
+
+        if (
+            not np.isfinite(frac_1)
+            or not np.isfinite(frac_2)
+            or frac_1 < min_variance_fraction
+            or frac_2 < min_variance_fraction
+        ):
             # Insufficient signal at this timescale
             results[tau] = (np.nan, np.nan, np.nan)
             continue
@@ -2026,10 +2070,18 @@ def main():
     all_results = {
         "step": "30",
         "status": "success",
+        "schema_version": "3.0-uniform-sampling-gate-no-overwrite",
         "analysis_date": datetime.now().isoformat(),
         "detrend_window_days": args.detrend_window,
         "tau_values": tau_values,
         "n_bootstrap": args.n_bootstrap,
+        "sampling_gate": {
+            "min_epochs_per_image": 40,
+            "max_median_cadence_days": 20.0,
+            "bandpass_bypass_forbidden": True,
+            "duplicate_system_id_is_error": True,
+        },
+        "excluded_sparse_files": [],
         "systems": {},
     }
     
@@ -2046,7 +2098,24 @@ def main():
         
         if system.n_images < 2:
             print_status(f"  Skipping: only {system.n_images} image(s)", "WARNING")
+            all_results["excluded_sparse_files"].append({"file": rdb_file.name, "reason": "fewer_than_2_images"})
             continue
+
+        # Apply the same pre-committed uniform sampling gate (>=40 epochs, <=20 d median cadence)
+        kept_lcs = {}
+        for img_lbl, lc_obj in system.light_curves.items():
+            dt_pos = np.diff(np.sort(lc_obj.t))
+            dt_pos = dt_pos[dt_pos > 0]
+            med_cad = float(np.median(dt_pos)) if dt_pos.size > 0 else np.inf
+            if len(lc_obj.t) >= 40 and med_cad <= 20.0:
+                kept_lcs[img_lbl] = lc_obj
+        if len(kept_lcs) < 2:
+            print_status(f"  Skipping {rdb_file.name}: fails uniform sampling gate (>=40 epochs, <=20 d cadence)", "WARNING")
+            all_results["excluded_sparse_files"].append({"file": rdb_file.name, "reason": "failed_uniform_sampling_gate"})
+            continue
+        system = LensSystem(system_id=system.system_id, light_curves=kept_lcs, band=system.band)
+        if system.system_id in all_results["systems"]:
+            raise ValueError(f"Duplicate system_id collision detected for {rdb_file.name}: {system.system_id}")
         
         print_status(f"  System {system.system_id}: {system.n_images} images, "
                     f"{system.get_image_pairs()} pairs")
@@ -2106,6 +2175,8 @@ def main():
                 pair_data["gamma"]["sigma"] = gamma_sigma
                 pair_data["gamma"]["p_value"] = gamma_pvalue
         
+        results["source_file"] = rdb_file.name
+        results["source_kind"] = "cosmograil_rdb"
         all_results["systems"][system.system_id] = results
         
         # Collect gamma summary
@@ -2136,12 +2207,17 @@ def main():
             continue
         
         if system is None:
-            print_status(f"  Skipping: failed to parse CSV (insufficient data or unsupported format)", "WARNING")
+            print_status(f"  Skipping: failed uniform sampling gate or unsupported format ({csv_file.name})", "WARNING")
+            all_results["excluded_sparse_files"].append({"file": csv_file.name, "reason": "failed_uniform_sampling_gate_or_parse"})
             continue
-        
+
         if system.n_images < 2:
             print_status(f"  Skipping: only {system.n_images} image(s) found (need >= 2)", "WARNING")
+            all_results["excluded_sparse_files"].append({"file": csv_file.name, "reason": "fewer_than_2_images"})
             continue
+
+        if system.system_id in all_results["systems"]:
+            raise ValueError(f"Duplicate system_id collision detected for {csv_file.name}: {system.system_id}")
         
         print_status(f"  System {system.system_id}: {system.n_images} images, "
                     f"{system.get_image_pairs()} pairs")
@@ -2200,6 +2276,8 @@ def main():
                 pair_data["gamma"]["sigma"] = gamma_sigma
                 pair_data["gamma"]["p_value"] = gamma_pvalue
         
+        results["source_file"] = csv_file.name
+        results["source_kind"] = "multiband_csv"
         all_results["systems"][system.system_id] = results
         
         # Collect gamma summary
@@ -2219,41 +2297,87 @@ def main():
                 "passes_practical_cuts": bool(gamma_data.get("passes_practical_cuts", False)),
             })
     
-    # Summary statistics
+    # Summary statistics (full valid sample + high-cadence COSMOGRAIL RDB subset)
     valid_gammas = [g for g in gamma_summary if np.isfinite(g["gamma"])]
-    
-    if valid_gammas:
-        gamma_values = [g["gamma"] for g in valid_gammas]
-        gamma_sigmas_raw = [g["gamma_sigma"] for g in valid_gammas if np.isfinite(g["gamma_sigma"])]
-        gamma_sigmas = [
+
+    def _summarize_group(items):
+        if not items:
+            return {"n_pairs_valid": 0}
+        vals = np.array([g["gamma"] for g in items], dtype=float)
+        errs = np.array([g["gamma_err"] for g in items], dtype=float)
+        sigs_raw = [g["gamma_sigma"] for g in items if np.isfinite(g["gamma_sigma"])]
+        sigs_cut = [
             g["gamma_sigma"]
-            for g in valid_gammas
+            for g in items
             if bool(g.get("passes_practical_cuts", False)) and np.isfinite(g["gamma_sigma"])
         ]
-        
+        # Inverse-variance weighted mean (only finite positive errors)
+        ok_w = np.isfinite(errs) & (errs > 0)
+        if np.any(ok_w):
+            w = 1.0 / (errs[ok_w] ** 2)
+            ivw_mean = float(np.sum(w * vals[ok_w]) / np.sum(w))
+            ivw_se = float(1.0 / np.sqrt(np.sum(w)))
+            ivw_bound95 = float(abs(ivw_mean) + 1.96 * ivw_se)
+        else:
+            ivw_mean, ivw_se, ivw_bound95 = np.nan, np.nan, np.nan
+        n_machine_zero = int(np.sum(np.abs(vals) < 1e-10))
+        return {
+            "n_pairs_valid": int(len(items)),
+            "n_machine_zero": n_machine_zero,
+            "gamma_mean": float(np.mean(vals)),
+            "gamma_std": float(np.std(vals)),
+            "gamma_median": float(np.median(vals)),
+            "gamma_iqr": float(np.percentile(vals, 75) - np.percentile(vals, 25)),
+            "gamma_ivw_mean": ivw_mean,
+            "gamma_ivw_se": ivw_se,
+            "gamma_ivw_abs_95cl_upper": ivw_bound95,
+            "max_gamma_sigma": float(max(sigs_cut)) if sigs_cut else np.nan,
+            "n_significant_2sigma_raw": sum(1 for s in sigs_raw if s > 2),
+            "n_significant_3sigma_raw": sum(1 for s in sigs_raw if s > 3),
+            "n_significant_2sigma": sum(1 for s in sigs_cut if s > 2),
+            "n_significant_3sigma": sum(1 for s in sigs_cut if s > 3),
+        }
+
+    # Verify zero collision arithmetic mismatch
+    total_pairs_in_systems = sum(len(sdata.get("pairs", {})) for sdata in all_results["systems"].values())
+    assert total_pairs_in_systems == len(gamma_summary) or bool(include_pairs), (
+        f"Pair count mismatch: systems={total_pairs_in_systems} vs summary={len(gamma_summary)}"
+    )
+
+    if valid_gammas:
+        rdb_system_ids = {
+            sid for sid, sdata in all_results["systems"].items()
+            if sdata.get("source_kind") != "multiband_csv"
+        }
+        valid_rdb = [g for g in valid_gammas if g["system"] in rdb_system_ids]
+        valid_csv = [g for g in valid_gammas if g["system"] not in rdb_system_ids]
+
+        full_stat = _summarize_group(valid_gammas)
+        rdb_stat = _summarize_group(valid_rdb)
+        csv_stat = _summarize_group(valid_csv)
+
         all_results["summary"] = {
             "n_systems": len(all_results["systems"]),
+            "n_systems_rdb": len(rdb_system_ids),
+            "n_systems_csv": len(all_results["systems"]) - len(rdb_system_ids),
             "n_pairs_analyzed": len(gamma_summary),
-            "n_pairs_valid": len(valid_gammas),
-            "gamma_mean": float(np.mean(gamma_values)),
-            "gamma_std": float(np.std(gamma_values)),
-            "gamma_median": float(np.median(gamma_values)),
-            "max_gamma_sigma": float(max(gamma_sigmas)) if gamma_sigmas else np.nan,
-            "n_significant_2sigma_raw": sum(1 for s in gamma_sigmas_raw if s > 2),
-            "n_significant_3sigma_raw": sum(1 for s in gamma_sigmas_raw if s > 3),
-            "n_significant_2sigma": sum(1 for s in gamma_sigmas if s > 2),
-            "n_significant_3sigma": sum(1 for s in gamma_sigmas if s > 3),
+            "n_pairs_in_systems_dict": total_pairs_in_systems,
+            **full_stat,
+            "rdb_primary_subset": rdb_stat,
+            "multiband_csv_subset": csv_stat,
         }
-        
-        # TEP-GL interpretation
+
         n_sig = all_results["summary"]["n_significant_2sigma"]
         if n_sig == 0:
-            interpretation = "NULL: No significant temporal shear detected. Consistent with GR (single constant delay)."
+            interpretation = (
+                "NULL (consistent with non-dispersive GR and canonical unstretched-space TEP): "
+                "No pair exceeds 2σ under practical cuts; zero machine-zero filter-bypass artifacts."
+            )
         elif n_sig == 1:
-            interpretation = "MARGINAL: One pair shows >2σ temporal shear. Could be statistical fluctuation or systematics."
+            interpretation = "MARGINAL: One pair shows >2σ slope under practical cuts (evaluate against Step 31 microlensing sensitivity)."
         else:
-            interpretation = f"CANDIDATE: {n_sig} pairs show >2σ temporal shear. Warrants further investigation."
-        
+            interpretation = f"CANDIDATE: {n_sig} pairs show >2σ slope under practical cuts (evaluate against Step 31 microlensing sensitivity)."
+
         all_results["summary"]["interpretation"] = interpretation
     else:
         all_results["summary"] = {

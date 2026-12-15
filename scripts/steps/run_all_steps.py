@@ -48,6 +48,8 @@ STEPS = [
     "step_34_agnostic_rank_test.py",              # Ansatz-free rank test
     "step_35_single_contrast_dominance.py",       # Signal-energy concentration and effective degrees of freedom
     "step_36_falsification_forward_prediction.py", # Forward-prediction falsification thresholds for SN 2025wny
+    "step_36b_sn2025wny_measured_baseline_update.py", # Post-measurement proxy evaluation on the measured 65.7 d A-D baseline
+    "step_36c_sn2025wny_action_delay.py",         # Action-derived channel-U delay on published two-deflector lens geometry
     "step_37_multi_system_evidence.py",           # Multi-system evidence accumulation projection
     "step_38_cosmograil_cross_system.py",         # COSMOGRAIL cross-system directional consistency diagnostic
     "step_38_sn_encore_residuals.py",             # SN Encore blind-prediction residual test
@@ -68,11 +70,15 @@ STEPS = [
     "step_054_transfer_kernel_first_principles.py", # Phenomenological Jacobian transfer-kernel ansatz diagnostic
     "step_055_tdcosmo_kernel_test.py",            # Cross-system kernel consistency audit: TDCOSMO sample data availability
     "step_58_h0_channel_audit.py",                # H0LiCOW/TDCOSMO-class time-delay channel audit under the TEP mechanism (issue 11-9)
+    "step_65_cosmological_frame_term.py",           # Cosmological frame-term decomposition of cross-system delay residuals
+    "step_66_joint_frame_differential.py",        # Frame-anchored joint decomposition of cross-system delay residuals
+    "step_67_within_system_ratio.py",             # Frame-free within-system delay-ratio test for SN H0pe
     "step_60_mass_slip_two_directions.py",        # Two-direction mass-sheet slip bookkeeping: per-system implied slips, counter-direction bounds, negative-slip census
     "step_061_backreaction_lens_solve.py",        # Coupled scalar+lens solve: alpha(phi) = Psi_phi evaluated on the GLAFIC map; derived channel bound
     "step_062_disformal_lens_path.py",            # Disformal delay on lens paths: correct GW170817->B0 bound transfer (replaces step_58 per-length transfer)
     "step_063_nfw_deprojection.py",               # NFW+galaxy deprojection of GLAFIC kappa map: decisive disformal B0 under the measured halo profile
     "step_064_two_branch_backreaction_solve.py",  # Selected-sector stress tensor lensing solve: exact static-branch rho_phi = -P, anisotropic-LOS bookkeeping, scalar/phantom column ratio
+    "step_68_full_fermat_delay_closure.py",       # Complete dipole-invariant sigma=1 Fermat time-delay closure (SN Refsdal + SN 2025wny)
     "step_20_external_completeness_synthesis.py", # Completeness-aware Tier-A significance synthesis from steps 16+19
 ]
 

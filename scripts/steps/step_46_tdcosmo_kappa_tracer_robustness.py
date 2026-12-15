@@ -64,7 +64,7 @@ def main():
     system_results = []
     for sys_name, sys_data in systems.items():
         meta = sys_data.get("metadata", {})
-        pair_results = sys_data.get("pair_results", {})
+        pair_results = sys_data.get("pair_results", [])
 
         if not pair_results:
             continue
@@ -74,11 +74,11 @@ def main():
         best_pair = None
         best_data = None
 
-        for pair_key, pair_data in pair_results.items():
+        for pair_data in pair_results:
             R_pred = pair_data.get("tep_predicted_shift_days", 0.0)
             if abs(R_pred) > max_abs_R:
                 max_abs_R = abs(R_pred)
-                best_pair = pair_key
+                best_pair = pair_data.get("pair")
                 best_data = pair_data
 
         if best_data is None:
@@ -90,9 +90,11 @@ def main():
             "z_src": meta.get("z_src"),
             "max_contrast_pair": best_pair,
             "dt_days": float(best_data.get("dt_obs_days", 0.0)),
-            "flux_ratio": float(best_data.get("flux_ratio_i_A", 1.0)),
+            "flux_ratio": float(10.0 ** best_data.get("log10_flux_ratio", 0.0)),
             "log10_flux_ratio": float(best_data.get("log10_flux_ratio", 0.0)),
             "tep_predicted_shift_days": float(best_data.get("tep_predicted_shift_days", 0.0)),
+            "abs_predicted_shift_days": float(max_abs_R),
+            "passes_noise_ceiling": bool(best_data.get("passes_noise_ceiling", False)),
         })
 
     n = len(system_results)
@@ -100,7 +102,10 @@ def main():
         print_status("No valid systems found.", "ERROR")
         return
 
-    shifts = np.array([r["tep_predicted_shift_days"] for r in system_results])
+    # Explicit absolute amplitudes for the magnitude distribution: the
+    # signed shift can be negative for pairs whose first image is less
+    # magnified, so magnitude summaries must use |shift| (issues.md #67).
+    shifts = np.array([r["abs_predicted_shift_days"] for r in system_results])
 
     print_status(f"\nSystem predictions (largest contrast pair per system):")
     for r in system_results:
@@ -158,11 +163,9 @@ def main():
             "fraction_tdcosmo_below_sn_refsdal": float(np.mean(shifts < snr_pred)),
         },
         "interpretation": (
-            "The flux proxy predicts sub-day residuals for all TDCOSMO systems, "
-            "making SN Refsdal the only system where the predicted shift exceeds "
-            "per-model scatter. This is expected: the proxy amplitude scales as "
-            "log(mu_ratio) * dt, and SN Refsdal has both the largest magnification "
-            "contrast and the longest delay baseline in the current sample."
+            "The flux proxy gives smaller predicted shifts in the current comparison "
+            "sample than for SN Refsdal. This is a comparison of predicted amplitudes, "
+            "not a comparison against lens-model scatter."
         ),
     }
 

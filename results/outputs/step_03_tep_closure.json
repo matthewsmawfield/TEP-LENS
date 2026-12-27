@@ -110,61 +110,132 @@
       "snr": 63.31260958028547
     }
   },
+  "pairwise_differential_delays": {
+    "SX_minus_S1": {
+      "dt_gr_days": 376.0,
+      "dGamma": 0.028785849653029882,
+      "delta_t_pair_days": 10.823479469539237,
+      "delta_t_pair_err_days": 0.16120075805696732,
+      "orientation_antisymmetric": true
+    },
+    "SX_minus_S4": {
+      "dt_gr_days": 355.7,
+      "dGamma": 0.03922879481242192,
+      "delta_t_pair_days": 13.953682314778476,
+      "delta_t_pair_err_days": 0.3336062471311149,
+      "orientation_antisymmetric": true
+    },
+    "S4_minus_S1": {
+      "dt_gr_days": 20.3,
+      "dGamma": -0.010442945159392036,
+      "delta_t_pair_days": -0.21199178673565836,
+      "delta_t_pair_err_days": 0.06683484902010904,
+      "orientation_antisymmetric": true
+    },
+    "S2_minus_S1": {
+      "dt_gr_days": 9.9,
+      "dGamma": 0.006368171675782963,
+      "delta_t_pair_days": 0.06304489959025134,
+      "delta_t_pair_err_days": 0.025472686703131853,
+      "orientation_antisymmetric": true
+    },
+    "S3_minus_S1": {
+      "dt_gr_days": 9.0,
+      "dGamma": 0.011483754539595936,
+      "delta_t_pair_days": 0.10335379085636343,
+      "delta_t_pair_err_days": 0.048231769066302936,
+      "orientation_antisymmetric": true
+    }
+  },
+  "antisymmetric_loop_circulations": {
+    "S1_S2_S3": {
+      "C_antisymmetric_forward_days": -0.0281878124299775,
+      "C_antisymmetric_reversed_days": 0.028187812429977505,
+      "R_legacy_vertex_weighted_forward_days": -0.10908514536456809,
+      "R_legacy_vertex_weighted_reversed_days": -0.052709520504614985
+    },
+    "S1_S2_S4": {
+      "C_antisymmetric_forward_days": 0.11632952104818822,
+      "C_antisymmetric_reversed_days": -0.11632952104818822,
+      "R_legacy_vertex_weighted_forward_days": 0.27822077216380114,
+      "R_legacy_vertex_weighted_reversed_days": 0.04556173006742584
+    },
+    "S1_S3_S4": {
+      "C_antisymmetric_forward_days": 0.16355336179416455,
+      "C_antisymmetric_reversed_days": -0.16355336179416455,
+      "R_legacy_vertex_weighted_forward_days": 0.34175821303309245,
+      "R_legacy_vertex_weighted_reversed_days": 0.014651489444766588
+    },
+    "S1_S2_SX": {
+      "C_antisymmetric_forward_days": 1.0547263192647192,
+      "C_antisymmetric_reversed_days": -1.0547263192647192,
+      "R_legacy_vertex_weighted_forward_days": -8.492091819035092,
+      "R_legacy_vertex_weighted_reversed_days": -10.601544457564492
+    },
+    "S1_S4_SX": {
+      "C_antisymmetric_forward_days": -2.2554500639439388,
+      "C_antisymmetric_reversed_days": 2.2554500639439388,
+      "R_legacy_vertex_weighted_forward_days": -14.538035062734984,
+      "R_legacy_vertex_weighted_reversed_days": -10.02713493484707
+    }
+  },
+  "mathematical_clarification": "The legacy vertex-weighted triplet sum R_ijk = sum (Gamma_m - 1) dt_mn is NOT orientation-antisymmetric (R_{S1,S4,SX} = -14.538 d vs R_{S1,SX,S4} = -10.027 d) and does not equal the physical pairwise delay discrepancy delta t_ij = (Gamma_j-1)u_j - (Gamma_i-1)u_i; its leading term -(Gamma_SX - Gamma_m) dt_{SX,S1} compares SX against the preceding vertex m (S4 vs S1). The exact antisymmetric edge-averaged circulation C_ijk satisfies C_{ikj} = -C_{ijk} identically (C_{S1,S4,SX} = -2.255 d), while the direct t_0-invariant pairwise contrast (Gamma_SX - Gamma_S1) dt_{SX,S1} = +10.823 d matches the convention of Steps 38-39 (Encore, H0pe). The observed blind-prediction residuals (+30.1 d, 7/7 positive) depend only on measured and GR-predicted delays and are completely independent of this proxy scale convention.",
   "best_loop_by_snr": "S1_S2_SX",
   "mean_tep_gr_discrepancy_days": -4.50384660838755,
   "max_snr": 66.29411552724038,
   "proxy_validation": {
     "n_draws": 20000,
+    "inversion_method": "Parity-aware GLAFIC-anchored magnification inversion (mu = p_i * C * F_i, C ~ U(8, 22), no k=0.01 floor, depth convention)",
     "kappa_summary_per_image": {
       "S1": {
-        "median": 0.09544007834459389,
-        "mean": 0.12462345710204074,
-        "std": 0.12416619589416697,
-        "p2": 5.000001249699793e-07,
-        "p16": 5.000001249699793e-07,
-        "p50": 0.09544007834459389,
-        "p84": 0.26704210729039707,
-        "p98": 0.39481700071775155
+        "median": 0.7481724385714368,
+        "mean": 0.7417749298465592,
+        "std": 0.038899059690455456,
+        "p2": 0.651192751472129,
+        "p16": 0.703082335195344,
+        "p50": 0.7481724385714368,
+        "p84": 0.7805992362184101,
+        "p98": 0.7961587060045331
       },
       "S2": {
-        "median": 0.03171631778954842,
-        "mean": 0.08663035237727096,
-        "std": 0.10303053116076241,
-        "p2": 5.000001249699793e-07,
-        "p16": 5.000001249699793e-07,
-        "p50": 0.03171631778954842,
-        "p84": 0.2056459474545943,
-        "p98": 0.3317804186903668
+        "median": 0.7370599685041235,
+        "mean": 0.7383792131211226,
+        "std": 0.09855118228569498,
+        "p2": 0.5496392108064141,
+        "p16": 0.6384695234239425,
+        "p50": 0.7370599685041235,
+        "p84": 0.8406553131452495,
+        "p98": 0.9315588925517078
       },
       "S3": {
-        "median": 0.01,
-        "mean": 0.05875526874338086,
-        "std": 0.08291642434568579,
-        "p2": 5.000001249699793e-07,
-        "p16": 5.000001249699793e-07,
-        "p50": 0.01,
-        "p84": 0.15134327408727152,
-        "p98": 0.2785818034330973
+        "median": 0.6257471888173294,
+        "mean": 0.6219342577613798,
+        "std": 0.05520454600145362,
+        "p2": 0.5038507693047245,
+        "p16": 0.5666818053058098,
+        "p50": 0.6257471888173294,
+        "p84": 0.6777717995018161,
+        "p98": 0.717588930940458
       },
       "S4": {
-        "median": 0.18186525126505015,
-        "mean": 0.18823168516069458,
-        "std": 0.1451685340095092,
-        "p2": 5.000001249699793e-07,
-        "p16": 0.0031952319643321673,
-        "p50": 0.18186525126505015,
-        "p84": 0.34738445101935234,
-        "p98": 0.48093010027412003
+        "median": 0.572523723781164,
+        "mean": 0.5745541030701339,
+        "std": 0.08843835826954186,
+        "p2": 0.4075489976379311,
+        "p16": 0.4876754942418252,
+        "p50": 0.572523723781164,
+        "p84": 0.6612696695942251,
+        "p98": 0.7555199221762215
       },
       "SX": {
-        "median": 0.01,
-        "mean": 0.025946982886959274,
-        "std": 0.0341715840155859,
-        "p2": 5.000001249699793e-07,
-        "p16": 0.01,
-        "p50": 0.01,
-        "p84": 0.05891739110319573,
-        "p98": 0.1265570429971358
+        "median": 0.7111438534428938,
+        "mean": 0.7120971432487686,
+        "std": 0.11452436672341129,
+        "p2": 0.49039845362964535,
+        "p16": 0.5947638884995611,
+        "p50": 0.7111438534428938,
+        "p84": 0.8322189863287327,
+        "p98": 0.929500236279306
       }
     },
     "mu_proxy_per_image": {
@@ -182,68 +253,69 @@
       "SX": 0.35400938583962455
     },
     "closure_residual_kappa": {
-      "median": -17.657610027160867,
-      "mean": -6.689020967547526,
-      "std": 44.995268979607474,
-      "p2": -116.49728183641558,
-      "p16": -29.707700895422526,
-      "p50": -17.657610027160867,
-      "p84": 16.056049805536535,
-      "p98": 88.94529806556821
+      "median": -1.8273044276488406,
+      "mean": -1.7862448319961877,
+      "std": 1.9703044766697373,
+      "p2": -5.587697299517602,
+      "p16": -3.7061562534722565,
+      "p50": -1.8273044276488406,
+      "p84": 0.16994521394727485,
+      "p98": 2.186142253602722
     },
     "closure_residual_mu_nominal": -14.538035062734984,
     "kappa_equiv_to_match_obs": {
-      "median": -0.03204598365584023,
-      "mean": -0.035894693153948054,
-      "std": 1.1642599162213476,
-      "p2": -0.21412090401182804,
-      "p16": -0.06751658606576921,
-      "p50": -0.03204598365584023,
-      "p84": 0.00898970429961329,
-      "p98": 0.06826405074069307
+      "median": -0.2942717741502059,
+      "mean": 0.6032677500111083,
+      "std": 99.40579703195364,
+      "p2": -4.157049397555124,
+      "p16": -0.7708124712796777,
+      "p50": -0.2942717741502059,
+      "p84": 0.3371764979268724,
+      "p98": 3.8956182777914004
     },
     "C_prior_summary": {
-      "median": 2.2615905386714283,
-      "mean": 2.2551543467860755,
-      "std": 1.0110233197205107,
-      "p2": 0.5868690120944658,
-      "p16": 1.0589672963895596,
-      "p50": 2.2615905386714283,
-      "p84": 3.440206662387292,
-      "p98": 3.913571893246663
+      "median": 17.328038111234548,
+      "mean": 16.927611348441918,
+      "std": 3.3545730545935983,
+      "p2": 10.031658840864445,
+      "p16": 13.115047212493332,
+      "p50": 17.328038111234548,
+      "p84": 20.58267076124373,
+      "p98": 21.799158259925054
     },
-    "P_rank_agreement_mu_vs_kappa": 0.0371,
-    "P_contrast_sign_agreement_S4_SX": 0.79995,
+    "P_rank_agreement_mu_vs_kappa": 0.0005,
+    "P_contrast_sign_agreement_S4_SX": 0.82925,
+    "P_predicted_obs_residual_positive": 0.8193,
     "gamma_priors": {
       "S1": {
-        "mean": 0.6,
-        "std": 0.18,
-        "low": 0.05,
-        "high": 0.92
+        "mean": 0.093,
+        "std": 0.08,
+        "low": 0.02,
+        "high": 0.34299999999999997
       },
       "S2": {
-        "mean": 0.6,
-        "std": 0.18,
-        "low": 0.05,
-        "high": 0.92
+        "mean": 0.361,
+        "std": 0.08,
+        "low": 0.11099999999999999,
+        "high": 0.611
       },
       "S3": {
-        "mean": 0.6,
-        "std": 0.18,
-        "low": 0.05,
-        "high": 0.92
+        "mean": 0.23,
+        "std": 0.08,
+        "low": 0.02,
+        "high": 0.48
       },
       "S4": {
-        "mean": 0.6,
-        "std": 0.18,
-        "low": 0.05,
-        "high": 0.92
+        "mean": 0.466,
+        "std": 0.08,
+        "low": 0.21600000000000003,
+        "high": 0.716
       },
       "SX": {
-        "mean": 0.18,
-        "std": 0.12,
-        "low": 0.02,
-        "high": 0.7
+        "mean": 0.488,
+        "std": 0.08,
+        "low": 0.238,
+        "high": 0.738
       }
     }
   }

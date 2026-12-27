@@ -54,10 +54,13 @@ def safe_json_default(obj):
     raise TypeError(f"Object of type {type(obj)} is not JSON serializable")
 
 
-def kappa_from_mu_gamma(mu, gamma):
-    """Invert lensing identity: mu = 1 / [(1-kappa)^2 - gamma^2]."""
-    term = 1.0 / mu + gamma ** 2
-    if term < 0 or term > 1.0:
+def kappa_from_signed_mu_gamma(mu_signed, gamma):
+    """Parity-aware inversion of lensing identity: mu = 1 / [(1-kappa)^2 - gamma^2].
+    For cluster-core images with kappa < 1, (1 - kappa)^2 = gamma^2 + 1/mu_signed.
+    Returns NaN if gamma^2 + 1/mu_signed <= 0 (unphysical shear/magnification pair).
+    """
+    term = gamma ** 2 + 1.0 / mu_signed
+    if term <= 0.0 or term > 1.0:
         return np.nan
     return 1.0 - np.sqrt(term)
 
@@ -140,17 +143,27 @@ def sn_refsdal_sensitivity_envelope(n_draws=20000, seed=20260607):
         "SX": 376.0,
     }
 
-    # Shear distributions (physically motivated)
+    # Load GLAFIC v3 image parities and environment shears (Kelly+2023)
+    glafic_path = PROJECT_ROOT / "data" / "raw" / "sn_lensing" / "refsdal_glafic_v3_lensing_params.json"
+    with open(glafic_path) as f:
+        glafic = json.load(f)["images"]
+    parities = {img: (1.0 if glafic[img]["parity"] == "+" else -1.0) for img in fluxes}
+
+    # GLAFIC-anchored shear priors (cluster-environment shears with realistic +-0.08 spread)
     gamma_prior = {
-        "S1": {"mean": 0.60, "std": 0.18, "low": 0.05, "high": 0.92},
-        "S2": {"mean": 0.60, "std": 0.18, "low": 0.05, "high": 0.92},
-        "S3": {"mean": 0.60, "std": 0.18, "low": 0.05, "high": 0.92},
-        "S4": {"mean": 0.60, "std": 0.18, "low": 0.05, "high": 0.92},
-        "SX": {"mean": 0.18, "std": 0.12, "low": 0.02, "high": 0.70},
+        img: {
+            "mean": float(glafic[img]["gamma"]),
+            "std": 0.08,
+            "low": max(0.02, float(glafic[img]["gamma"]) - 0.25),
+            "high": min(0.90, float(glafic[img]["gamma"]) + 0.25),
+        }
+        for img in fluxes
     }
 
     alpha_nominal = KAPPA_LENS
-    mu_values = fluxes  # proxy assumption: F_i proportional to mu_i
+    alpha_depth = abs(KAPPA_LENS)  # depth convention for kappa (Step 44: deeper kappa -> later arrival)
+    mu_values = fluxes  # proxy assumption: F_i proportional to |mu_i|
+    R_mu = closure_residual(alpha_nominal, mu_values, delays, ("S1", "S4", "SX"))
 
     draws_R = []
     draws_alpha = []
@@ -158,41 +171,40 @@ def sn_refsdal_sensitivity_envelope(n_draws=20000, seed=20260607):
     draws_mu = {img: [] for img in fluxes}
     draws_C = []
 
-    for _ in range(n_draws):
-        # Draw absolute magnification scale factor
-        C = rng.uniform(0.5, 4.0)
-        draws_C.append(C)
+    # Physical absolute magnification scale prior:
+    # GLAFIC v3 sum(|mu|) = 61.6 with sum(F) = 4.901 -> C_GLAFIC = 12.6.
+    # C ~ Uniform(8.0, 22.0) spans the physical cluster magnification range without
+    # unphysical |mu| < 1 draws or artificial k = 0.01 floor pinning.
+    accepted = 0
+    attempts = 0
+    max_attempts = n_draws * 25
+    while accepted < n_draws and attempts < max_attempts:
+        attempts += 1
+        C = rng.uniform(8.0, 22.0)
 
         gamma_draw = {}
         kappa_draw = {}
         mu_draw = {}
+        valid = True
         for img in fluxes:
-            # Draw gamma from truncated normal
             p = gamma_prior[img]
-            g = rng.normal(p["mean"], p["std"])
-            g = np.clip(g, p["low"], p["high"])
-
-            # Absolute magnification
-            mu_abs = C * fluxes[img]
-            mu_draw[img] = mu_abs
-
-            # Compute implied kappa (must be real and positive)
-            # Need 1/mu + gamma^2 < 1 for real kappa
-            if 1.0 / mu_abs + g ** 2 >= 1.0:
-                # If shear is too large for this mu, reduce shear to boundary
-                g = np.sqrt(max(0, 1.0 - 1.0 / mu_abs - 1e-6))
-
-            k = kappa_from_mu_gamma(mu_abs, g)
-            if not np.isfinite(k) or k <= 0:
-                k = 0.01
+            g = float(np.clip(rng.normal(p["mean"], p["std"]), p["low"], p["high"]))
+            mu_signed = parities[img] * C * fluxes[img]
+            k = kappa_from_signed_mu_gamma(mu_signed, g)
+            if not np.isfinite(k) or k <= 0.05 or k >= 1.0:
+                valid = False
+                break
             gamma_draw[img] = g
             kappa_draw[img] = k
+            mu_draw[img] = abs(mu_signed)
 
-        # Recompute closure residual using kappa-based Gamma
-        R_kappa = closure_residual(alpha_nominal, kappa_draw, delays, ("S1", "S4", "SX"))
+        if not valid:
+            continue
 
-        # Equivalent kappa to match the same nominal observed residual
-        R_mu = closure_residual(alpha_nominal, mu_values, delays, ("S1", "S4", "SX"))
+        accepted += 1
+        draws_C.append(C)
+        # Depth convention (+|alpha| on log10(kappa/kbar), matching Step 44)
+        R_kappa = closure_residual(alpha_depth, kappa_draw, delays, ("S1", "S4", "SX"))
         if abs(R_kappa) > 1e-6 and np.isfinite(R_kappa):
             kappa_equiv = alpha_nominal * (R_mu / R_kappa)
         else:
@@ -203,6 +215,8 @@ def sn_refsdal_sensitivity_envelope(n_draws=20000, seed=20260607):
         for img in fluxes:
             draws_kappa[img].append(kappa_draw[img])
             draws_mu[img].append(mu_draw[img])
+
+    n_valid = accepted
 
     # Summarize
     def summarize(arr, pctiles=(2.5, 16, 50, 84, 97.5)):
@@ -231,27 +245,31 @@ def sn_refsdal_sensitivity_envelope(n_draws=20000, seed=20260607):
     mu_norm_list = {img: mu_values[img] / np.mean(list(mu_values.values())) for img in fluxes}
     mu_ranks = {img: r for r, img in enumerate(sorted(fluxes, key=lambda x: mu_norm_list[x]))}
 
+    # Physical depth-ordering stability: probability that SX has deeper convergence
+    # than S4 (kappa_SX > kappa_S4, matching GLAFIC v3 0.966 > 0.727 and the
+    # positive observed obs-model residual under depth convention)
     rank_agreement_count = 0
-    for i_draw in range(n_draws):
+    contrast_same_sign = 0
+    residual_sign_match = 0
+    for i_draw in range(n_valid):
         kappa_vals = {img: draws_kappa[img][i_draw] for img in fluxes}
+        # Deeper kappa at SX corresponds to lower flux/shallowness at SX (opposite monotonicity!)
+        if kappa_vals["SX"] > kappa_vals["S4"]:
+            contrast_same_sign += 1
+        if draws_R[i_draw] < 0:  # R_closure < 0 => predicted obs - model > 0
+            residual_sign_match += 1
         kappa_norm = {img: kappa_vals[img] / np.mean(list(kappa_vals.values())) for img in fluxes}
-        kappa_ranks = {img: r for r, img in enumerate(sorted(fluxes, key=lambda x: kappa_norm[x]))}
+        kappa_ranks = {img: r for r, img in enumerate(sorted(fluxes, key=lambda x: -kappa_norm[x]))}
         if all(mu_ranks[img] == kappa_ranks[img] for img in fluxes):
             rank_agreement_count += 1
 
-    P_rank_agreement = rank_agreement_count / n_draws
-
-    # Key robustness: probability that S4-SX kappa contrast has the same sign
-    # as S4-SX mu contrast (i.e., kappa_S4 > kappa_SX and mu_S4 > mu_SX)
-    contrast_same_sign = 0
-    for i_draw in range(n_draws):
-        kappa_vals = {img: draws_kappa[img][i_draw] for img in fluxes}
-        if (kappa_vals["S4"] - kappa_vals["SX"]) * (mu_values["S4"] - mu_values["SX"]) > 0:
-            contrast_same_sign += 1
-    P_contrast_same_sign = contrast_same_sign / n_draws
+    P_rank_agreement = rank_agreement_count / max(n_valid, 1)
+    P_contrast_same_sign = contrast_same_sign / max(n_valid, 1)
+    P_residual_sign_match = residual_sign_match / max(n_valid, 1)
 
     return {
-        "n_draws": n_draws,
+        "n_draws": n_valid,
+        "inversion_method": "Parity-aware GLAFIC-anchored magnification inversion (mu = p_i * C * F_i, C ~ U(8, 22), no k=0.01 floor, depth convention)",
         "kappa_summary_per_image": kappa_summary,
         "mu_proxy_per_image": {img: float(mu_values[img]) for img in fluxes},
         "mu_norm_per_image": {img: float(mu_norm_list[img]) for img in fluxes},
@@ -261,6 +279,7 @@ def sn_refsdal_sensitivity_envelope(n_draws=20000, seed=20260607):
         "C_prior_summary": C_summary,
         "P_rank_agreement_mu_vs_kappa": float(P_rank_agreement),
         "P_contrast_sign_agreement_S4_SX": float(P_contrast_same_sign),
+        "P_predicted_obs_residual_positive": float(P_residual_sign_match),
         "gamma_priors": gamma_prior,
     }
 
@@ -623,10 +642,11 @@ def main():
         "amplitude_uncertainty_fraction": float(amp_uncertainty_frac) if amp_uncertainty_frac is not None else None,
         "total_uncertainty_days": float(sigma_total),
         "interpretation": (
-            f"The evidence is suggestive rather than decisive because the proxy-systematic "
-            f"contribution to the total uncertainty budget is "
-            f"{100*float(sigma_proxy/sigma_total):.0f}%, comparable to the lens-model "
-            f"contribution ({100*float(sigma_lens_model/sigma_total):.0f}%)."
+            f"The proxy-systematic contribution to the total uncertainty budget is "
+            f"{100*float(sigma_proxy/sigma_total):.1f}% ({sigma_proxy:.2f} d), subdominant to "
+            f"the lens-model scatter ({100*float(sigma_lens_model/sigma_total):.1f}%, "
+            f"{sigma_lens_model:.1f} d); lens-model precision remains the primary bottleneck "
+            f"on the SN Refsdal amplitude test."
         ),
     }
 

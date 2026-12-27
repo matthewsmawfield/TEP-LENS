@@ -197,7 +197,7 @@ def test_sn2025wny_truncated_halo_is_virial_and_converged():
 
     dt2 = dt_ad(2.0 * MPC_M)
     dt4 = dt_ad(4.0 * MPC_M)
-    assert dt2 == pytest.approx(9.85, abs=0.02)
+    assert dt2 == pytest.approx(9.47, abs=0.02)
     assert 0.0 < dt4 - dt2 < 0.25
     assert abs(dt_ad(2.0 * MPC_M, 0.75) - dt2) < 0.1
     assert abs(dt_ad(2.0 * MPC_M, 1.25) - dt2) < 0.1

@@ -29,9 +29,9 @@ The physically relevant quantity for TEP temporal shear is expected to be closer
 To quantify this systematic, a Monte Carlo sensitivity analysis (Step 32) draws the unknown absolute magnification scale factor $C$ and the shear at each image from physically motivated distributions, computes the implied convergence from the lensing identity, and recomputes the TEP predicted GR discrepancy. The results show:
 </p>
 <ul>
-<li><em>Amplitude shift.</em> The equivalent $\kappa_{\rm lens}$ required to match the same observed S1–S4–SX residual is $-0.032$ [$-0.068$, $+0.009$], compared to the nominal proxy-model value $-0.055$. The 84th percentile crossing zero reflects a factor-of-two systematic uncertainty in the inferred coupling amplitude, but this cross-zero behaviour is restricted strictly to the amplitude reconstruction.</li>
-<li><em>Sign stability.</em> The S4–SX contrast sign is robust: the probability that $\kappa_{\rm S4} > \kappa_{\rm SX}$ (matching the flux-proxy ordering) is $P \approx 80$%. The binary sign-contrast does not cross the 50% null, and the sign-based evidence is therefore substantially less sensitive to the proxy systematic than amplitude-only fits.</li>
-<li><em>Rank-order instability.</em> The probability that the full five-image rank order of $\kappa_{\rm norm}$ matches that of $\mu_{\rm norm}$ is low ($P \approx 3$%), reflecting the strong shear degeneracy in the Einstein-cross region where S1–S4 images have comparable convergences but different magnifications.</li>
+<li><em>Depth-convention amplitude shift.</em> Evaluating the parity-aware GLAFIC-anchored convergence inversion ($C \sim \mathcal{U}(8, 22)$, true image parities, zero $\kappa = 0.01$ floor) in the physically consistent depth convention (Step 44) yields a predicted observed-minus-model residual of $+1.83$ d (mean $+1.79$ d, std $1.97$ d, 95% CI $[-2.19, +5.59]$ d), smaller in amplitude than the flux-proxy $+14.5$ d because $\Delta\log_{10}\kappa$ is narrower than $\Delta\log_{10}\mu$.</li>
+<li><em>Sign stability.</em> The physical depth ordering is robust: SX lies at deeper convergence than S4 ($\kappa_{\rm SX} &gt; \kappa_{\rm S4}$, matching GLAFIC v3 $0.966 &gt; 0.727$) in $82.9\%$ of parity-aware draws, and $81.9\%$ of draws predict the observed positive residual sign (100% across all three direct GLAFIC v3 tracers in Step 45). The sign-based evidence is therefore substantially less sensitive to the proxy mapping than amplitude-only calibrations.</li>
+<li><em>Rank-order instability in the inner cross.</em> Full five-image rank-order agreement between $\kappa_{\rm norm}$ and $1/\mu_{\rm norm}$ remains low because the four inner Einstein-cross images (S1–S4) have comparable convergences ($\kappa \approx 0.57\text{–}0.75$) despite distinct magnifications near the member-galaxy critical curve.</li>
 </ul>
 <p>
 For TDCOSMO quad-lens systems, a theoretical comparison using published power-law lens parameters shows $\Delta\log_{10}\mu / \Delta\log_{10}\kappa$ ratios up to $\sim 3$ at characteristic image radii <em>for spherical lenses</em> (Step 32). Elliptical SIE lenses with typical external shear ($\gamma_{\rm ext} \sim 0.06$–0.12) amplify these ratios further because additional shear at fixed convergence reduces magnification, deepening the proxy misestimation. The spherical power-law comparison is therefore a conservative lower bound on the proxy discrepancy; real lenses exhibit larger misestimation. The proxy systematic is a generic feature of strong-lensing physics, not specific to SN Refsdal or this pipeline.
@@ -43,7 +43,7 @@ These results frame the current analysis as a sign-robust directional test with 
 <em>Direct-convergence test (Steps 44 and 56).</em> The GLAFIC v3 convergence values from Kelly et al. (2023, Table 15) provide the first direct test of the proxy ansatz with model convergence rather than inferred convergence. The values place SX at $\kappa_{\rm SX} = 0.966$ (the highest of the five images) and S4 at $\kappa_{\rm S4} = 0.727$. Read naively as a magnification tracer, $\kappa$ gives a predicted residual of $-2.6$ d, opposite in sign to the observed $+30.1$ d — but that reading is a category error, since $\kappa$ is a projected surface density rather than a magnification map. Under the locked lab-scale convention $\beta_A = -1$, the TEP scalar field tracks the local potential/density, and $\kappa$ shares the same Poisson source as $\Phi$: $\kappa_{\rm SX}$ highest therefore identifies the deepest temporal environment and predicts SX latest, the observed direction. The corrected Step-56 evaluation confirms this on the archived map at the published image positions — the earlier apparent ${\sim}4\times$ normalization mismatch against the Kelly+2023 table was a ${\sim}10$ arcsec sampling-position error, and the rescaled map now reproduces the published $\kappa$ values to $\sim$1% — while the deflection-potential map establishes that the $\psi$ ordering is a cluster-centric-radius ordering ($\psi_{\rm SX}=1{,}136.5$ arcsec$^2$, the smallest of the five, at $\sim$9.3 arcsec from the potential centre), not a depth ordering. The azimuthally averaged spherical deprojection ranks SX first in local $|\Phi|$ depth, agreeing with the $\kappa$ ordering. The exploratory $1/\kappa$ tracer — retained only as a radial ordering — gives a predicted residual of $+2.6$ d, matching the sign of the flux-proxy prediction ($+14.5$ d) and the observation ($+30.1$ d). The sign evidence is therefore confirmed by three independent depth orderings (demagnification $1/|\mu|$ with $\kappa_{\rm lens} < 0$, projected convergence $\kappa$, and deprojected local potential $|\Phi|$), though the $1/\kappa$ radial surrogate amplitude remains suppressed ($\Delta\log_{10}(1/\kappa) \approx 0.12$ vs $\Delta\log_{10}\mu \approx 0.71$). On the historical isotropic-conformal benchmark ($\tilde g_{\mu\nu}=A^2 g_{\mu\nu}$), the static conformal propagation residual vanishes identically after GR subtraction (§3.5).
 </p>
 <p>
-The transport audit removes that naive endpoint closure while sharpening the action-level Fermat mechanism. An endpoint $\sim10^{-6}$ d clock ratio is not a propagation observable, nor may a mapped $\int|\Phi|dl$ be added a second time on top of an isotropic-conformal GR prediction where static null-cone invariance makes the extra conformal delay identically zero. Instead, under TEP's canonical $\sigma=1$ reciprocal light-cone metric (§2.3), intermediate scalar depth $-2\beta_A u_{\rm grav}(\mathbf{x})$ generates the zero-CDM Fermat potential itself ($\Phi_{\rm lens}\equiv\Phi_{\rm dyn}$, $M_{\rm lens}/M_{\rm dyn}\equiv 1$, closing the complete zero-CDM SX–S1 Fermat delay at $367.2$ d versus $376.0\pm5.6$ d observed), while a non-zero residual relative to parametric CDM lens reconstructions arises from radial profile differences between the zero-parameter two-branch scalar potential and NFW/power-law mass-sheet priors, or from non-stationary/disformal transport. The $\psi$ and $\kappa$ orderings therefore serve as assumption-free sign diagnostics, whereas fitting a free $\alpha\psi$ multiplier post hoc to the $+30.1$ d residual supplies no independent amplitude evidence.
+The transport audit removes that naive endpoint closure while sharpening the action-level Fermat mechanism. An endpoint $\sim10^{-6}$ d clock ratio is not a propagation observable, nor may a mapped $\int|\Phi|dl$ be added a second time on top of an isotropic-conformal GR prediction where static null-cone invariance makes the extra conformal delay identically zero. Instead, under TEP's canonical $\sigma=1$ reciprocal light-cone metric (§2.3), intermediate scalar depth $-2\beta_A u_{\rm grav}(\mathbf{x})$ generates the zero-CDM Fermat potential itself ($\Phi_{\rm lens}\equiv\Phi_{\rm dyn}$, $M_{\rm lens}/M_{\rm dyn}\equiv 1$, closing the zero-CDM GLAFIC v3 consistency-decomposition SX–S1 Fermat delay at $365.7$ d stationary-point / $367.2$ d observed-coordinate at $H_0=66.70\ {\rm km\,s^{-1}\,Mpc^{-1}}$, or $357.7$ d at $H_0=68.175\ {\rm km\,s^{-1}\,Mpc^{-1}}$, versus $376.0\pm5.6$ d observed), while a non-zero residual relative to parametric CDM lens reconstructions arises from radial profile differences between the zero-parameter two-branch scalar potential and NFW/power-law mass-sheet priors, or from non-stationary/disformal transport. The $\psi$ and $\kappa$ orderings therefore serve as assumption-free sign diagnostics, whereas fitting a free $\alpha\psi$ multiplier post hoc to the $+30.1$ d residual supplies no independent amplitude evidence.
 </p>
 <p>
 <em>Strongest present amplitude test.</em> Step 57 removes Refsdal from calibration and uses Encore plus the primary H0pe contrast. After correcting the shared-observation covariance, the held-out Refsdal prediction is $+116.8\pm74.5$ d versus $+29.6\pm10.2$ d observed, a $1.16\sigma$ difference. This is compatible but not precise, and the central discrepancy prevents an amplitude-closure claim. The derivation target is consequently sharper: solve the scalar-modified lens boundary-value problem and its disformal or time-dependent transport, then lock its image-by-image prediction before the next delay is unblinded.
@@ -51,17 +51,17 @@ The transport audit removes that naive endpoint closure while sharpening the act
 
 <h4>Systematics Budget</h4>
 <table class="results-table">
-    <thead>
-        <tr><th scope="col">Systematic / uncertainty source</th><th scope="col">Magnitude</th><th scope="col">Effect on evidence</th><th scope="col">Section</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>Lens model scatter</td><td>$\pm$16–60 d per model</td><td>Dominant; ensemble significance ranges from $z \approx 1.86$ (correlation-aware family-sign-flip) to $3.4$ (weighted mean)</td><td>§3.5, §4.11</td></tr>
-        <tr><td>Proxy systematic ($\mu \to \kappa$)</td><td>Factor of $\sim$2 in $\kappa_{\rm lens}$ amplitude; 84th percentile crosses zero</td><td>Amplitude reconstruction degraded; sign stable at $P \approx 80$%</td><td>§2.4.2, §3.3.1, §4.3</td></tr>
-        <tr><td>Microlensing flux bias</td><td>10–30% fractional perturbation</td><td>Broadens uncertainty envelope; sign remains stable</td><td>§2.4.1, §3.6.4, §4.5</td></tr>
-        <tr><td>Inter-model correlation</td><td>Binomial sign-test: $\rho = 0.0$ (delay-blind 7) and $\rho \approx 0.026$ (all 8). Wilcoxon approx. heuristic: $\rho \approx 0.08$ (selected) — lacks formal justification.</td><td>Exact family-sign-flip $p = 0.031$ (primary correlation-aware bound); block-bootstrap $p_{\rm median} = 0.0078$ [$0.0078$, $0.0312$] (sensitivity exploration)</td><td>§3.6.4, §4.10.6</td></tr>
-        <tr><td>Delay measurement noise</td><td>$\pm$5.6 d on SX–S1</td><td>Subdominant to lens model scatter</td><td>§3.1, §4.11</td></tr>
-        <tr><td>External error inflation (TDCOSMO)</td><td>$\kappa_{50} = 0.111$ (16th–84th: 0.085–0.140)</td><td>Negligible effect on weighted-mean ($z \approx 3.37$ at median $\kappa_{50}$); preserves strong directional fit preference ($\Delta\chi^2 \approx +8.3$)</td><td>§3.6.4, §4.5</td></tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">Systematic / uncertainty source</th><th scope="col">Magnitude</th><th scope="col">Effect on evidence</th><th scope="col">Section</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>Lens model scatter</td><td>$\pm$16–60 d per model</td><td>Dominant; ensemble significance ranges from $z \approx 1.86$ (correlation-aware family-sign-flip) to $3.4$ (weighted mean)</td><td>§3.5, §4.11</td></tr>
+ <tr><td>Proxy systematic ($\mu \to \kappa$)</td><td>Parity-aware $\kappa$ contrast smaller than $\Delta\log_{10}\mu$ (depth MC $+1.83 \pm 1.97$ d)</td><td>Amplitude calibration shifted; directional sign stable at $81.9\%$ ($82.9\%$ $\kappa_{\rm SX} &gt; \kappa_{\rm S4}$)</td><td>§2.4.2, §3.3.1, §4.3</td></tr>
+ <tr><td>Microlensing flux bias</td><td>10–30% fractional perturbation</td><td>Broadens uncertainty envelope; sign remains stable</td><td>§2.4.1, §3.6.4, §4.5</td></tr>
+ <tr><td>Inter-model correlation</td><td>Binomial sign-test: $\rho = 0.156$ (delay-blind 7) and $\rho = 0.188$ (all 8). Wilcoxon heuristic: $\rho = 0.103 / 0.122$.</td><td>Exact family-sign-flip $p = 0.031$ (primary correlation-aware bound); block-bootstrap $p_{\rm median} = 0.0078$ [$0.0039$, $0.0156$] (sensitivity exploration)</td><td>§3.6.4, §4.10.6</td></tr>
+ <tr><td>Delay measurement noise</td><td>$\pm$5.6 d on SX–S1</td><td>Subdominant to lens model scatter</td><td>§3.1, §4.11</td></tr>
+ <tr><td>External error inflation (TDCOSMO)</td><td>$\kappa_{50} = 0.111$ (16th–84th: 0.085–0.140)</td><td>Negligible effect on weighted-mean ($z \approx 3.37$ at median $\kappa_{50}$); preserves strong directional fit preference ($\Delta\chi^2 \approx +8.3$)</td><td>§3.6.4, §4.5</td></tr>
+ </tbody>
 </table>
 
 <h3>4.4 The Observed vs. Blind-Predicted Test: What It Shows</h3>
@@ -75,7 +75,7 @@ The observed weighted-mean residual $\mathcal{R}_{\rm obs} = +30.1 \pm 8.9$ d is
 Three properties of the residual argue for a physical origin:
 </p>
 <ol>
-<li><em>Sign consistency across methods.</em> Five modelling codes (GLAFIC, LTM, WSLAP+, GLEE, LENSTOOL) spanning parametric and free-form approaches all underestimate the delay; all seven delay-blind models and the post-blind update yield positive residuals (8/8, $p = 0.0039$; delay-blind 7/7, $p = 0.0078$). The strictly blind result is 6/7 ($p \approx 0.016$); the 8/8 includes one post-blind revised prediction. The residual correlation across models reflects the unified temporal-shear origin: all configurations sample the same time field, so the binomial p-value is an upper bound on the independent significance. While the codes share no common infrastructure and adopt different parametric assumptions, the models all use the same lens, the same Einstein-cross image constraints, and similar community priors on halo profiles and mass distributions. Their systematic agreement on sign is therefore difficult to attribute to fully independent random scatter, though no known conventional modelling bias explains the uniform direction of the residuals.</li>
+<li><em>Sign consistency across methods.</em> Five modelling codes (GLAFIC, LTM, WSLAP+, GLEE, LENSTOOL) spanning parametric and free-form approaches all underestimate the delay; all seven delay-blind models and the post-blind update yield positive residuals (8/8, $p = 0.0039$; delay-blind 7/7, $p = 0.0078$). The strictly blind result is 6/7 (exact one-sided binomial $p = 0.0625$, family-sign-flip $p = 0.094$); the 8/8 includes one post-blind revised prediction. The residual correlation across models reflects the unified temporal-shear origin: all configurations sample the same time field, so the binomial p-value is an upper bound on the independent significance. While the codes share no common infrastructure and adopt different parametric assumptions, the models all use the same lens, the same Einstein-cross image constraints, and similar community priors on halo profiles and mass distributions. Their systematic agreement on sign is therefore difficult to attribute to fully independent random scatter, though no known conventional modelling bias explains the uniform direction of the residuals.</li>
 <li><em>Magnitude mapping is definitional, not corroborating.</em> The corrected-compilation weighted mean $+30.1$ d maps to $\kappa_{\rm inferred} = -0.114 \pm 0.034$ by dividing by the unit proxy-model sensitivity. That mapping is circular: the same ensemble residual both defines and tests the coupling. The probative content lies in blind sign coherence ($p = 0.031$), not in amplitude agreement at nominal $\kappa_{\rm lens} = -0.055$ ($1.75\sigma$ tension with the corrected compilation).</li>
 <li><em>Proxy-model correction reduces scatter.</em> Subtracting the proxy-model predicted residual from the observed delay reduces the weighted RMS of model–observation disagreement by 28%, and brings all 8 models into better agreement. Under GR this correction should increase scatter; instead it decreases it.</li>
 </ol>
@@ -84,10 +84,10 @@ Taken individually, none of these is statistically conclusive. Combined, they co
 </p>
 
 <div class="callout-note">
-    <h4>Definitional amplitude calibration</h4>
-    <p>
-        The proxy-model predicted GR discrepancy is linear in $\kappa_{\rm lens}$: $\mathcal{R}_{\rm TEP/GR}(\kappa_{\rm lens}) = \kappa_{\rm lens} \cdot f(\boldsymbol{\Delta t}, \boldsymbol{\mu})$, where $f$ is a purely geometric function. The unit sensitivity is $S = d\mathcal{R}_{\rm TEP/GR}/d\kappa_{\rm lens} = f$. The empirical coupling is defined by demanding that the predicted residual matches the observed mean: $\kappa_{\rm lens} = \mathcal{R}_{\rm obs} / S$. The inferred coupling from the same data is $\kappa_{\rm inferred} = \mathcal{R}_{\rm obs} / S$. Therefore, by construction, $\kappa_{\rm inferred} \equiv \kappa_{\rm lens}$. This definitional agreement is a transparent feature of phenomenological response testing, not a methodological flaw: the calibrated proxy captures the observed response scale without introducing free parameters, and the probative content lies entirely in the sign consistency ($\kappa_{\rm lens} < 0$ for all models) and the scatter-reduction property (wRMS improves by 28% after proxy-model correction, where GR predicts no correction at all).
-    </p>
+ <h4>Definitional amplitude calibration</h4>
+ <p>
+ The proxy-model predicted GR discrepancy is linear in $\kappa_{\rm lens}$: $\mathcal{R}_{\rm TEP/GR}(\kappa_{\rm lens}) = \kappa_{\rm lens} \cdot f(\boldsymbol{\Delta t}, \boldsymbol{\mu})$, where $f$ is a purely geometric function. The unit sensitivity is $S = d\mathcal{R}_{\rm TEP/GR}/d\kappa_{\rm lens} = f$. The empirical coupling is defined by demanding that the predicted residual matches the observed mean: $\kappa_{\rm lens} = \mathcal{R}_{\rm obs} / S$. The inferred coupling from the same data is $\kappa_{\rm inferred} = \mathcal{R}_{\rm obs} / S$. Therefore, by construction, $\kappa_{\rm inferred} \equiv \kappa_{\rm lens}$. This definitional agreement is a transparent feature of phenomenological response testing, not a methodological flaw: the calibrated proxy captures the observed response scale without introducing free parameters, and the probative content lies entirely in the sign consistency ($\kappa_{\rm lens} < 0$ for all models) and the scatter-reduction property (wRMS improves by 28% after proxy-model correction, where GR predicts no correction at all).
+ </p>
 </div>
 
 <p>
@@ -96,7 +96,7 @@ What would make this conclusive: a future long-baseline multiply-imaged supernov
 
 <h3>4.5 Robustness Stress Tests and Bayesian Priors</h3>
 <p>
-Three targeted follow-up analyses quantify how sensitive the present evidence is to plausible statistical and systematic assumptions (detailed results in §3.6.4). The model-dependence stress test confirms directional stability: leave-one-out exclusions across all eight models preserve the positive sign pattern and keep the proxy model as the better fit in every realization. The microlensing nuisance Monte Carlo (10%-30% flux-proxy perturbations) shows the SX-loop residual remains centred near the nominal value with stable sign, though uncertainty envelopes broaden as expected. The hierarchical Bayesian comparison yields non-decisive Bayes factors under both baseline and bias-aware priors, with the free-coupling model using a proper GR-centred prior ($\kappa_{\rm lens}\sim\mathcal{N}(0,0.15)$) to avoid circularity. The fixed-coupling test of the specific SN Refsdal prediction shows no preference either way (BF$=1.23$ baseline; $1.10$ h0pe-informed), while the free-coupling model with the corrected prior shows mild preference for GR (BF$=0.69$ baseline; $0.53$ h0pe-informed). The free-coupling model is more conservative because it tests whether any coupling within a broad prior improves the fit, whereas the fixed-coupling model tests the specific empirical prediction derived from SN Refsdal. Both are within the inconclusive regime, indicating that current data quality is insufficient for key model selection—an expected outcome when model uncertainties are large. The posterior coupling spans zero in both scenarios. External error inflation from TDCOSMO distance-chain priors has minimal effect on the weighted-mean significance ($z \approx 3.37$ at median external convergence $\kappa_{50}=0.111$) because the corrected residual is so far from the GR null; the directional fit preference remains strong ($\Delta\chi^2 \approx +8.3$), the expected behaviour under conservative error inflation.
+Three targeted follow-up analyses quantify how sensitive the present evidence is to plausible statistical and systematic assumptions (detailed results in §3.6.4). The model-dependence stress test confirms directional stability: leave-one-out exclusions across all eight models preserve the positive sign pattern and keep the proxy model as the better fit in every realization. The microlensing nuisance Monte Carlo (10%-30% flux-proxy perturbations) shows the SX-loop residual remains centred near the nominal value with stable sign, though uncertainty envelopes broaden as expected. The hierarchical Bayesian comparison with exact shared-observation covariance ($\sigma_{\rm obs}=5.6$ d; Step 13) yields strong evidence against a zero-common-bias GR null on the primary seven delay-blind models ($\mathrm{BF}_{\rm fixed(-0.055)/GR}=12.09$, $\mathrm{BF}_{\rm free(\kappa&lt;0)/GR}=23.27$, two-sided $\mathrm{BF}=11.68$; remaining $9.13\text{--}15.28$ at $\sigma_\mu=5$ d and $5.04\text{--}6.69$ at $\sigma_\mu=10$ d, falling to $1.27\text{--}1.28$ at a broad $\sigma_\mu=40$ d common-bias prior), with consistent results across all eight models including post-blind Schuldt+2024 ($\mathrm{BF}_{\rm fixed/GR}=13.95$, $\mathrm{BF}_{\rm free(\kappa&lt;0)/GR}=16.66$, two-sided $8.37$ at $\sigma_\mu=0$, tapering continuously to $1.15\text{--}1.22$ at $\sigma_\mu=40$ d). External error inflation from TDCOSMO distance-chain priors has minimal effect on the weighted-mean significance ($z \approx 3.37$ at median external CV-inflation prior $\kappa_{50}=0.111$) because the corrected residual is so far from the GR null; the directional fit preference remains strong ($\Delta\chi^2 \approx +8.3$), the expected behaviour under conservative error inflation.
 </p>
 <p>
 The combined implication is not a stronger detection claim, but a stronger reliability claim: the directional evidence is persistent across dependence and nuisance perturbations, and the analysis explicitly separates directional consistency from key model-selection evidence (see §4.7 for the full evidence synthesis).
@@ -115,16 +115,16 @@ The coupling sensitivity scan ($\kappa_{\rm lens} \in [-0.150, +0.150]$, 300 val
 where $f$ and $g$ are purely geometric functions of the measured delays $\boldsymbol{\Delta t}$, their errors $\boldsymbol{\sigma}_{\Delta t}$, and the relative magnifications $\boldsymbol{\mu}$. The SNR is therefore a <em>geometric invariant</em> of the lens system — not a property of TEP's coupling strength. The intrinsic SNR values per loop are:
 </p>
 <table class="results-table">
-    <thead>
-        <tr><th scope="col">Loop</th><th scope="col">Intrinsic SNR (all $\kappa_{\rm lens}$)</th><th scope="col">3$\sigma$ detectable?</th><th scope="col">5$\sigma$ detectable?</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>S1–S2–S3</td><td>3.27</td><td>Yes (at all $\kappa_{\rm lens}$)</td><td>No</td></tr>
-        <tr><td>S1–S2–S4</td><td>2.52</td><td>No (always below)</td><td>No</td></tr>
-        <tr><td>S1–S3–S4</td><td>2.30</td><td>No (always below)</td><td>No</td></tr>
-        <tr><td>S1–S2–SX</td><td>66.3</td><td>Yes (at all $\kappa_{\rm lens}$)</td><td>Yes</td></tr>
-        <tr><td>S1–S4–SX</td><td>63.3</td><td>Yes (at all $\kappa_{\rm lens}$)</td><td>Yes</td></tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">Loop</th><th scope="col">Intrinsic SNR (all $\kappa_{\rm lens}$)</th><th scope="col">3$\sigma$ detectable?</th><th scope="col">5$\sigma$ detectable?</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>S1–S2–S3</td><td>3.27</td><td>Yes (at all $\kappa_{\rm lens}$)</td><td>No</td></tr>
+ <tr><td>S1–S2–S4</td><td>2.52</td><td>No (always below)</td><td>No</td></tr>
+ <tr><td>S1–S3–S4</td><td>2.30</td><td>No (always below)</td><td>No</td></tr>
+ <tr><td>S1–S2–SX</td><td>66.3</td><td>Yes (at all $\kappa_{\rm lens}$)</td><td>Yes</td></tr>
+ <tr><td>S1–S4–SX</td><td>63.3</td><td>Yes (at all $\kappa_{\rm lens}$)</td><td>Yes</td></tr>
+ </tbody>
 </table>
 <p>
 The implication is direct: the detectability of the proxy model in the strong lensing regime is not limited by the coupling constant $\kappa_{\rm lens}$, but by the geometry of the lens system. The inner Einstein-cross loops have modest intrinsic SNR: S1–S2–S3 is marginally above the 3$\sigma$ threshold (SNR $\approx$ 3.3), while S1–S2–S4 (2.5) and S1–S3–S4 (2.3) remain sub-threshold regardless of how large $\kappa_{\rm lens}$ is — because the four cross images have similar magnifications ($\mu_{\rm rel} \approx 0.72$–$1.79$) and similar delays ($\leq 20$ days), giving a small $\Delta\Gamma \times \Delta t$ product. The SX loops are above 5$\sigma$ at every $\kappa_{\rm lens} \neq 0$, because the 376-day baseline amplifies even the smallest $\Delta\Gamma$ into a measurable signal.
@@ -143,143 +143,143 @@ This paper presents evidence for the log-magnification proxy model at three leve
 
 <h4>Table 1: Primary Directional Evidence (SN Refsdal)</h4>
 <table class="results-table">
-    <thead>
-        <tr><th scope="col">Evidence strand</th><th scope="col">Test type</th><th scope="col">Result</th><th scope="col">$p$-value / significance</th><th scope="col">Independent?</th><th scope="col">Status</th></tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><em>Wilcoxon signed-rank</em><br><small>delay-blind 7/7 non-zero; all 8/8 non-zero</small></td>
-            <td>Non-parametric signed-rank test</td>
-            <td><ul><li>All non-zero residuals positive</li><li>Equal-weight directional test</li></ul></td>
-            <td>$p=0.0078$ delay-blind ($2.4\sigma$); $p=0.0039$ all ($2.8\sigma$)</td>
-            <td>✓ Yes (delay-blind subset)</td>
-            <td>✓ Observed</td>
-        </tr>
-        <tr>
-            <td><em>Residual magnitude vs. proxy model</em><br><small>$\mathcal{R}_{\rm obs}$ vs. $\mathcal{R}_{\rm TEP}$</small></td>
-            <td>Point estimate comparison</td>
-            <td><ul><li>$\mathcal{R}_{\rm obs} = +30.1$ d</li><li>$\kappa_{\rm inferred} = -0.114 \pm 0.034$ (by construction; 0 free params)</li><li><em>Definitional (not independent)</em></li></ul></td>
-            <td>$1.75\sigma$ from nominal proxy sensitivity by construction</td>
-            <td>✗ No (same ensemble)</td>
-            <td>✓ Observed (definitional)</td>
-        </tr>
-        <tr>
-            <td><em>Correlated Significance Synthesis</em><br><small>All tests structurally correlated</small></td>
-            <td>Synthesis Framework</td>
-            <td><ul><li>Avoids double-dipping</li><li>Headline: family-sign-flip ($p=0.031$)</li><li>Wilcoxon $p=0.0078$ (independence-assuming bound)</li></ul></td>
-            <td>$z \approx 1.86\sigma$ (headline); $z \approx 2.4\sigma$ (Wilcoxon benchmark)</td>
-            <td>—</td>
-            <td>✓ Methodological constraint</td>
-        </tr>
-        <tr>
-            <td><em>Loop sensitivity geometry</em><br><small>Coupling-independent invariant</small></td>
-            <td>Structural prediction</td>
-            <td><ul><li>SX-loop proxy/error ratio = 63–66 at all $\kappa_{\rm lens} \neq 0$</li><li>Geometric invariant</li></ul></td>
-            <td>Geometric (no $\sigma$)</td>
-            <td>✓ Yes (theoretical)</td>
-            <td>✓ Structural</td>
-        </tr>
-        <tr>
-            <td><em>Signal-energy concentration</em><br><small>Step 35, single-contrast dominance</small></td>
-            <td>Structural information-theoretic</td>
-            <td><ul><li>99.9% signal energy in SX loops</li><li>S4–SX knockout removes 99.5%</li><li>$D_{\rm eff} = 2.0$</li></ul></td>
-            <td>Information-theoretic (no $\sigma$)</td>
-            <td>✓ Yes (structural)</td>
-            <td>✓ Structural</td>
-        </tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">Evidence strand</th><th scope="col">Test type</th><th scope="col">Result</th><th scope="col">$p$-value / significance</th><th scope="col">Independent?</th><th scope="col">Status</th></tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><em>Wilcoxon signed-rank</em><br><small>delay-blind 7/7 non-zero; all 8/8 non-zero</small></td>
+ <td>Non-parametric signed-rank test</td>
+ <td><ul><li>All non-zero residuals positive</li><li>Equal-weight directional test</li></ul></td>
+ <td>$p=0.0078$ delay-blind ($2.4\sigma$); $p=0.0039$ all ($2.8\sigma$)</td>
+ <td>✓ Yes (delay-blind subset)</td>
+ <td>✓ Observed</td>
+ </tr>
+ <tr>
+ <td><em>Residual magnitude vs. proxy model</em><br><small>$\mathcal{R}_{\rm obs}$ vs. $\mathcal{R}_{\rm TEP}$</small></td>
+ <td>Point estimate comparison</td>
+ <td><ul><li>$\mathcal{R}_{\rm obs} = +30.1$ d</li><li>$\kappa_{\rm inferred} = -0.114 \pm 0.034$ (by construction; 0 free params)</li><li><em>Definitional (not independent)</em></li></ul></td>
+ <td>$1.75\sigma$ from nominal proxy sensitivity by construction</td>
+ <td>✗ No (same ensemble)</td>
+ <td>✓ Observed (definitional)</td>
+ </tr>
+ <tr>
+ <td><em>Correlated Significance Synthesis</em><br><small>All tests structurally correlated</small></td>
+ <td>Synthesis Framework</td>
+ <td><ul><li>Avoids double-dipping</li><li>Headline: family-sign-flip ($p=0.031$)</li><li>Shared-covariance Bayes factors (7 delay-blind: $\mathrm{BF}_{\rm fixed/GR}=12.09$, $\mathrm{BF}_{\rm free(\kappa&lt;0)/GR}=23.27$; all 8: $13.95$, $16.66$; Step 13)</li><li>Wilcoxon $p=0.0078$ (independence-assuming bound)</li></ul></td>
+ <td>$z \approx 1.86\sigma$ (headline); $\mathrm{BF}=12.1\text{--}23.3$ (7 delay-blind, Step 13); $z \approx 2.4\sigma$ (Wilcoxon benchmark)</td>
+ <td>—</td>
+ <td>✓ Methodological constraint</td>
+ </tr>
+ <tr>
+ <td><em>Loop sensitivity geometry</em><br><small>Coupling-independent invariant</small></td>
+ <td>Structural prediction</td>
+ <td><ul><li>SX-loop proxy/error ratio = 63–66 at all $\kappa_{\rm lens} \neq 0$</li><li>Geometric invariant</li></ul></td>
+ <td>Geometric (no $\sigma$)</td>
+ <td>✓ Yes (theoretical)</td>
+ <td>✓ Structural</td>
+ </tr>
+ <tr>
+ <td><em>Signal-energy concentration</em><br><small>Step 35, single-contrast dominance</small></td>
+ <td>Structural information-theoretic</td>
+ <td><ul><li>99.9% signal energy in SX loops</li><li>S4–SX knockout removes 99.5%</li><li>$D_{\rm eff} = 2.0$</li></ul></td>
+ <td>Information-theoretic (no $\sigma$)</td>
+ <td>✓ Yes (structural)</td>
+ <td>✓ Structural</td>
+ </tr>
+ </tbody>
 </table>
 
 <h4>Table 2: Supplementary & Cross-System Checks</h4>
 <table class="results-table">
-    <thead>
-        <tr><th scope="col">Evidence strand</th><th scope="col">Test type</th><th scope="col">Result</th><th scope="col">$p$-value / significance</th><th scope="col">Independent?</th><th scope="col">Status</th></tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><em>TDCOSMO+Encore Shear</em><br><small>Predicted sensitivity check, 15 quasar pairs + 1 SN row</small></td>
-            <td>Predicted-sensitivity consistency check</td>
-            <td><ul><li>2/15 quasar pairs: predicted shift exceeds $1\sigma$ (RXJ1131-1231 D–B, B1608+656 D–B)</li><li>Signed Spearman $\rho = -0.147$ (tautological by construction)</li><li>No independent information</li></ul></td>
-            <td>Predicted shift magnitude vs. published uncertainty</td>
-            <td>✓ Yes (different systems)</td>
-            <td>✓ Predicted (structural consistency; not an observed detection)</td>
-        </tr>
-        <tr>
-            <td><em>SN Encore blind-prediction residual</em><br><small>8 blind models, 1 delay pair</small></td>
-            <td>Single-pair residual test</td>
-            <td><ul><li>$\mathcal{R}_{\rm obs} = -3.33 \pm 2.13$ d</li><li>Predicted: $-0.49$ d ($-1.04$ d at Refsdal $\kappa_{\rm lens}$)</li><li>Sub-day shift swamped by scatter ($\sim$3–50 d)</li><li>4/8 positive ($p = 0.64$)</li></ul></td>
-            <td>Consistent with GR; directional sign matches TEP prediction</td>
-            <td>✓ Yes (different system)</td>
-            <td>✓ Observed (consistency check only)</td>
-        </tr>
-        <tr>
-            <td><em>SN H0pe blind-prediction residual</em><br><small>7 delay-blind models, 2 delay pairs</small></td>
-            <td>Single-pair residual test (AB, CB)</td>
-            <td><ul><li>AB: $\mathcal{R}_{\rm obs} = -10.16 \pm 5.13$ d; predicted $-1.58$ d ($-3.32$ d at Refsdal $\kappa_{\rm lens}$)</li><li>CB: $\mathcal{R}_{\rm obs} = -0.23 \pm 2.67$ d; predicted $-0.26$ d ($-0.54$ d at Refsdal $\kappa_{\rm lens}$)</li><li>Sub-day; swamped by scatter</li></ul></td>
-            <td>AB sign matches TEP prediction; CB near zero and not probative</td>
-            <td>✓ Yes (different system)</td>
-            <td>✓ Observed (consistency check only)</td>
-        </tr>
-        <tr>
-            <td><em>Cross-system trio (Refsdal + Encore + H0pe)</em><br><small>Sign consistency only</small></td>
-            <td>Directional sign consistency across 3 independent systems</td>
-            <td><ul><li>3/3 systems: primary signs consistent with TEP</li><li>Exact binomial $p = 0.125$</li><li>Stouffer combination: sensitivity exploration only</li></ul></td>
-            <td>$p = 0.125$ (exact binomial)</td>
-            <td>✓ Yes (different systems; caveat: kappa extrapolation)</td>
-            <td>✓ Observed (consistency check)</td>
-        </tr>
-        <tr style="background-color:#f8f8f8;">
-            <td colspan="6" style="padding:0.5em 1em; font-style:italic; color:#555;"><em>Non-independent consistency checks (same SX-dominated data; reported for transparency only)</em></td>
-        </tr>
-        <tr>
-            <td><em>Delay–$\mu$ correlation</em><br><small>Pearson $r=0.93$ (SX-leveraged), $n=5$</small></td>
-            <td>Correlation test</td>
-            <td><ul><li>Pearson $r=0.932$ (SX-leveraged); $r \approx 0.15$ without SX</li><li>Cook's distance $>1.0$</li><li>Spearman $\rho=0.3$ ($p=0.31$)</li><li>Theil-Sen $86 \pm 210$ d (overlaps zero)</li><li><em>Not probative: $n=5$, one extreme leverage point</em></li></ul></td>
-            <td>Not meaningful as formal test</td>
-            <td>✗ No (SX-driven; correlated with strand 1)</td>
-            <td>✓ Observed (reported for transparency)</td>
-        </tr>
-        <tr>
-            <td><em>Per-model $\kappa_{\rm lens}$ inference</em><br><small>$\bar{\kappa}_{\rm inferred} \approx -0.114$</small></td>
-            <td>Parameter inference</td>
-            <td><ul><li>Weighted mean $\kappa_{\rm inferred} = -0.114 \pm 0.034$</li><li>All 8 models $\kappa_{\rm lens} < 0$</li></ul></td>
-            <td>$p=0.0006$ vs. zero (one-sided)</td>
-            <td>✗ No (same ensemble)</td>
-            <td>✓ Observed</td>
-        </tr>
-        <tr>
-            <td><em>$\chi^2$ model comparison</em><br><small>GR vs. TEP ensemble fit</small></td>
-            <td>Goodness-of-fit</td>
-            <td><ul><li>$\Delta\chi^2 = +8.4$ in favour of proxy model</li><li>28% wRMS reduction after proxy correction (8/8 models)</li></ul></td>
-            <td>No formal $p$-value: fixed predictions (0 free params), not nested. Individual GOF: GR $p=0.023$, proxy $p=0.32$</td>
-            <td>✗ No (same ensemble)</td>
-            <td>✓ Observed</td>
-        </tr>
-        <tr>
-            <td><em>Directional-odds Bayes factor</em><br><small>Sign data recast in odds form</small></td>
-            <td>Bayesian directional sign model</td>
-            <td><ul><li>$\mathrm{BF}_{10}=56.8$ (all), 31.9 (delay-blind), 10.5 (family-collapsed)</li><li>Odds support for one-sided sign excess</li></ul></td>
-            <td>Odds support for one-sided sign excess</td>
-            <td>✗ No (same sign data)</td>
-            <td>✓ Observed (complementary to sign tests)</td>
-        </tr>
-        <tr>
-            <td><em>Proxy-agnostic rank test</em><br><small>Step 34, ansatz-free</small></td>
-            <td>Rank correlation (delays vs potential depth)</td>
-            <td><ul><li>GLAFIC v3 $\kappa$: $\rho = +0.80$ (exact permutation $p = 0.067$); GLAFIC $1/|\mu|$: $\rho = +0.70$ ($p = 0.12$); flux $1/\mu$: $\rho = +0.30$ ($p = 0.34$)</li><li>Positive TEP sign across all 3 depth tracers; $n=5$ driven by SX contrast</li></ul></td>
-            <td>Directional consistency check ($p = 0.067$ on $\kappa$)</td>
-            <td>✗ No (same SX data)</td>
-            <td>✓ Observed (reported for transparency)</td>
-        </tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">Evidence strand</th><th scope="col">Test type</th><th scope="col">Result</th><th scope="col">$p$-value / significance</th><th scope="col">Independent?</th><th scope="col">Status</th></tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><em>TDCOSMO+Encore Shear</em><br><small>Predicted sensitivity check, 15 quasar pairs + 1 SN row</small></td>
+ <td>Predicted-sensitivity consistency check</td>
+ <td><ul><li>2/15 quasar pairs: predicted shift exceeds $1\sigma$ (RXJ1131-1231 D–B, B1608+656 D–B)</li><li>Signed Spearman $\rho = -0.147$ (tautological by construction)</li><li>No independent information</li></ul></td>
+ <td>Predicted shift magnitude vs. published uncertainty</td>
+ <td>✓ Yes (different systems)</td>
+ <td>✓ Predicted (structural consistency; not an observed detection)</td>
+ </tr>
+ <tr>
+ <td><em>SN Encore blind-prediction residual</em><br><small>8 blind models, 1 delay pair</small></td>
+ <td>Single-pair residual test</td>
+ <td><ul><li>$\mathcal{R}_{\rm obs} = -3.33 \pm 2.13$ d</li><li>Predicted: $-0.49$ d ($-1.04$ d at Refsdal $\kappa_{\rm lens}$)</li><li>Sub-day shift swamped by scatter ($\sim$3–50 d)</li><li>4/8 positive ($p = 0.64$)</li></ul></td>
+ <td>Consistent with GR; directional sign matches TEP prediction</td>
+ <td>✓ Yes (different system)</td>
+ <td>✓ Observed (consistency check only)</td>
+ </tr>
+ <tr>
+ <td><em>SN H0pe blind-prediction residual</em><br><small>7 delay-blind models, 2 delay pairs</small></td>
+ <td>Single-pair residual test (AB, CB)</td>
+ <td><ul><li>AB: $\mathcal{R}_{\rm obs} = -10.16 \pm 5.13$ d; predicted $-1.58$ d ($-3.32$ d at Refsdal $\kappa_{\rm lens}$)</li><li>CB: $\mathcal{R}_{\rm obs} = -0.23 \pm 2.67$ d; predicted $-0.26$ d ($-0.54$ d at Refsdal $\kappa_{\rm lens}$)</li><li>Sub-day; swamped by scatter</li></ul></td>
+ <td>AB sign matches TEP prediction; CB near zero and not probative</td>
+ <td>✓ Yes (different system)</td>
+ <td>✓ Observed (consistency check only)</td>
+ </tr>
+ <tr>
+ <td><em>Cross-system trio (Refsdal + Encore + H0pe)</em><br><small>Sign consistency only</small></td>
+ <td>Directional sign consistency across 3 independent systems</td>
+ <td><ul><li>3/3 systems: primary signs consistent with TEP</li><li>Exact binomial $p = 0.125$</li><li>Stouffer combination: sensitivity exploration only</li></ul></td>
+ <td>$p = 0.125$ (exact binomial)</td>
+ <td>✓ Yes (different systems; scope: $\kappa_{\rm lens}$ transfer)</td>
+ <td>✓ Observed (consistency check)</td>
+ </tr>
+ <tr style="background-color:#f8f8f8;">
+ <td colspan="6" style="padding:0.5em 1em; font-style:italic; color:#555;"><em>Non-independent consistency checks (same SX-dominated data; reported for transparency only)</em></td>
+ </tr>
+ <tr>
+ <td><em>Delay–$\mu$ correlation</em><br><small>Pearson $r=0.93$ (SX-leveraged), $n=5$</small></td>
+ <td>Correlation test</td>
+ <td><ul><li>Pearson $r=0.932$ (SX-leveraged); $r \approx 0.15$ without SX</li><li>Cook's distance $>1.0$</li><li>Spearman $\rho=0.3$ ($p=0.31$)</li><li>Theil-Sen $86 \pm 210$ d (overlaps zero)</li><li><em>Not probative: $n=5$, one extreme leverage point</em></li></ul></td>
+ <td>Not meaningful as formal test</td>
+ <td>✗ No (SX-driven; correlated with strand 1)</td>
+ <td>✓ Observed (reported for transparency)</td>
+ </tr>
+ <tr>
+ <td><em>Per-model $\kappa_{\rm lens}$ inference</em><br><small>$\bar{\kappa}_{\rm inferred} \approx -0.114$</small></td>
+ <td>Parameter inference</td>
+ <td><ul><li>Weighted mean $\kappa_{\rm inferred} = -0.114 \pm 0.034$</li><li>All 8 models $\kappa_{\rm lens} < 0$</li></ul></td>
+ <td>$p=0.0006$ vs. zero (one-sided)</td>
+ <td>✗ No (same ensemble)</td>
+ <td>✓ Observed</td>
+ </tr>
+ <tr>
+ <td><em>$\chi^2$ model comparison</em><br><small>GR vs. TEP ensemble fit</small></td>
+ <td>Goodness-of-fit</td>
+ <td><ul><li>$\Delta\chi^2 = +8.4$ in favour of proxy model</li><li>28% wRMS reduction after proxy correction (8/8 models)</li></ul></td>
+ <td>No formal $p$-value: fixed predictions (0 free params), not nested. Individual GOF: GR $p=0.023$, proxy $p=0.32$</td>
+ <td>✗ No (same ensemble)</td>
+ <td>✓ Observed</td>
+ </tr>
+ <tr>
+ <td><em>Directional-odds Bayes factor</em><br><small>Sign data recast in odds form</small></td>
+ <td>Bayesian directional sign model</td>
+ <td><ul><li>$\mathrm{BF}_{10}=56.8$ (all), 31.9 (delay-blind), 10.5 (family-collapsed)</li><li>Odds support for one-sided sign excess</li></ul></td>
+ <td>Odds support for one-sided sign excess</td>
+ <td>✗ No (same sign data)</td>
+ <td>✓ Observed (complementary to sign tests)</td>
+ </tr>
+ <tr>
+ <td><em>Proxy-agnostic rank test</em><br><small>Step 34, ansatz-free</small></td>
+ <td>Rank correlation (delays vs potential depth)</td>
+ <td><ul><li>GLAFIC v3 $\kappa$: $\rho = +0.80$ (exact permutation $p = 0.067$); GLAFIC $1/|\mu|$: $\rho = +0.70$ ($p = 0.12$); flux $1/\mu$: $\rho = +0.30$ ($p = 0.34$)</li><li>Positive TEP sign across all 3 depth tracers; $n=5$ driven by SX contrast</li></ul></td>
+ <td>Directional consistency check ($p = 0.067$ on $\kappa$)</td>
+ <td>✗ No (same SX data)</td>
+ <td>✓ Observed (reported for transparency)</td>
+ </tr>
+ </tbody>
 </table>
 <p>
-Across the SN Refsdal model ensemble, the probative signature is the uniform sign of the SX delay residual across all seven non-zero delay-blind model variants spanning five independent modelling families (strict pre-reappearance floor: six of seven), none of which incorporated TEP when their predictions were published. Accounting for between-model covariance from shared lensing inputs, the primary correlation-aware headline is the exact family-sign-flip test at $p = 0.031$ ($z \approx 1.86\sigma$); the independence-assuming Wilcoxon signed-rank test gives $p = 0.0078$ ($\approx 2.4\sigma$; all-eight-model Wilcoxon $p = 0.0039$, $2.8\sigma$), with a beta-binomial break-even inter-model correlation of $\rho \approx 0.08$ for the delay-blind Wilcoxon to remain below $p = 0.05$ (step_11). The delay–magnification correlation ($r = 0.93$) and the proxy-agnostic rank test (Step 34, $n=5$) trace the same SX-dominated contrast and are therefore not counted as separate degrees of freedom. Extending the blind-residual sign check to SN Encore and SN H0pe yields $3/3$ systems with primary residual signs matching the TEP prediction ($p = 0.125$, exact binomial); because their modest magnification contrasts produce sub-day to $\lesssim 2$ d predicted shifts against $\sim 5$–$50$ d lens-model uncertainties, Encore and H0pe serve as low-contrast scaling checks rather than high-weight combiners. At current lens-model precision ($\sigma_{\rm model} \sim 16$–$60$ d), hierarchical Bayesian model comparison remains prior-dominated ($\mathrm{BF} \sim 1$); reducing lens-model uncertainties below $\sigma < 5$ d moves the amplitude channel into the conclusive regime.
+Across the SN Refsdal model ensemble, the probative signature is the uniform sign of the SX delay residual across all seven non-zero delay-blind model variants spanning five independent modelling families (strict pre-reappearance floor: six of seven), none of which incorporated TEP when their predictions were published. Accounting for between-model covariance from shared lensing inputs, the primary correlation-aware headline is the exact family-sign-flip test at $p = 0.031$ ($z \approx 1.86\sigma$); the independence-assuming Wilcoxon signed-rank test gives $p = 0.0078$ ($\approx 2.4\sigma$; all-eight-model Wilcoxon $p = 0.0039$, $2.8\sigma$), with a beta-binomial break-even inter-model correlation of $\rho = 0.103$ (delay-blind 7) / $0.122$ (all 8) for the delay-blind Wilcoxon to remain below $p = 0.05$ (step_11). The delay–magnification correlation ($r = 0.93$) and the proxy-agnostic rank test (Step 34, $n=5$) trace the same SX-dominated contrast and are therefore not counted as separate degrees of freedom. Extending the blind-residual sign check to SN Encore and SN H0pe yields $3/3$ systems with primary residual signs matching the TEP prediction ($p = 0.125$, exact binomial); because their modest magnification contrasts produce sub-day to $\lesssim 2$ d predicted shifts against $\sim 5$–$50$ d lens-model uncertainties, Encore and H0pe serve as low-contrast scaling checks rather than high-weight combiners. At current lens-model precision ($\sigma_{\rm model} \sim 16$–$60$ d), exact shared-observation-covariance Bayesian model comparison gives strong evidence against a zero-common-bias GR null ($\mathrm{BF} = 12.1\text{--}23.3$ on the primary seven delay-blind models, or $9.1\text{--}15.3$ with a $\pm 5$ d systematic floor; $14.0\text{--}16.7$ across all eight models; Step 13), while reducing lens-model uncertainties below $\sigma &lt; 5$ d will also move the independent hold-out amplitude channel into the conclusive regime.
 </p>
 
 <h3>4.8 Implied $H_0$ Shift and Magnification-Contrast Scaling</h3>
 <p>
-Propagating the Refsdal-calibrated proxy coupling ($\kappa_{\rm lens} \approx -0.055$) into time-delay cosmography illustrates how magnification contrast governs the inferred expansion rate across SN Refsdal (Kelly et al. 2023), SN Encore (Pierel et al. 2026), and SN H0pe (TD-only; Pierel et al. 2024), which yield $H_0 \approx 61$–$67$ km s$^{-1}$ Mpc$^{-1}$ under standard GR.
+Propagating the nominal reference proxy coupling ($\kappa_{\rm lens} = -0.055$; compared with the Refsdal-inferred $\kappa_{\rm inferred} = -0.114 \pm 0.034$) into time-delay cosmography illustrates how magnification contrast governs the inferred expansion rate across SN Refsdal (Kelly et al. 2023), SN Encore (Pierel et al. 2026), and SN H0pe (TD-only; Pierel et al. 2024), which yield $H_0 \approx 61$–$67$ km s$^{-1}$ Mpc$^{-1}$ under standard GR.
 </p>
 <p>
 Because the most magnified image arrives first in these geometries, an unmodelled temporal-shear delay causes the observed delay to exceed the geometric delay and biases a GR-inferred $H_0$ low. Applying $\kappa_{\rm lens} = -0.055$ shifts SN Refsdal upward by $+2.7$ km s$^{-1}$ Mpc$^{-1}$ ($66.6 \to 69.3$), within $0.5\sigma$ ($p \approx 0.62$) of Planck ($67.4 \pm 0.5$) under the combined lens-model ($\sigma \approx 3.7$ km s$^{-1}$ Mpc$^{-1}$) and CMB error budget. Because $\kappa_{\rm lens}$ is calibrated on the SN Refsdal SX delay itself (§4.4), the $+2.7$ km s$^{-1}$ Mpc$^{-1}$ shift is the direct mapping of that residual into $H_0$ space; the out-of-sample content is the differential contrast scaling across systems—a several-km s$^{-1}$ Mpc$^{-1}$ shift in high-contrast configurations versus $\sim 0.1$ km s$^{-1}$ Mpc$^{-1}$ in modest-contrast systems (SN Encore, SN H0pe)—which will be tested without circularity on high-magnification long-baseline systems such as SN 2025wny (§4.9).
@@ -312,9 +312,11 @@ For a four-image Einstein-cross system with estimated magnification $\mu \sim 20
 <em>Falsification condition.</em> Across kinematics-calibrated (mass-sheet-broken) long-baseline lensed supernovae with comparable magnification contrast, microlensing-controlled flux ratios, and blind lens-model precision $\sigma_{\rm model} \lesssim 3.8$ d, an observed-minus-GR residual systematically consistent with zero at the $\lesssim 1$ d level would falsify the operational linear log-magnification proxy ($\Gamma_t^{\rm proxy}$) in the strong-lensing domain (while testing the action-level unstretched-space temporal refraction of Step 64 requires direct convergence/potential reconstruction rather than the flux-ratio proxy). Conversely, a residual consistent with the predicted $+6.1$ to $+19.0$ day 68% range would constitute independent geometric evidence for potential-dependent temporal propagation. These thresholds are computed deterministically by the pipeline (Step 36); they will not be adjusted post-measurement.
 </p>
 
-<p><em>Post-measurement update (Step 36b).</em> The Step 36 forecast is retained unchanged as the prospective record. The published delays replace its ~175-day premise with a measured A–D baseline of $65.7\pm3.5$ d. Re-evaluating the same Monte Carlo on that baseline, with all other priors and the Step 07 coupling unchanged ($\kappa=-0.118\pm0.034$, the bootstrap-mean estimator; the inverse-variance weighted-mean diagnostic quoted above is $-0.114\pm0.034$; <code>step_36b_sn2025wny_measured_baseline_update.py</code>), gives $\mathcal{R}_{\rm pred}=+2.3$ to $+7.1$ d (16th–84th percentile; median $+4.4$ d). The current lens-model precision on that baseline, from the published $H_0$ posterior width ($\approx10\%$), is $\sigma_{\rm model}\approx6.8$ d, while a $3\sigma$ test at the median signal requires $\sigma_{\rm model}\lesssim1.5$ d. Two structural comparisons are already informative at the published baseline: (i) cosmographically, because $H_0^{\rm inferred}\propto 1/\Delta t_{\rm obs}$, a positive TEP delay residual biases a standard GR lens model toward a lower inferred $H_0$ — Mörtsell et al. (2026) obtain $H_0^{\rm GR}=66.7^{+7.6}_{-6.3}$ km s$^{-1}$ Mpc$^{-1}$ on their fiducial isothermal model (rising to $70.8^{+8.2}_{-6.1}$ km s$^{-1}$ Mpc$^{-1}$ when the density slopes of the two lens galaxies are allowed to vary freely, directly illustrating the radial-slope/mass-sheet sensitivity of §4.8), sitting below the local Cepheid ladder ($73.0$) and within $0.21\sigma$ of TEP's zero-parameter cosmic root $H_0=68.17$ km s$^{-1}$ Mpc$^{-1}$ (Paper 18 Step 21), while correcting the $65.7$ d baseline for the median $+4.4$ d proxy shift raises the fiducial isothermal rate to $71.5$ km s$^{-1}$ Mpc$^{-1}$ ($69.1$–$74.8$ across the 16th–84th percentile band), matching the SN Refsdal shift direction ($66.6\to69.3$ km s$^{-1}$ Mpc$^{-1}$); and (ii) at the action level, whereas SN Refsdal's cluster-scale loop samples the low-acceleration regime ($R\sim55$–$82$ kpc, $q\ll1$), SN 2025wny is a galaxy-scale lens system (two deflectors with $\theta_{\rm E,1}\simeq 1.6''$ and $\theta_{\rm E,2}\simeq 0.7$–$0.8''$; evaluated on the ground-based single-ring benchmark $\theta_E\approx0.85''$, physical radius $R_E=4.50$ kpc, enclosed lensing mass $M_E=1.35\times10^{11}\,M_\odot$) where the baryonic acceleration ratio $q(R_E)=g_b(R_E)/g_t=0.70$–$0.98$ (for early-type lens baryon fractions $f_b(&lt;R_E)=0.25$–$0.35$) places the ring in the partially screened transition regime of the zero-parameter two-branch Gauss law $(k/\sqrt2)q y^2+q^2 y^3=1$ ($k=16.03$), predicting $y_{\rm tb}(R_E)=0.30$–$0.35$, $M_{\rm tot}(&lt;R_E)/M_b(&lt;R_E)=1+2y_{\rm tb}(R_E)=1.59$–$1.70$, and an apparent dark-matter fraction inside $R_E$ of $f_{\rm phantom}(&lt;R_E)=37\%$–$41\%$ (matching typical SLACS/HOLISMOKES early-type galaxy lenses with zero per-system free parameters). SN 2025wny therefore stands as an active external post-hoc test: the predicted delay shift is compatible with but smaller than the current $\approx 6.8$ d lens-model uncertainty on the A–D baseline, and spatially resolved lens-galaxy kinematics together with multi-team blind/delay-blind reconstructions of this system are the route to a decisive comparison.</p>
+<p><em>Post-measurement update (Step 36b).</em> The Step 36 forecast is retained unchanged as the prospective record. The published delays replace its ~175-day premise with a measured A–D baseline of $65.7\pm3.5$ d. Re-evaluating the same Monte Carlo on that baseline, with all other priors and the Step 07 coupling unchanged ($\kappa_{\rm inferred}^{\rm boot}=-0.118\pm0.034$, the 10,000-draw bootstrap-mean estimator with median $-0.114$, §3.6.2; the inverse-variance weighted-mean diagnostic quoted in Table R1 and §3.6.2 is $\kappa_{\rm inferred}=-0.114\pm0.034$; <code>step_36b_sn2025wny_measured_baseline_update.py</code>), gives $\mathcal{R}_{\rm pred}=+2.3$ to $+7.1$ d (16th–84th percentile; median $+4.4$ d). The current lens-model precision on that baseline, from the published $H_0$ posterior width ($\approx10\%$), is $\sigma_{\rm model}\approx6.8$ d; accounting for the irreducible $\sigma_{\rm obs}=3.5$ d timing uncertainty on $\Delta t_{AD}$, a $+4.4$ d residual reaches at most $1.25\sigma$ on SN 2025wny alone even with zero model error, so a $3\sigma$ test of that proxy amplitude requires either tighter combined uncertainty ($\sigma_{\rm tot}=\sqrt{\sigma_{\rm obs}^2+\sigma_{\rm model}^2}\lesssim1.5$ d) or multi-system stacking. Two structural comparisons are already informative at the published baseline: (i) cosmographically, because $H_0^{\rm inferred}\propto 1/\Delta t_{\rm obs}$, a positive TEP delay residual biases a standard GR lens model toward a lower inferred $H_0$ — Mörtsell et al. (2026) obtain $H_0^{\rm GR}=66.7^{+7.6}_{-6.3}$ km s$^{-1}$ Mpc$^{-1}$ on their fiducial isothermal model (rising to $70.8^{+8.2}_{-6.1}$ km s$^{-1}$ Mpc$^{-1}$ when the density slopes of the two lens galaxies are allowed to vary freely, directly illustrating the radial-slope/mass-sheet sensitivity of §4.8), sitting below the local Cepheid ladder ($73.0$) and within $0.19\sigma$ of TEP's zero-parameter cosmic root $H_0=68.18$ km s$^{-1}$ Mpc$^{-1}$ (Paper 18 Step 21), while correcting the $65.7$ d baseline for the median $+4.4$ d proxy shift raises the fiducial isothermal rate to $71.5$ km s$^{-1}$ Mpc$^{-1}$ ($69.1$–$74.8$ across the 16th–84th percentile band), matching the SN Refsdal shift direction ($66.6\to69.3$ km s$^{-1}$ Mpc$^{-1}$); and (ii) at the action level, whereas SN Refsdal's cluster-scale loop samples the low-acceleration regime ($R\sim55$–$82$ kpc, $q\ll1$), SN 2025wny is a galaxy-scale two-deflector system ($z_l=0.376$, $z_s=2.0151$; G1 $\theta_{\rm E,1}=1.60''$, $R_{\rm E,1}=8.49$ kpc, $M_{\rm 2D}(&lt;R_{\rm E,1})=4.80\times10^{11}\,M_\odot$, $M_{\rm 3D}(&lt;R_{\rm E,1})=3.05\times10^{11}\,M_\odot$; G2 $\theta_{\rm E,2}=0.75''$, $R_{\rm E,2}=3.98$ kpc, $M_{\rm 2D}(&lt;R_{\rm E,2})=1.05\times10^{11}\,M_\odot$) where imposing exact Einstein-ring mass closure $M_{\rm pred}(&lt;R_E)/M_E = f_b[1+2y_{\rm tb}(q_b)] = 1$ under the zero-parameter two-branch Gauss law $(k/\sqrt2)q y^2+q^2 y^3=1$ ($k=16.03$) uniquely selects $f_b^*=0.643$, $q_b=1.12$, $y_{\rm tb}=0.277$, $M_{\rm tot}/M_b=1.555$, and apparent dark-matter fraction $f_{\rm phantom}^*(&lt;R_E)=35.7\%$ under exact 3D spherical SIS deprojection ($g_{\rm tot}=2G\Sigma_{\rm crit}$), or $f_b^*=0.704$, $q_b=1.92$, $y_{\rm tb}=0.211$, $M_{\rm tot}/M_b=1.421$, and $f_{\rm phantom}^*(&lt;R_E)=29.6\%$ under the 2D thin-sheet approximation ($g_{\rm tot}=\pi G\Sigma_{\rm crit}$). Both self-consistent roots land directly inside the observed SLACS/HOLISMOKES early-type galaxy lens bracket ($f_{\rm DM}(&lt;R_E)\approx0.25\text{--}0.40$, i.e. $f_b(&lt;R_E)\approx0.60\text{--}0.75$ under a Salpeter-like IMF) with zero CDM and zero free parameters. SN 2025wny therefore stands as an active external post-hoc test: spatially resolved lens-galaxy kinematics together with multi-team blind/delay-blind reconstructions of this system are the route to a decisive delay-residual comparison.</p>
 
-<p><em>Action-derived forward channel.</em> The empirical-$\kappa$ evaluations above transfer a Refsdal-fitted coupling; the action-level canonical $\sigma=1$ reciprocal light-cone refraction of §2.3 — $n(x)\simeq 1-2\Phi_N(x)/c^2-2\beta_A u_{\rm grav}(x)=1-2\Phi_{\rm dyn}(x)/c^2$ with the baryon-sourced field accumulated along each image's line of sight through the zero-parameter two-branch screening response — removes that transfer ansatz. Applied to the published two-deflector geometry (fiducial isothermal model of Mörtsell et al. 2026: $\theta_{E,1}\simeq1.6''$, $\theta_{E,2}\simeq0.75''$, $\sigma_1=278$ and $\sigma_2=190$ km s$^{-1}$ derived from the Einstein radii; image and lens centroids from the Witt–Wynne table of arXiv:2605.11090), the forward solve uses finite virially truncated isothermal halos rather than the infinite-mass SIS control. The overdensity closure at $\Delta_{\rm vir}=200$ gives $R_{\rm vir}=(0.473,0.324)$ Mpc and $M_{\rm vir}=(1.70\times10^{13},5.47\times10^{12})\,M_\odot$ for (G1,G2), with the interior isothermal acceleration matched continuously to the finite-mass Keplerian exterior. Integrated to $h_{\max}=2$ Mpc at the supplied image positions, the canonical $\sigma=1$ ($2\times$ dynamical-equivalent) scalar potential contribution to the A–D baseline is $\Delta t_A-\Delta t_D=+16.6$–$+19.7$ d across $f_b=0.25$–$0.35$ early-type ring benchmarks ($+13.4$ d at the cosmic $f_b=0.16$; compared with $+8.3$–$+9.8$ d on the excluded $\sigma=0$ $1\times$ lapse-only reference diagnostic). This finite-halo integral is converged rather than truncation-sensitive: doubling the outer integration limit to 4 Mpc changes the A–D difference by less than $2\%$, and a $\pm25\%$ rescaling of both virial radii moves it by less than $0.5\%$. Because the full Fermat arrival time cancels the coordinate scalar potential shift against the geometric chord $\frac{1}{2}|\boldsymbol{\theta}-\hat{\boldsymbol{\beta}}|^2$ by $\sim 90\text{–}95\%$ (§2.3), solving the joint two-deflector Fermat boundary-value problem on space-resolved kinematics provides a decisive zero-parameter test as lens-model uncertainties drop below the current $\approx 6.8$ d baseline error.</p>
+<p><em>Self-consistent Einstein-ring mass closure and IMF sensitivity (Step 69).</em> Step 69 audits the distinction between projected 2D Einstein-cylinder mass, 3D spherical SIS enclosed mass ($M_{\rm 3D}=\frac{2}{\pi}M_{\rm 2D}$), and exogenous versus self-consistent baryon-fraction inputs across the full range $f_b \in [0.15, 1.00]$. Self-consistency with the observed Einstein-ring mass requires $M_{\rm pred}/M_E = f_b(1+2y_{\rm tb}) = 1$. An exogenous input of $f_b=0.25\text{--}0.35$ (which corresponds to the early-type dark-matter fraction rather than the baryon fraction) under-closes the ring mass ($M_{\rm pred}/M_E = 0.43\text{--}0.56$ in 2D sheet, $0.47\text{--}0.61$ in 3D spherical), and a light Chabrier IMF ($f_b\approx0.38\text{--}0.48$) reaches $M_{\rm pred}/M_E = 0.66\text{--}0.79$ (3D SIS), whereas a Salpeter-like early-type stellar budget ($f_b\approx0.60\text{--}0.75$, independently established for massive early-type SLACS lenses by Treu et al. 2010 and Cappellari et al. 2012) closes the ring exactly at $M_{\rm pred}/M_E = 0.94\text{--}1.13$ (3D SIS) and $0.87\text{--}1.06$ (2D sheet) with exact roots at $f_b^*=0.643$ ($f_{\rm phantom}^*=35.7\%$) and $f_b^*=0.704$ ($f_{\rm phantom}^*=29.6\%$). At the unphysical all-baryon bound $f_b=1.0$, deeper baryonic acceleration strengthens screening and over-predicts the ring mass by $M_{\rm pred}/M_E = 1.35\text{--}1.44$.</p>
+
+<p><em>Action-derived forward channel and space-astrometry Fermat fit (Steps 36c and 68).</em> Removing the Refsdal-fitted proxy ansatz, Step 36c evaluates the canonical $\sigma=1$ reciprocal light-cone refraction ($n(x)\simeq 1-2\Phi_N(x)/c^2-2\beta_A u_{\rm grav}(x)=1-2\Phi_{\rm dyn}(x)/c^2$) directly on the published two-deflector geometry (Mörtsell et al. 2026: $\theta_{E,1}=1.60''$, $\theta_{E,2}=0.75''$; measured HST/JWST astrometry of images A–E and galaxies G1, G2 from Goobar et al. 2026, arXiv:2608.28413, Table 2) with finite virially truncated isothermal halos ($\Delta_{\rm vir}=200$: $R_{\rm vir}=(0.473,0.324)$ Mpc, $M_{\rm vir}=(1.70\times10^{13},5.46\times10^{12})\,M_\odot$). Integrated to $h_{\max}=2$ Mpc at the measured HST/JWST positions, the raw coordinate scalar-potential difference on the canonical $\sigma=1$ ($2\times$) branch is $\Delta t_A-\Delta t_D=+25.8\text{–}+26.9$ d across the rounded self-consistent closure bracket $f_b = 0.65\text{--}0.71$ (exact roots $0.643\text{--}0.704$) ($+12.9\text{–}+13.5$ d on the excluded $\sigma=0$ $1\times$ diagnostic; $+12.8$ d at cosmic $f_b=0.16$), changing by less than $2\%$ when $h_{\max}$ is doubled to $4$ Mpc and less than $0.5\%$ under a $\pm25\%$ virial-radius rescaling. Because the full Fermat arrival time cancels coordinate scalar shifts against the geometric chord $\frac{1}{2}|\boldsymbol{\theta}-\hat{\boldsymbol{\beta}}|^2$, Step 68 solves the complete delay-free, prior-free five-image image-plane SIE(G1)+SIS(G2)+shear Fermat model directly on the Goobar et al. (2026) Table 2 HST/JWST astrometry ($10$ coordinates, $8$ parameters, $2$ dof). Because G2 is restricted to a circular SIS and both deflector centroids are held fixed at their optical positions, the point-image fit carries a substantial astrometric misfit ($\chi^2 = 3{,}441$ on $2$ dof, image-plane RMS $46.3$ mas versus $\sim 1.5$ mas HST/JWST astrometric precision) while recovering $\theta_{E,1}=1.648''$, $q_1=0.768$, $\theta_{E,2}=0.624''$, $\gamma_{\rm ext}=0.132$ and all five image parities matching Mörtsell et al. (2026), and a four-image A–D control withholding image E predicts E's position to $0.48''$. Evaluated at Paper 18's zero-parameter cosmic root $H_0=68.175\ {\rm km\,s^{-1}\,Mpc^{-1}}$, this delay-free five-image astrometric reconstruction recovers the measured ordering and central signs of all four delays, predicting $\Delta t_{AB}=-7.6$ d, $\Delta t_{AC}=+1.4$ d, $\Delta t_{AD}=-54.2$ d, and $\Delta t_{AE}=+4.6$ d versus observed $-10.4\pm1.7$, $+0.8\pm2.1$, $-65.7\pm3.5$, and $+3.7\pm8.8$ d; the corresponding residuals ($+2.8$ d [$1.62\sigma$], $+0.6$ d [$0.28\sigma$], $+11.5$ d [$3.30\sigma$], and $+0.9$ d [$0.10\sigma$]) — notably the $3.30\sigma$ pull on $\Delta t_{AD}$ — quantify the residual of this restricted circular-SIS(G2) fixed-centroid point-image model in the absence of extended host-galaxy arc constraints and motivate full elliptical-G2 plus extended-arc modeling.</p>
 
 <h3>4.10 Alternative Astrophysical Explanations</h3>
 <p>
@@ -406,13 +408,13 @@ The negative-direction census counts the cases that run against the mechanism ra
 The headline single-test significance from SN Refsdal is $z = 1.86\sigma$ ($p = 0.031$; exact family-sign-flip, correlation-aware). The independence-assuming Wilcoxon benchmark is $z \approx 2.4\sigma$ ($p = 0.0078$; delay-blind subset). The limiting factor is not the size of the proxy-model signal — the 14.5-day predicted shift is far above the 5.6-day measurement precision — but rather the large uncertainties in current GR lens models ($\sigma_{\rm model} \approx 16$–$60$ d). Because the blind-prediction residual test compares the observed delay to the model-predicted geometric delay, the significance of any measured residual scales directly with model precision. The analysis therefore reports the correlation-aware exact family-sign-flip result as the headline and the Wilcoxon as the independence benchmark (see §4.7 and §4.10.6 for the treatment of correlated evidence).
 </p>
 <p>
-The precision required to overcome this limitation can be quantified by simulating the ensemble significance for $N=8$ independent models as a function of the average per-model uncertainty $\sigma_{\rm model}$, assuming the true proxy-model signal is $\mathcal{R}_{\rm TEP/GR} = 14.5$ d.
+The precision required to overcome this limitation is quantified in Step 09 by propagating the irreducible shared measurement uncertainty $\sigma_{\rm obs}=5.6$ d alongside $N=8$ independent lens models, $\sigma_{\rm mean}(\sigma_{\rm model}) = \sqrt{\sigma_{\rm obs}^2 + \sigma_{\rm model}^2/N}$, evaluated at both the nominal illustrative proxy scale ($\mathcal{R}_{\rm nom} = 14.54$ d) and the observed ensemble residual ($\mathcal{R}_{\rm obs} = 30.1$ d).
 </p>
 <p>
-The simulation shows conditional detection thresholds: if the average model uncertainty were to drop below $\sigma_{\rm model} = 13.7$ d, the same 14.5-day mean residual would cross the $3\sigma$ "evidence" threshold. At $\sigma_{\rm model} = 8.2$ d, the same residual would constitute a $5\sigma$ "discovery" of potential-dependent temporal shear. These are precision benchmarks, not predictions; they indicate what lens-model precision would be needed for the existing SN Refsdal data to become decisive, independent of any new observations.
+Because all eight lens models share the single $\sigma_{\rm obs}=5.6$ d SX–S1 timing measurement, a single-system signal at the nominal $14.54$ d scale cannot exceed $Z = 14.54/5.6 = 2.60\sigma$ even with perfect lens models ($\sigma_{\rm model} \to 0$); at $\sigma_{\rm model} = 13.7$ d and $8.2$ d it yields $Z = 1.96\sigma$ and $2.31\sigma$, respectively, so reaching $3\sigma$ ($5\sigma$) at the nominal $14.5$ d amplitude requires combining $N_{\rm sys} \ge 2$ ($\ge 5$) independent Refsdal-like systems at $\sigma_{\rm model} = 5$ d. By contrast, at the observed Refsdal residual amplitude ($\mathcal{R}_{\rm obs} = 30.1$ d), the shared-observation ceiling is $5.37\sigma$, crossing $3\sigma$ on SN Refsdal alone at $\sigma_{\rm model} \le 23.5$ d and $5\sigma$ at $\sigma_{\rm model} \le 6.2$ d.
 </p>
 <p>
-These thresholds are not merely theoretical. Recent extended-source lens modeling of SN Refsdal's host galaxy, incorporating 77,000 HST pixels in addition to the 106 point-like multiple images, achieves <em>sub-percent statistical uncertainty</em> on the predicted $\Delta t_{\rm SX:S1}$ time delay — more than an order of magnitude smaller than the ~5% uncertainty of the best point-like models (Schuldt et al. 2026, <em>A&A</em>, aa57680-25, arXiv:2602.12329). This demonstrates that the $\sigma_{\rm model} < 8.2$ d threshold required for a $5\sigma$ TEP discovery is achievable with existing HST data and established extended-image modeling techniques. The caveat is that these particular models are post-observation and therefore not blind; a genuine blind-prediction residual test would require comparable precision from models published before the time-delay measurement. Nevertheless, the precision roadmap is now an engineering question, not a fundamental limitation.
+These model-precision targets are not merely theoretical. Recent extended-source lens modeling of SN Refsdal's host galaxy, incorporating 77,000 HST pixels in addition to the 106 point-like multiple images, achieves <em>sub-percent statistical uncertainty</em> on the predicted $\Delta t_{\rm SX:S1}$ time delay — more than an order of magnitude smaller than the ~5% uncertainty of the best point-like models (Schuldt et al. 2026, <em>A&amp;A</em>, aa57680-25, arXiv:2602.12329). This demonstrates that the $\sigma_{\rm model} \lesssim 6.2$ d precision required to test the observed $+30.1$ d scale at $5\sigma$ on a single system (and to enable $3\text{--}5\sigma$ multi-system stacking at the nominal $14.5$ d scale) is achievable with existing HST data and established extended-image modeling techniques. The caveat is that these particular models are post-observation and therefore not blind; a genuine blind-prediction residual test requires comparable precision from models published before the time-delay measurement, combined across multiple long-baseline lensed supernovae.
 </p>
 
 <h3>4.12 The Final Proxy: Status in the TEP Framework</h3>

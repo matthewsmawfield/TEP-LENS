@@ -65,7 +65,7 @@ DAY_S = 86400.0
 G_T = tep_const.G_T_TRANSITION
 R_H = tep_const.C_LIGHT / (H0_KMS * 1e3 / MPC_M)
 
-B0_MAX_GAL = 77.7
+B0_MAX_GAL = float(tep_const.B0_DISFORMAL_GW170817_MAX)  # 86.6 (Paper 0 step_88)
 
 # galaxy-component geometry (cross host; Plummer scale of the compact halo)
 A_GAL_KPC = 15.0
@@ -462,7 +462,7 @@ def main():
                     "destroys the absorber-sector fit).",
         },
         "R_obs_days": r_obs,
-        "verdict_basis": "B0_required vs 77.7 galactic-profile bound",
+        "verdict_basis": f"B0_required vs {B0_MAX_GAL:.1f} canonical GW170817 path-integrated bound",
     }
     op = PROJECT_ROOT / "results/outputs/step_063_nfw_deprojection.json"
     op.write_text(json.dumps(out, indent=2))

@@ -2,58 +2,590 @@
   "step": "13",
   "status": "success",
   "priors": {
+    "covariance": "C(tau) = diag(sigma_model^2 + tau^2) + (sigma_obs^2 + sigma_mu^2) * 1 1^T (sigma_obs = 5.6 d shared)",
     "baseline": {
-      "mu_bias": "Normal(0, 40 d)",
+      "sigma_mu_sys_days": 0.0,
       "tau": "HalfNormal(20 d)",
-      "alpha": "Normal(0, 0.15) [TEP-free model; GR-centered null prior]"
+      "alpha_two_sided": "Normal(0, 0.15) [GR-centered]",
+      "alpha_signed_negative": "HalfNormal(0, 0.15) on kappa <= 0 [beta_A = -1 sign prediction]"
     },
-    "h0pe2025_informed": {
-      "mu_bias": "Normal(+8, 50 d)",
-      "tau": "HalfNormal(25 d)",
-      "alpha": "Normal(0, 0.20) [TEP-free model; GR-centered null prior]"
+    "sensitivity_ladder_sigma_mu_days": [
+      0.0,
+      5.0,
+      10.0,
+      40.0
+    ],
+    "quadrature": {
+      "method": "midpoint",
+      "tau_bounds_days": [
+        0.0,
+        160.0
+      ],
+      "tau_step_days": 0.1,
+      "kappa_bounds": [
+        -1.2,
+        1.2
+      ],
+      "kappa_step": 0.001
     }
+  },
+  "primary_delay_blind_7_models": {
+    "n_models": 7,
+    "note": "Primary delay-blind ensemble excluding post-blind Schuldt+2024, consistent with Appendix A.3.",
+    "scenarios": {
+      "baseline": {
+        "note": "Exact shared-observation covariance (sigma_obs=5.6 d) with zero common-mode bias (sigma_mu=0) and tau ~ HalfNormal(20 d).",
+        "sigma_mu_sys_days": 0.0,
+        "evidence": {
+          "logZ_gr": -37.538716168812535,
+          "logZ_tep_fixed": -35.04612567144624,
+          "logZ_tep_free": -35.0805503785037,
+          "logZ_tep_free_signed_negative": -34.39153362904207,
+          "log_bf_tep_fixed_over_gr": 2.492590497366294,
+          "log_bf_tep_free_over_gr": 2.4581657903088328,
+          "log_bf_tep_free_signed_over_gr": 3.147182539770462,
+          "bf_tep_fixed_over_gr": 12.092561329098775,
+          "bf_tep_free_over_gr": 11.683362138584455,
+          "bf_tep_free_signed_over_gr": 23.270408681945927
+        },
+        "posterior": {
+          "tau_mean_days": 11.271491844231162,
+          "tau_p16_days": 2.7513355219880484,
+          "tau_p84_days": 19.78214484789094,
+          "kappa_mean": -0.12641814576461588,
+          "kappa_p16": -0.17282346201357568,
+          "kappa_p84": -0.08100393201333655
+        }
+      },
+      "sys_floor_5d": {
+        "note": "Shared-observation covariance with +/-5 d common-mode systematic bias prior.",
+        "sigma_mu_sys_days": 5.0,
+        "evidence": {
+          "logZ_gr": -37.12195862087009,
+          "logZ_tep_fixed": -34.91037704148315,
+          "logZ_tep_free": -35.08210897882321,
+          "logZ_tep_free_signed_negative": -34.39563557076746,
+          "log_bf_tep_fixed_over_gr": 2.2115815793869373,
+          "log_bf_tep_free_over_gr": 2.0398496420468817,
+          "log_bf_tep_free_signed_over_gr": 2.7263230501026285,
+          "bf_tep_fixed_over_gr": 9.130145029193825,
+          "bf_tep_free_over_gr": 7.6894529415500426,
+          "bf_tep_free_signed_over_gr": 15.276612285644793
+        },
+        "posterior": {
+          "tau_mean_days": 11.273944710564777,
+          "tau_p16_days": 2.7521070443753577,
+          "tau_p84_days": 19.786351889862292,
+          "kappa_mean": -0.12462957322095869,
+          "kappa_p16": -0.1741219717887695,
+          "kappa_p84": -0.07612939206598172
+        }
+      },
+      "sys_floor_10d": {
+        "note": "Shared-observation covariance with +/-10 d common-mode systematic bias prior.",
+        "sigma_mu_sys_days": 10.0,
+        "evidence": {
+          "logZ_gr": -36.31282908992786,
+          "logZ_tep_fixed": -34.696069306189074,
+          "logZ_tep_free": -35.087100765592716,
+          "logZ_tep_free_signed_negative": -34.412824935034706,
+          "log_bf_tep_fixed_over_gr": 1.616759783738786,
+          "log_bf_tep_free_over_gr": 1.2257283243351438,
+          "log_bf_tep_free_signed_over_gr": 1.9000041548931534,
+          "bf_tep_fixed_over_gr": 5.0367437087249405,
+          "bf_tep_free_over_gr": 3.4066463228897588,
+          "bf_tep_free_signed_over_gr": 6.685922221514022
+        },
+        "posterior": {
+          "tau_mean_days": 11.281117096273174,
+          "tau_p16_days": 2.754349360611553,
+          "tau_p84_days": 19.798654395347388,
+          "kappa_mean": -0.1195555151207031,
+          "kappa_p16": -0.1768357248141304,
+          "kappa_p84": -0.0632695881898911
+        }
+      },
+      "unconstrained_bias_40d_sensitivity": {
+        "note": "Broad +/-40 d common-mode bias prior (matches legacy v0.5 sensitivity control where common bias absorbs the signal).",
+        "sigma_mu_sys_days": 40.0,
+        "evidence": {
+          "logZ_gr": -35.08229608792095,
+          "logZ_tep_fixed": -34.83786856500406,
+          "logZ_tep_free": -35.217820337607336,
+          "logZ_tep_free_signed_negative": -34.843509440087125,
+          "log_bf_tep_fixed_over_gr": 0.24442752291689374,
+          "log_bf_tep_free_over_gr": -0.13552424968638377,
+          "log_bf_tep_free_signed_over_gr": 0.23878664783382675,
+          "bf_tep_fixed_over_gr": 1.2768901135996669,
+          "bf_tep_free_over_gr": 0.8732579864394154,
+          "bf_tep_free_signed_over_gr": 1.269707612814177
+        },
+        "posterior": {
+          "tau_mean_days": 11.377122214417607,
+          "tau_p16_days": 2.783052928807792,
+          "tau_p84_days": 19.964119335309682,
+          "kappa_mean": -0.0659185356127066,
+          "kappa_p16": -0.17498877154928574,
+          "kappa_p84": 0.04215197518199582
+        }
+      }
+    },
+    "continuous_sigma_mu_curve": [
+      {
+        "sigma_mu_days": 0.0,
+        "bf_fixed_over_gr": 12.092561329098775,
+        "bf_free_2sided_over_gr": 11.683362138584455,
+        "bf_free_signed_over_gr": 23.270408681945927
+      },
+      {
+        "sigma_mu_days": 2.0,
+        "bf_fixed_over_gr": 11.527324519374895,
+        "bf_free_2sided_over_gr": 10.857019319723785,
+        "bf_free_signed_over_gr": 21.616932596064657
+      },
+      {
+        "sigma_mu_days": 4.0,
+        "bf_fixed_over_gr": 10.050213850455041,
+        "bf_free_2sided_over_gr": 8.843612248985833,
+        "bf_free_signed_over_gr": 17.58733977255232
+      },
+      {
+        "sigma_mu_days": 6.0,
+        "bf_fixed_over_gr": 8.184888756902915,
+        "bf_free_2sided_over_gr": 6.579018520904808,
+        "bf_free_signed_over_gr": 13.052514938046071
+      },
+      {
+        "sigma_mu_days": 8.0,
+        "bf_fixed_over_gr": 6.432433407297002,
+        "bf_free_2sided_over_gr": 4.714258724920776,
+        "bf_free_signed_over_gr": 9.313857363760723
+      },
+      {
+        "sigma_mu_days": 10.0,
+        "bf_fixed_over_gr": 5.0367437087249405,
+        "bf_free_2sided_over_gr": 3.4066463228897588,
+        "bf_free_signed_over_gr": 6.685922221514022
+      },
+      {
+        "sigma_mu_days": 12.0,
+        "bf_fixed_over_gr": 4.015005979850561,
+        "bf_free_2sided_over_gr": 2.55209431179235,
+        "bf_free_signed_over_gr": 4.9608856204287335
+      },
+      {
+        "sigma_mu_days": 14.0,
+        "bf_fixed_over_gr": 3.2905477919701474,
+        "bf_free_2sided_over_gr": 2.0029187369076324,
+        "bf_free_signed_over_gr": 3.843889426008813
+      },
+      {
+        "sigma_mu_days": 16.0,
+        "bf_fixed_over_gr": 2.7778465725015145,
+        "bf_free_2sided_over_gr": 1.6462266050673695,
+        "bf_free_signed_over_gr": 3.1096659816157786
+      },
+      {
+        "sigma_mu_days": 18.0,
+        "bf_fixed_over_gr": 2.4101909235137176,
+        "bf_free_2sided_over_gr": 1.4095046280628383,
+        "bf_free_signed_over_gr": 2.6136640265469633
+      },
+      {
+        "sigma_mu_days": 20.0,
+        "bf_fixed_over_gr": 2.1413498948038465,
+        "bf_free_2sided_over_gr": 1.2486501234516494,
+        "bf_free_signed_over_gr": 2.2681014702203415
+      },
+      {
+        "sigma_mu_days": 22.0,
+        "bf_fixed_over_gr": 1.9405433752644157,
+        "bf_free_2sided_over_gr": 1.1369863557290603,
+        "bf_free_signed_over_gr": 2.0199987597320885
+      },
+      {
+        "sigma_mu_days": 24.0,
+        "bf_fixed_over_gr": 1.7874091020185938,
+        "bf_free_2sided_over_gr": 1.0581137952122635,
+        "bf_free_signed_over_gr": 1.8368855091362077
+      },
+      {
+        "sigma_mu_days": 26.0,
+        "bf_fixed_over_gr": 1.668354016238923,
+        "bf_free_2sided_over_gr": 1.0016936290418523,
+        "bf_free_signed_over_gr": 1.6983708828152202
+      },
+      {
+        "sigma_mu_days": 28.0,
+        "bf_fixed_over_gr": 1.5741575635087988,
+        "bf_free_2sided_over_gr": 0.961022772889546,
+        "bf_free_signed_over_gr": 1.5912963126687274
+      },
+      {
+        "sigma_mu_days": 30.0,
+        "bf_fixed_over_gr": 1.4984470861657453,
+        "bf_free_2sided_over_gr": 0.9316329652719345,
+        "bf_free_signed_over_gr": 1.5069361389651625
+      },
+      {
+        "sigma_mu_days": 32.0,
+        "bf_fixed_over_gr": 1.4367325030190006,
+        "bf_free_2sided_over_gr": 0.910467096348127,
+        "bf_free_signed_over_gr": 1.4393527774907042
+      },
+      {
+        "sigma_mu_days": 34.0,
+        "bf_fixed_over_gr": 1.3857902145139502,
+        "bf_free_2sided_over_gr": 0.8953835179653638,
+        "bf_free_signed_over_gr": 1.3844080323007333
+      },
+      {
+        "sigma_mu_days": 36.0,
+        "bf_fixed_over_gr": 1.3432643797092065,
+        "bf_free_2sided_over_gr": 0.8848500793853197,
+        "bf_free_signed_over_gr": 1.339154046008136
+      },
+      {
+        "sigma_mu_days": 38.0,
+        "bf_fixed_over_gr": 1.3074045684301117,
+        "bf_free_2sided_over_gr": 0.8777503791400231,
+        "bf_free_signed_over_gr": 1.301448804500508
+      },
+      {
+        "sigma_mu_days": 40.0,
+        "bf_fixed_over_gr": 1.2768901135996669,
+        "bf_free_2sided_over_gr": 0.8732579864394154,
+        "bf_free_signed_over_gr": 1.269707612814177
+      }
+    ]
+  },
+  "all_8_models_incl_post_blind": {
+    "n_models": 8,
+    "note": "Full 8-model ensemble including supplementary post-blind Schuldt+2024.",
+    "scenarios": {
+      "baseline": {
+        "note": "Exact shared-observation covariance (sigma_obs=5.6 d) with zero common-mode bias (sigma_mu=0) and tau ~ HalfNormal(20 d).",
+        "sigma_mu_sys_days": 0.0,
+        "evidence": {
+          "logZ_gr": -41.66209455082522,
+          "logZ_tep_fixed": -39.02636023129738,
+          "logZ_tep_free": -39.53730058528588,
+          "logZ_tep_free_signed_negative": -38.84918515381466,
+          "log_bf_tep_fixed_over_gr": 2.6357343195278418,
+          "log_bf_tep_free_over_gr": 2.1247939655393466,
+          "log_bf_tep_free_signed_over_gr": 2.8129093970105643,
+          "bf_tep_fixed_over_gr": 13.953555070000215,
+          "bf_tep_free_over_gr": 8.37117256041257,
+          "bf_tep_free_signed_over_gr": 16.658313431504624
+        },
+        "posterior": {
+          "tau_mean_days": 10.58063379803927,
+          "tau_p16_days": 2.6001373190232577,
+          "tau_p84_days": 18.51313235424691,
+          "kappa_mean": -0.1087025611052648,
+          "kappa_p16": -0.15032760448687607,
+          "kappa_p84": -0.0680024589332489
+        }
+      },
+      "sys_floor_5d": {
+        "note": "Shared-observation covariance with +/-5 d common-mode systematic bias prior.",
+        "sigma_mu_sys_days": 5.0,
+        "evidence": {
+          "logZ_gr": -41.171840952359474,
+          "logZ_tep_fixed": -38.9389691530331,
+          "logZ_tep_free": -39.54045973903922,
+          "logZ_tep_free_signed_negative": -38.856453383616675,
+          "log_bf_tep_fixed_over_gr": 2.232871799326375,
+          "log_bf_tep_free_over_gr": 1.6313812133202532,
+          "log_bf_tep_free_signed_over_gr": 2.3153875687428,
+          "bf_tep_fixed_over_gr": 9.326611814436315,
+          "bf_tep_free_over_gr": 5.110929128984206,
+          "bf_tep_free_signed_over_gr": 10.128847782918076
+        },
+        "posterior": {
+          "tau_mean_days": 10.583952883529653,
+          "tau_p16_days": 2.601181953395881,
+          "tau_p84_days": 18.518730204465932,
+          "kappa_mean": -0.10713390930700212,
+          "kappa_p16": -0.15231931484504269,
+          "kappa_p84": -0.06288992665427584
+        }
+      },
+      "sys_floor_10d": {
+        "note": "Shared-observation covariance with +/-10 d common-mode systematic bias prior.",
+        "sigma_mu_sys_days": 10.0,
+        "evidence": {
+          "logZ_gr": -40.35435064552217,
+          "logZ_tep_fixed": -38.84616992796797,
+          "logZ_tep_free": -39.55000492920744,
+          "logZ_tep_free_signed_negative": -38.88532690016354,
+          "log_bf_tep_fixed_over_gr": 1.5081807175541968,
+          "log_bf_tep_free_over_gr": 0.8043457163147281,
+          "log_bf_tep_free_signed_over_gr": 1.4690237453586263,
+          "bf_tep_fixed_over_gr": 4.518502879163467,
+          "bf_tep_free_over_gr": 2.235233543438013,
+          "bf_tep_free_signed_over_gr": 4.344991251965129
+        },
+        "posterior": {
+          "tau_mean_days": 10.593495118299195,
+          "tau_p16_days": 2.6041765540298494,
+          "tau_p84_days": 18.534811963527194,
+          "kappa_mean": -0.10268864432704615,
+          "kappa_p16": -0.15660633654744885,
+          "kappa_p84": -0.0497387621823739
+        }
+      },
+      "unconstrained_bias_40d_sensitivity": {
+        "note": "Broad +/-40 d common-mode bias prior (matches legacy v0.5 sensitivity control where common bias absorbs the signal).",
+        "sigma_mu_sys_days": 40.0,
+        "evidence": {
+          "logZ_gr": -39.5408323755726,
+          "logZ_tep_fixed": -39.34033421467538,
+          "logZ_tep_free": -39.73000712586317,
+          "logZ_tep_free_signed_negative": -39.397433795030295,
+          "log_bf_tep_fixed_over_gr": 0.20049816089721872,
+          "log_bf_tep_free_over_gr": -0.18917475029056874,
+          "log_bf_tep_free_signed_over_gr": 0.14339858054230348,
+          "bf_tep_fixed_over_gr": 1.2220113648334774,
+          "bf_tep_free_over_gr": 0.8276418634007567,
+          "bf_tep_free_signed_over_gr": 1.1541897475726854
+        },
+        "posterior": {
+          "tau_mean_days": 10.70609554078197,
+          "tau_p16_days": 2.6386941153651504,
+          "tau_p84_days": 18.72580941506744,
+          "kappa_mean": -0.05613567744621573,
+          "kappa_p16": -0.1646854863353511,
+          "kappa_p84": 0.05141429769162657
+        }
+      }
+    },
+    "continuous_sigma_mu_curve": [
+      {
+        "sigma_mu_days": 0.0,
+        "bf_fixed_over_gr": 13.953555070000215,
+        "bf_free_2sided_over_gr": 8.37117256041257,
+        "bf_free_signed_over_gr": 16.658313431504624
+      },
+      {
+        "sigma_mu_days": 2.0,
+        "bf_fixed_over_gr": 12.981894972588945,
+        "bf_free_2sided_over_gr": 7.648696242936839,
+        "bf_free_signed_over_gr": 15.212101103210598
+      },
+      {
+        "sigma_mu_days": 4.0,
+        "bf_fixed_over_gr": 10.645287167402591,
+        "bf_free_2sided_over_gr": 5.993450865813507,
+        "bf_free_signed_over_gr": 11.897381766989414
+      },
+      {
+        "sigma_mu_days": 6.0,
+        "bf_fixed_over_gr": 8.07135082643729,
+        "bf_free_2sided_over_gr": 4.306416267916332,
+        "bf_free_signed_over_gr": 8.51531660035419
+      },
+      {
+        "sigma_mu_days": 8.0,
+        "bf_fixed_over_gr": 5.984236764440463,
+        "bf_free_2sided_over_gr": 3.050053007302535,
+        "bf_free_signed_over_gr": 5.9905087099960115
+      },
+      {
+        "sigma_mu_days": 10.0,
+        "bf_fixed_over_gr": 4.518502879163467,
+        "bf_free_2sided_over_gr": 2.235233543438013,
+        "bf_free_signed_over_gr": 4.344991251965129
+      },
+      {
+        "sigma_mu_days": 12.0,
+        "bf_fixed_over_gr": 3.540980856437795,
+        "bf_free_2sided_over_gr": 1.7289870733566832,
+        "bf_free_signed_over_gr": 3.3133988085467263
+      },
+      {
+        "sigma_mu_days": 14.0,
+        "bf_fixed_over_gr": 2.8906168221995547,
+        "bf_free_2sided_over_gr": 1.4132466321841874,
+        "bf_free_signed_over_gr": 2.6602167816974176
+      },
+      {
+        "sigma_mu_days": 16.0,
+        "bf_fixed_over_gr": 2.449146664901664,
+        "bf_free_2sided_over_gr": 1.2120223036600082,
+        "bf_free_signed_over_gr": 2.2340378869121187
+      },
+      {
+        "sigma_mu_days": 18.0,
+        "bf_fixed_over_gr": 2.140944273584739,
+        "bf_free_2sided_over_gr": 1.0805996593191995,
+        "bf_free_signed_over_gr": 1.945941634230572
+      },
+      {
+        "sigma_mu_days": 20.0,
+        "bf_fixed_over_gr": 1.9194049905228194,
+        "bf_free_2sided_over_gr": 0.9929734596436325,
+        "bf_free_signed_over_gr": 1.7443642403164004
+      },
+      {
+        "sigma_mu_days": 22.0,
+        "bf_fixed_over_gr": 1.755729771610499,
+        "bf_free_2sided_over_gr": 0.9337276390254532,
+        "bf_free_signed_over_gr": 1.598863786876081
+      },
+      {
+        "sigma_mu_days": 24.0,
+        "bf_fixed_over_gr": 1.631780562121005,
+        "bf_free_2sided_over_gr": 0.8934396016125701,
+        "bf_free_signed_over_gr": 1.490933171659222
+      },
+      {
+        "sigma_mu_days": 26.0,
+        "bf_fixed_over_gr": 1.5358438704655315,
+        "bf_free_2sided_over_gr": 0.8661541401717078,
+        "bf_free_signed_over_gr": 1.4089515114496518
+      },
+      {
+        "sigma_mu_days": 28.0,
+        "bf_fixed_over_gr": 1.4601527146962683,
+        "bf_free_2sided_over_gr": 0.8479834965870214,
+        "bf_free_signed_over_gr": 1.3453875634796708
+      },
+      {
+        "sigma_mu_days": 30.0,
+        "bf_fixed_over_gr": 1.3994231708127873,
+        "bf_free_2sided_over_gr": 0.8363132588747318,
+        "bf_free_signed_over_gr": 1.2952149087969598
+      },
+      {
+        "sigma_mu_days": 32.0,
+        "bf_fixed_over_gr": 1.3499732790232875,
+        "bf_free_2sided_over_gr": 0.8293386487132642,
+        "bf_free_signed_over_gr": 1.254988136098355
+      },
+      {
+        "sigma_mu_days": 34.0,
+        "bf_fixed_over_gr": 1.309180222382193,
+        "bf_free_2sided_over_gr": 0.825785330216233,
+        "bf_free_signed_over_gr": 1.2222882684091159
+      },
+      {
+        "sigma_mu_days": 36.0,
+        "bf_fixed_over_gr": 1.2751378264668074,
+        "bf_free_2sided_over_gr": 0.8247361645475328,
+        "bf_free_signed_over_gr": 1.1953801866600222
+      },
+      {
+        "sigma_mu_days": 38.0,
+        "bf_fixed_over_gr": 1.2464353440479508,
+        "bf_free_2sided_over_gr": 0.8255205601914217,
+        "bf_free_signed_over_gr": 1.1729952299406425
+      },
+      {
+        "sigma_mu_days": 40.0,
+        "bf_fixed_over_gr": 1.2220113648334774,
+        "bf_free_2sided_over_gr": 0.8276418634007567,
+        "bf_free_signed_over_gr": 1.1541897475726854
+      }
+    ]
   },
   "scenarios": {
     "baseline": {
-      "note": "Proper GR-null prior for free-coupling model (alpha ~ N(0, 0.15)); fixed-coupling model tests alpha=-0.055 directly.",
+      "note": "Exact shared-observation covariance (sigma_obs=5.6 d) with zero common-mode bias (sigma_mu=0) and tau ~ HalfNormal(20 d).",
+      "sigma_mu_sys_days": 0.0,
       "evidence": {
-        "logZ_gr": -39.58274597629642,
-        "logZ_tep_fixed": -39.3765121633481,
-        "logZ_tep_free": -39.95112686627536,
-        "log_bf_tep_fixed_over_gr": 0.20623381294831944,
-        "log_bf_tep_free_over_gr": -0.3683808899789369,
-        "bf_tep_fixed_over_gr": 1.229040535994357,
-        "bf_tep_free_over_gr": 0.6918536113888046
+        "logZ_gr": -41.66209455082522,
+        "logZ_tep_fixed": -39.02636023129738,
+        "logZ_tep_free": -39.53730058528588,
+        "logZ_tep_free_signed_negative": -38.84918515381466,
+        "log_bf_tep_fixed_over_gr": 2.6357343195278418,
+        "log_bf_tep_free_over_gr": 2.1247939655393466,
+        "log_bf_tep_free_signed_over_gr": 2.8129093970105643,
+        "bf_tep_fixed_over_gr": 13.953555070000215,
+        "bf_tep_free_over_gr": 8.37117256041257,
+        "bf_tep_free_signed_over_gr": 16.658313431504624
       },
       "posterior": {
-        "tau_mean_days": 10.607798209611598,
-        "tau_p16_days": 2.4833545955108076,
-        "tau_p84_days": 18.597743381352885,
-        "kappa_mean": -0.05354741514782703,
-        "kappa_p16": -0.13879563583976393,
-        "kappa_p84": 0.03112754128714961
+        "tau_mean_days": 10.58063379803927,
+        "tau_p16_days": 2.6001373190232577,
+        "tau_p84_days": 18.51313235424691,
+        "kappa_mean": -0.1087025611052648,
+        "kappa_p16": -0.15032760448687607,
+        "kappa_p84": -0.0680024589332489
       }
     },
-    "h0pe2025_informed": {
-      "note": "Sensitivity prior set informed by reported H0pe lens-model bias direction (2510.07637): allows broader/positive residual-bias nuisance without forcing it. Free-alpha prior remains GR-centered to avoid circularity.",
+    "sys_floor_5d": {
+      "note": "Shared-observation covariance with +/-5 d common-mode systematic bias prior.",
+      "sigma_mu_sys_days": 5.0,
       "evidence": {
-        "logZ_gr": -39.74259415680137,
-        "logZ_tep_fixed": -39.650970077858744,
-        "logZ_tep_free": -40.37906027789404,
-        "log_bf_tep_fixed_over_gr": 0.09162407894262259,
-        "log_bf_tep_free_over_gr": -0.6364661210926741,
-        "bf_tep_fixed_over_gr": 1.0959527529152198,
-        "bf_tep_free_over_gr": 0.5291591079932441
+        "logZ_gr": -41.171840952359474,
+        "logZ_tep_fixed": -38.9389691530331,
+        "logZ_tep_free": -39.54045973903922,
+        "logZ_tep_free_signed_negative": -38.856453383616675,
+        "log_bf_tep_fixed_over_gr": 2.232871799326375,
+        "log_bf_tep_free_over_gr": 1.6313812133202532,
+        "log_bf_tep_free_signed_over_gr": 2.3153875687428,
+        "bf_tep_fixed_over_gr": 9.326611814436315,
+        "bf_tep_free_over_gr": 5.110929128984206,
+        "bf_tep_free_signed_over_gr": 10.128847782918076
       },
       "posterior": {
-        "tau_mean_days": 11.808381335662279,
-        "tau_p16_days": 2.767239342834465,
-        "tau_p84_days": 20.70914428085426,
-        "kappa_mean": -0.0488919294620774,
-        "kappa_p16": -0.14089479071970945,
-        "kappa_p84": 0.0421569494706421
+        "tau_mean_days": 10.583952883529653,
+        "tau_p16_days": 2.601181953395881,
+        "tau_p84_days": 18.518730204465932,
+        "kappa_mean": -0.10713390930700212,
+        "kappa_p16": -0.15231931484504269,
+        "kappa_p84": -0.06288992665427584
+      }
+    },
+    "sys_floor_10d": {
+      "note": "Shared-observation covariance with +/-10 d common-mode systematic bias prior.",
+      "sigma_mu_sys_days": 10.0,
+      "evidence": {
+        "logZ_gr": -40.35435064552217,
+        "logZ_tep_fixed": -38.84616992796797,
+        "logZ_tep_free": -39.55000492920744,
+        "logZ_tep_free_signed_negative": -38.88532690016354,
+        "log_bf_tep_fixed_over_gr": 1.5081807175541968,
+        "log_bf_tep_free_over_gr": 0.8043457163147281,
+        "log_bf_tep_free_signed_over_gr": 1.4690237453586263,
+        "bf_tep_fixed_over_gr": 4.518502879163467,
+        "bf_tep_free_over_gr": 2.235233543438013,
+        "bf_tep_free_signed_over_gr": 4.344991251965129
+      },
+      "posterior": {
+        "tau_mean_days": 10.593495118299195,
+        "tau_p16_days": 2.6041765540298494,
+        "tau_p84_days": 18.534811963527194,
+        "kappa_mean": -0.10268864432704615,
+        "kappa_p16": -0.15660633654744885,
+        "kappa_p84": -0.0497387621823739
+      }
+    },
+    "unconstrained_bias_40d_sensitivity": {
+      "note": "Broad +/-40 d common-mode bias prior (matches legacy v0.5 sensitivity control where common bias absorbs the signal).",
+      "sigma_mu_sys_days": 40.0,
+      "evidence": {
+        "logZ_gr": -39.5408323755726,
+        "logZ_tep_fixed": -39.34033421467538,
+        "logZ_tep_free": -39.73000712586317,
+        "logZ_tep_free_signed_negative": -39.397433795030295,
+        "log_bf_tep_fixed_over_gr": 0.20049816089721872,
+        "log_bf_tep_free_over_gr": -0.18917475029056874,
+        "log_bf_tep_free_signed_over_gr": 0.14339858054230348,
+        "bf_tep_fixed_over_gr": 1.2220113648334774,
+        "bf_tep_free_over_gr": 0.8276418634007567,
+        "bf_tep_free_signed_over_gr": 1.1541897475726854
+      },
+      "posterior": {
+        "tau_mean_days": 10.70609554078197,
+        "tau_p16_days": 2.6386941153651504,
+        "tau_p84_days": 18.72580941506744,
+        "kappa_mean": -0.05613567744621573,
+        "kappa_p16": -0.1646854863353511,
+        "kappa_p84": 0.05141429769162657
       }
     }
   },
-  "figure": "/Users/matthewsmawfield/Library/CloudStorage/Dropbox/www/Temporal Equivalence Principle/TEP-LENS/results/figures/step_13_bayes_comparison.png"
+  "figure": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LENS/results/figures/step_13_bayes_comparison.png"
 }

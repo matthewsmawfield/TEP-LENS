@@ -171,6 +171,57 @@ def main():
         except Exception:
             pass
 
+    # ------------------------------------------------------------------
+    # Exact mathematically clean diagnostics (resolving asymmetric vertex-weighting):
+    # 1. Pairwise differential delay proxy (strictly antisymmetric, t_0-invariant,
+    #    matching SN Encore Step 38 and SN H0pe Step 39):
+    #      delta_t_pair(j, i) = (Gamma_j - Gamma_i) * (dt_j - dt_i)
+    # 2. Exact antisymmetric edge-averaged loop circulation (strictly flips sign
+    #    under orientation reversal, strictly t_0-invariant):
+    #      C_ijk = sum_{(m,n)} 0.5 * ((Gamma_m - 1) + (Gamma_n - 1)) * dt_mn
+    # 3. Oriented vertex-weighted triplet sum (legacy Step 03 normalization):
+    #      R_ijk = sum_{(m,n)} (Gamma_m - 1) * dt_mn
+    #    Note: R_{S1,S4,SX} = -14.538 d while reversed R_{S1,SX,S4} = -10.027 d
+    #    because weighting each directed edge by its starting vertex references
+    #    SX against whichever vertex precedes SX (S4 vs S1).
+    # ------------------------------------------------------------------
+    pairwise_differential = {}
+    for ref_im, tgt_im in [("S1", "SX"), ("S4", "SX"), ("S1", "S4"), ("S1", "S2"), ("S1", "S3")]:
+        dt_pair = dt[tgt_im] - dt[ref_im]
+        val_pair = float((Gamma[tgt_im] - Gamma[ref_im]) * dt_pair)
+        err_pair = float(abs(Gamma[tgt_im] - Gamma[ref_im]) * propagate_error(dt_err[tgt_im], dt_err[ref_im]))
+        pairwise_differential[f"{tgt_im}_minus_{ref_im}"] = {
+            "dt_gr_days": float(dt_pair),
+            "dGamma": float(Gamma[tgt_im] - Gamma[ref_im]),
+            "delta_t_pair_days": val_pair,
+            "delta_t_pair_err_days": err_pair,
+            "orientation_antisymmetric": True,
+        }
+
+    antisymmetric_circulations = {}
+    for name, (i, j, k) in loops.items():
+        c_fwd = float(
+            0.5 * ((Gamma[i] + Gamma[j] - 2.0) * (dt[j] - dt[i])
+                 + (Gamma[j] + Gamma[k] - 2.0) * (dt[k] - dt[j])
+                 + (Gamma[k] + Gamma[i] - 2.0) * (dt[i] - dt[k]))
+        )
+        c_rev = float(
+            0.5 * ((Gamma[i] + Gamma[k] - 2.0) * (dt[k] - dt[i])
+                 + (Gamma[k] + Gamma[j] - 2.0) * (dt[j] - dt[k])
+                 + (Gamma[j] + Gamma[i] - 2.0) * (dt[i] - dt[j]))
+        )
+        r_rev = float(
+            (Gamma[i] - 1.0) * (dt[k] - dt[i])
+            + (Gamma[k] - 1.0) * (dt[j] - dt[k])
+            + (Gamma[j] - 1.0) * (dt[i] - dt[j])
+        )
+        antisymmetric_circulations[name] = {
+            "C_antisymmetric_forward_days": c_fwd,
+            "C_antisymmetric_reversed_days": c_rev,
+            "R_legacy_vertex_weighted_forward_days": loop_results[name]["tep_gr_discrepancy_days"],
+            "R_legacy_vertex_weighted_reversed_days": r_rev,
+        }
+
     results = {
         "step": STEP_NUM,
         "status": "success",
@@ -180,6 +231,18 @@ def main():
         "gamma_per_image": {img: float(Gamma[img]) for img in Gamma},
         "mu_norm_per_image": {img: float(mu_norm[img]) for img in mu_norm},
         "tep_predicted_discrepancies": loop_results,
+        "pairwise_differential_delays": pairwise_differential,
+        "antisymmetric_loop_circulations": antisymmetric_circulations,
+        "mathematical_clarification": (
+            "The legacy vertex-weighted triplet sum R_ijk = sum (Gamma_m - 1) dt_mn is NOT "
+            "orientation-antisymmetric (R_{S1,S4,SX} = -14.538 d vs R_{S1,SX,S4} = -10.027 d) "
+            "and does not equal the physical pairwise delay discrepancy delta t_ij = (Gamma_j-1)u_j - (Gamma_i-1)u_i; "
+            "its leading term -(Gamma_SX - Gamma_m) dt_{SX,S1} compares SX against the preceding vertex m (S4 vs S1). "
+            "The exact antisymmetric edge-averaged circulation C_ijk satisfies C_{ikj} = -C_{ijk} identically "
+            "(C_{S1,S4,SX} = -2.255 d), while the direct t_0-invariant pairwise contrast (Gamma_SX - Gamma_S1) dt_{SX,S1} = +10.823 d "
+            "matches the convention of Steps 38-39 (Encore, H0pe). The observed blind-prediction residuals (+30.1 d, 7/7 positive) "
+            "depend only on measured and GR-predicted delays and are completely independent of this proxy scale convention."
+        ),
         "best_loop_by_snr": best_loop,
         "mean_tep_gr_discrepancy_days": float(np.mean(all_d)),
         "max_snr": float(max(all_snr)),

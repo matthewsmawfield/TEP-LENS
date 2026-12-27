@@ -7,11 +7,11 @@
     "dec_deg": 22.398434965965052
   },
   "nfw_fit": {
-    "sig_s_kg_m2": 1.6862266635954668,
-    "r_s_kpc": 740.0961281147612,
-    "rho_s_kg_m3": 3.69187747449051e-23,
-    "background_kg_m2": 0.2534730916562271,
-    "profile_frac_scatter": 0.04289220164547269,
+    "sig_s_kg_m2": 1.6862266870662643,
+    "r_s_kpc": 740.0960853272072,
+    "rho_s_kg_m3": 3.691877739318616e-23,
+    "background_kg_m2": 0.2534731384300437,
+    "profile_frac_scatter": 0.042892202868417516,
     "radii_kpc": [
       49.99999999999999,
       69.99999999999999,
@@ -35,43 +35,43 @@
       1.0384342395110153
     ],
     "model": [
-      4.3096843512223035,
-      3.763421376809115,
-      3.2791408091307273,
-      2.7987539088859723,
-      2.365986388628313,
-      1.9658683887091861,
-      1.6232932536245295,
-      1.3419397852287085,
-      1.1253122273313556
+      4.30968435974704,
+      3.763421379566757,
+      3.279140807690732,
+      2.798753904551824,
+      2.3659863832452412,
+      1.9658683842022588,
+      1.6232932517877763,
+      1.341939787339847,
+      1.125312233864518
     ]
   },
   "galaxy": {
     "aperture_kpc": 25.0,
     "plummer_a_kpc": 15.0,
     "m_aperture_msun": 3238063590428.861,
-    "m_smooth_in_aperture_msun": 3469893640267.258,
+    "m_smooth_in_aperture_msun": 3469893642342.7104,
     "m_gal_excess_msun": 0.0
   },
   "kappa_validation": {
     "S1": {
-      "model": 0.7699188902903987,
+      "model": 0.7699188909476896,
       "tabulated": 0.722
     },
     "S2": {
-      "model": 0.7659848842916506,
+      "model": 0.7659848849102456,
       "tabulated": 0.733
     },
     "S3": {
-      "model": 0.7281317395285197,
+      "model": 0.7281317397895009,
       "tabulated": 0.675
     },
     "S4": {
-      "model": 0.7136702154106602,
+      "model": 0.7136702155426076,
       "tabulated": 0.727
     },
     "SX": {
-      "model": 0.912371650222976,
+      "model": 0.9123716524339018,
       "tabulated": 0.966
     }
   },
@@ -79,46 +79,46 @@
     "S1": {
       "b_cluster_kpc": 67.81487349993239,
       "b_galaxy_kpc": 9.533870315879419,
-      "u_midplane": 9.529572705099161e-05,
-      "sigma_peak_per_B0": 5.670631297247903e-10,
-      "delay_days_per_B0": 0.622492764787771
+      "u_midplane": 9.529572236244022e-05,
+      "sigma_peak_per_B0": 5.67063070687101e-10,
+      "delay_days_per_B0": 0.6224926738536943
     },
     "S2": {
       "b_cluster_kpc": 68.6411434462884,
       "b_galaxy_kpc": 6.046884952197974,
-      "u_midplane": 9.523319143502625e-05,
-      "sigma_peak_per_B0": 5.63435762898469e-10,
-      "delay_days_per_B0": 0.6202043081257106
+      "u_midplane": 9.52331867461955e-05,
+      "sigma_peak_per_B0": 5.634357041159946e-10,
+      "delay_days_per_B0": 0.6202042174145416
     },
     "S3": {
       "b_cluster_kpc": 77.16799932034216,
       "b_galaxy_kpc": 8.528688531938847,
-      "u_midplane": 9.459108088464321e-05,
-      "sigma_peak_per_B0": 5.280420390241377e-10,
-      "delay_days_per_B0": 0.5972233767338806
+      "u_midplane": 9.459107619310749e-05,
+      "sigma_peak_per_B0": 5.28041982688673e-10,
+      "delay_days_per_B0": 0.5972232882872067
     },
     "S4": {
       "b_cluster_kpc": 80.72228111264059,
       "b_galaxy_kpc": 8.32644757326752,
-      "u_midplane": 9.43251591663004e-05,
-      "sigma_peak_per_B0": 5.142989938497457e-10,
-      "delay_days_per_B0": 0.5879733892558845
+      "u_midplane": 9.432515447373346e-05,
+      "sigma_peak_per_B0": 5.142989384707587e-10,
+      "delay_days_per_B0": 0.587973301734218
     },
     "SX": {
       "b_cluster_kpc": 43.986238337574996,
       "b_galaxy_kpc": 56.469917193128744,
-      "u_midplane": 9.712345561860233e-05,
-      "sigma_peak_per_B0": 6.910259845939881e-10,
-      "delay_days_per_B0": 0.6936953286685547
+      "u_midplane": 9.712345093949021e-05,
+      "sigma_peak_per_B0": 6.91025917708542e-10,
+      "delay_days_per_B0": 0.6936952310273591
     }
   },
-  "residual_SX_minus_S1_days_per_B0": 0.07120256388078361,
-  "residual_days_at_B0max": 5.532439213536887,
-  "B0_required_for_Robs": 422.0294199095998,
-  "B0_max": 77.7,
+  "residual_SX_minus_S1_days_per_B0": 0.07120255717366475,
+  "residual_days_at_B0max": 6.166141451239366,
+  "B0_required_for_Robs": 422.0294596638108,
+  "B0_max": 86.6,
   "no_galaxy_variant": {
-    "residual_days_per_B0": 0.07120256388078361,
-    "B0_required": 422.0294199095998
+    "residual_days_per_B0": 0.07120255717366475,
+    "B0_required": 422.0294596638108
   },
   "r_s_scan_kpc": {
     "200": {
@@ -130,75 +130,75 @@
       "scatter": 0.11358455563811994
     },
     "300": {
-      "sig_s": 2.2836705777333997,
-      "bg": 0.886350930110531,
+      "sig_s": 2.2836705778106277,
+      "bg": 0.8863509300556615,
       "m_gal_msun": 0.0,
-      "resid_days_per_B0": 0.0183183108944939,
-      "B0_required": 1640.4119846942658,
-      "scatter": 0.08494384541717295
+      "resid_days_per_B0": 0.018318310896259085,
+      "B0_required": 1640.411984536193,
+      "scatter": 0.08494384540754796
     },
     "500": {
-      "sig_s": 1.8733512477959,
-      "bg": 0.5593319372103288,
+      "sig_s": 1.8733512447126044,
+      "bg": 0.5593319404621907,
       "m_gal_msun": 0.0,
-      "resid_days_per_B0": 0.03793034561558417,
-      "B0_required": 792.2305015416753,
-      "scatter": 0.05626291089586512
+      "resid_days_per_B0": 0.03793034543287874,
+      "B0_required": 792.2305053577443,
+      "scatter": 0.05626291128647663
     },
     "740": {
-      "sig_s": 1.6862266650437525,
-      "bg": 0.25347309153379466,
+      "sig_s": 1.6862266866482638,
+      "bg": 0.25347314053352277,
       "m_gal_msun": 0.0,
-      "resid_days_per_B0": 0.07120256406220249,
-      "B0_required": 422.0294188343,
-      "scatter": 0.04289220165824898
+      "resid_days_per_B0": 0.0712025571213103,
+      "B0_required": 422.0294599741244,
+      "scatter": 0.04289220301104285
     },
     "1000": {
-      "sig_s": 1.590746463115827,
-      "bg": -0.014827217399443473,
+      "sig_s": 1.5907464632503894,
+      "bg": -0.014827217612866296,
       "m_gal_msun": 0.0,
-      "resid_days_per_B0": 0.11991841796311675,
-      "B0_required": 250.5834986909656,
-      "scatter": 0.03829362486320694
+      "resid_days_per_B0": 0.11991841799342429,
+      "B0_required": 250.58349862763447,
+      "scatter": 0.03829362486087113
     },
     "1500": {
       "sig_s": 1.5066772741612102,
-      "bg": -0.4206759341820541,
+      "bg": -0.4206759341820542,
       "m_gal_msun": 0.0,
       "resid_days_per_B0": 0.25255236461273434,
       "B0_required": 118.98354931960971,
-      "scatter": 0.03763296058126708
+      "scatter": 0.037632960581267076
     },
     "2000": {
-      "sig_s": 1.468544313889243,
-      "bg": -0.7366859942722606,
+      "sig_s": 1.4685443065884538,
+      "bg": -0.7366859766089316,
       "m_gal_msun": 0.0,
-      "resid_days_per_B0": 0.4381560019207029,
-      "B0_required": 68.58191283231966,
-      "scatter": 0.038895889550103
+      "resid_days_per_B0": 0.4381559953626901,
+      "B0_required": 68.5819138588058,
+      "scatter": 0.03889588866259172
     },
     "3000": {
-      "sig_s": 1.3577754095949548,
-      "bg": -0.9999999999999997,
+      "sig_s": 1.3577754095362755,
+      "bg": -0.9999999999999998,
       "m_gal_msun": 0.0,
-      "resid_days_per_B0": 0.8231750203174144,
-      "B0_required": 36.504480807855764,
-      "scatter": 0.042993906615250585
+      "resid_days_per_B0": 0.8231750202090033,
+      "B0_required": 36.50448081266335,
+      "scatter": 0.04299390660839894
     },
     "5000": {
-      "sig_s": 1.149217553339093,
+      "sig_s": 1.1492175534309221,
       "bg": -0.9999999999999999,
       "m_gal_msun": 0.0,
-      "resid_days_per_B0": 1.4347261202551351,
-      "B0_required": 20.944468987112092,
-      "scatter": 0.10847727545750491
+      "resid_days_per_B0": 1.4347261206180804,
+      "B0_required": 20.94446898181373,
+      "scatter": 0.1084772754833815
     }
   },
   "ambient_consistent_variant": {
     "u_bar_z_l": 0.4330802751411378,
     "shape_at_ambient": 0.15518256906981567,
-    "resid_days_per_B0": 1284779.3370463476,
-    "B0_required": 2.3388901007519327e-05,
+    "resid_days_per_B0": 1284779.3439910933,
+    "B0_required": 2.338890088109297e-05,
     "B0_max_drift_term_GW170817": 3.115022885488526e-11,
     "signature_wall_B0_at_u_amb": 6.444022714626578,
     "note": "total-field convention: B(u) evaluated at u_bar(z_l)+u_halo; drift term (du_bar/dx)R_H=1 tightens the multimessenger bound to ~3e-11; signature wall at z_l ambient is B0 <~ 6.5"
@@ -209,72 +209,72 @@
     "G_sat_bracket": {
       "1e-03": {
         "G_sat": 0.001,
-        "resid_days_per_B0": 1284.7786503741913,
-        "B0_required": 0.023388913508121733,
+        "resid_days_per_B0": 1284.7786573187982,
+        "B0_required": 0.023388913381697768,
         "B0_max_GW_same_convention": 2.078173651238168e-05,
-        "margin": 0.000888529366922721
+        "margin": 0.0008885293717254839
       },
       "3e-03": {
         "G_sat": 0.003,
-        "resid_days_per_B0": 3854.3359511225594,
-        "B0_required": 0.007796304502707273,
+        "resid_days_per_B0": 3854.3359719564096,
+        "B0_required": 0.007796304460565892,
         "B0_max_GW_same_convention": 6.927245504127226e-06,
-        "margin": 0.0008885293669227177
+        "margin": 0.0008885293717254873
       },
       "7e-03": {
         "G_sat": 0.007,
-        "resid_days_per_B0": 8993.450552619304,
-        "B0_required": 0.0033412733583031177,
+        "resid_days_per_B0": 8993.450601231601,
+        "B0_required": 0.003341273340242533,
         "B0_max_GW_same_convention": 2.9688195017688113e-06,
-        "margin": 0.0008885293669227175
+        "margin": 0.0008885293717254852
       }
     },
     "u_act_scan": {
       "1e-08": {
         "U_ACT": 1e-08,
-        "B0_required": 0.023388902424372023,
+        "B0_required": 0.023388902297945657,
         "B0_max_GW": 2.078173651238168e-05,
-        "margin": 0.0008885297879872471,
+        "margin": 0.0008885297927901057,
         "dla_gate_open_fraction_at_5e-8": 1.0
       },
       "1e-07": {
         "U_ACT": 1e-07,
-        "B0_required": 0.023388913508121733,
+        "B0_required": 0.023388913381697768,
         "B0_max_GW": 2.078173651238168e-05,
-        "margin": 0.000888529366922721,
+        "margin": 0.0008885293717254839,
         "dla_gate_open_fraction_at_5e-8": 0.5
       },
       "1e-06": {
         "U_ACT": 1e-06,
-        "B0_required": 0.0233890289568284,
+        "B0_required": 0.023389028830428742,
         "B0_max_GW": 0.00013299524496194522,
-        "margin": 0.005686223451492089,
+        "margin": 0.005686223482221741,
         "dla_gate_open_fraction_at_5e-8": 0.05
       },
       "1e-05": {
         "U_ACT": 1e-05,
-        "B0_required": 0.023390427126484235,
+        "B0_required": 0.02339042700028684,
         "B0_max_GW": 0.0013299524496194525,
-        "margin": 0.05685883555814121,
+        "margin": 0.056858835864909314,
         "dla_gate_open_fraction_at_5e-8": 0.004999999999999999
       },
       "1e-04": {
         "U_ACT": 0.0001,
-        "B0_required": 0.025286743096951482,
+        "B0_required": 0.02528674422309877,
         "B0_max_GW": 0.013299524496194525,
-        "margin": 0.5259484958265697,
+        "margin": 0.525948472403409,
         "dla_gate_open_fraction_at_5e-8": 0.0004999999999999999
       },
       "1e-03": {
         "U_ACT": 0.001,
-        "B0_required": 0.25286743096951536,
+        "B0_required": 0.2528674422309887,
         "B0_max_GW": 0.13299524496194526,
-        "margin": 0.5259484958265686,
+        "margin": 0.5259484724034069,
         "dla_gate_open_fraction_at_5e-8": 4.9999999999999996e-05
       }
     },
     "note": "corpus admissible coupling form (registry 29-4); the uniform-B0 exclusion above does not apply to this form because the ambient/drift bounds are evaded by gate closure, while the GW bound under the same gated convention is evaluated on the step_50 host profile. Corrected margin: the same-convention bound is B0_max ~ 2e-5 (host well saturated at the gate10b-consistent U_ACT=1e-7), so the gated channel is also excluded by ~10^3; the u_act_scan shows no activation scale rescues it (best-case margin ~0.5 requires U_ACT ~ 1e-4, which closes the DLA wells and destroys the absorber-sector fit)."
   },
   "R_obs_days": 30.04957673068333,
-  "verdict_basis": "B0_required vs 77.7 galactic-profile bound"
+  "verdict_basis": "B0_required vs 86.6 canonical GW170817 path-integrated bound"
 }

@@ -1,4 +1,5 @@
-v0.5 (Lisboa) — 15 December 2026 — Full two-dimensional Fermat arrival-time closure and SN 2025wny forward-refraction evaluation
+v0.6 (Lisboa) — 27 December 2026 — Shared-observation Bayesian evidence, cluster Fermat closure, and IMF sensitivity
 
-- Proved and numerically verified full two-dimensional Fermat arrival-time closure (geometric deflection plus Shapiro/chronometric potential delay) across multiply imaged strong gravitational lenses under stationary image-position extremization
-- Added the zero-free-parameter temporal-refraction forward evaluation on the multiply imaged superluminous supernova SN 2025wny alongside the two-branch halo backreaction solve, and synchronized companion citations
+- Upgraded the SN Refsdal Bayesian model comparison to exact shared-observation covariance (sigma_obs = 5.6 d), yielding Bayes factors BF = 12.09 (fixed coupling) and BF = 23.27 (sign-predicted kappa < 0) on the primary seven delay-blind models, or BF = 13.95 and BF = 16.66 across all eight models.
+- Completed the stationary-point Fermat arrival-time closure on MACS J1149.6+2223 under the GLAFIC v3 consistency decomposition (SX-S1 delay 365.7 d stationary / 367.2 d observed-coordinate at H_0 = 66.70 km/s/Mpc, or 357.7 d at H_0 = 68.175 km/s/Mpc, vs. 376.0 +/- 5.6 d observed) and the five-image SN 2025wny astrometric concordance.
+- Added the zero-parameter IMF and stellar M/L sensitivity scan confirming robustness of the phantom-mass Einstein-ring closure, updated the disformal path bound to the dressed GW170817 limit (B_0 <= 86.6), and standardized equation formatting.

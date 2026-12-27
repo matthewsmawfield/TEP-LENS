@@ -15,6 +15,7 @@
       "model_name": "refsdal_glafic_v3",
       "flux_ratio_proxy": {
         "available": true,
+        "tracer_convention": "shallowness",
         "R_closure_days": -14.538035062735064,
         "R_predicted_obs_minus_model_days": 14.538035062735064,
         "observed_residual_days": 30.04957673068333,
@@ -32,11 +33,13 @@
         "S4_SX_ordering": {
           "q_S4": 1.793,
           "q_SX": 0.347,
-          "S4_gt_SX": true
+          "S4_gt_SX": true,
+          "SX_deeper_than_S4": true
         }
       },
       "model_mu_abs": {
         "available": true,
+        "tracer_convention": "shallowness",
         "R_closure_days": -4.944280143873671,
         "R_predicted_obs_minus_model_days": 4.944280143873671,
         "observed_residual_days": 30.04957673068333,
@@ -54,29 +57,32 @@
         "S4_SX_ordering": {
           "q_S4": 7.0,
           "q_SX": 4.2,
-          "S4_gt_SX": true
+          "S4_gt_SX": true,
+          "SX_deeper_than_S4": true
         }
       },
       "model_kappa": {
         "available": true,
-        "R_closure_days": 2.556141746345112,
-        "R_predicted_obs_minus_model_days": -2.556141746345112,
+        "tracer_convention": "depth",
+        "R_closure_days": -2.556141746345112,
+        "R_predicted_obs_minus_model_days": 2.556141746345112,
         "observed_residual_days": 30.04957673068333,
-        "sign_match": false,
+        "sign_match": true,
         "q_norm": {
           "S1": 0.8968944099378882,
           "S4": 0.9031055900621118,
           "SX": 1.2
         },
         "Gamma": {
-          "S1": 1.0025992275539026,
-          "S4": 1.0024343808229856,
-          "SX": 0.9956450314673806
+          "S1": 0.9974007724460974,
+          "S4": 0.9975656191770144,
+          "SX": 1.0043549685326194
         },
         "S4_SX_ordering": {
           "q_S4": 0.727,
           "q_SX": 0.966,
-          "S4_gt_SX": false
+          "S4_gt_SX": false,
+          "SX_deeper_than_S4": true
         }
       }
     }
@@ -96,9 +102,9 @@
     },
     "model_kappa": {
       "n_models_available": 1,
-      "n_models_sign_match": 0,
-      "fraction_sign_match": 0.0,
-      "interpretation": "0/1 models predict the same residual sign as the observed blind residual under the model_kappa tracer."
+      "n_models_sign_match": 1,
+      "fraction_sign_match": 1.0,
+      "interpretation": "1/1 models predict the same residual sign as the observed blind residual under the model_kappa tracer."
     }
   },
   "amplitude_summary": {
@@ -117,11 +123,11 @@
       "max_days": 4.944280143873671
     },
     "model_kappa": {
-      "median_days": -2.556141746345112,
-      "mean_days": -2.556141746345112,
+      "median_days": 2.556141746345112,
+      "mean_days": 2.556141746345112,
       "std_days": null,
-      "min_days": -2.556141746345112,
-      "max_days": -2.556141746345112
+      "min_days": 2.556141746345112,
+      "max_days": 2.556141746345112
     }
   },
   "S4_SX_ordering_stability": {
@@ -141,16 +147,17 @@
   "theory_space_mc": {
     "n_draws": 20000,
     "seed": 20260607,
-    "fraction_sign_match": 0.7968,
-    "n_sign_match": 15936,
+    "method": "Parity-aware GLAFIC-anchored MC (C ~ U(8,22), no k=0.01 floor, depth convention)",
+    "fraction_sign_match": 0.8193,
+    "n_sign_match": 16386,
     "predicted_obs_residual": {
-      "median": 17.657610027160867,
-      "mean": 6.689020967547526,
-      "std": 44.99639390351679,
-      "p16": -16.056049805536535,
-      "p84": 29.707700895422526,
-      "p2.5": -88.94529806556821,
-      "p97.5": 116.49728183641541
+      "median": 1.8273044276488406,
+      "mean": 1.7862448319961877,
+      "std": 1.9703537361288912,
+      "p16": -0.16994521394727485,
+      "p84": 3.7061562534722565,
+      "p2.5": -2.186142253602723,
+      "p97.5": 5.5876972995176
     }
   },
   "interpretation": "The headline sign evidence (observed residual positive) is robust only if the majority of physically-motivated tracers predict the same sign. If convergence-based tracers systematically flip the sign, the evidence is specific to the flux proxy and cannot be claimed as a first-principles test of TEP without a solved lensing transfer function."

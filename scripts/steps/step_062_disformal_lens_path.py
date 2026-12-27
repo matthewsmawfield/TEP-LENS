@@ -7,7 +7,7 @@ halo traverse, giving ~5-13 ms. This step re-derives the bound correctly.
 
 GW170817 constrains the disformal family coefficient B0, not the local
 cone split sigma. The corpus's own evaluation (Paper 0 step_50,
-B0_DISFORMAL_GW170817_MAX = 77.7) applies the bound to the PEAK of
+B0_DISFORMAL_GW170817_MAX = 86.6) applies the bound to the PEAK of
 
     sigma/B0 = shape(u) * (du/dr * R_H)^2 ,  shape(u) = u^2/(1+u^2) e^{-u^4/2}
 
@@ -30,7 +30,7 @@ This step therefore:
   3. integrates dt_i/B0 = (1/c) int sigma/B0 dl along the halo traverse;
   4. reports the differential SX-S1 delay per unit B0, the B0 required
      for the observed +30.1 d residual, and that B0's standing relative
-     to the galactic-profile bound B0 <~ 77.7.
+     to the galactic-profile bound B0 <~ 86.6.
 
 Also reported: the ratio of the cluster-path peak sigma/B0 to the
 galactic-profile peak (1.29e-17) that set the B0 bound -- i.e., how much
@@ -78,10 +78,10 @@ DAY_S = 86400.0
 G_T = tep_const.G_T_TRANSITION  # ~3.4e-10 m/s^2
 R_H = tep_const.C_LIGHT / (H0_KMS * 1e3 / MPC_M)  # Hubble radius, m
 
-# corpus bound (Paper 0 step_50): B0 <~ 77.7 from the peak of
-# shape(u)*(du/dr*R_H)^2 on the GW170817 host-galaxy profile
-B0_MAX_GAL = 77.7
-SIGMA_PEAK_GAL_PER_B0 = 1.0e-15 / B0_MAX_GAL  # 1.287e-17
+# Canonical corpus bound (Paper 0 step_88, core/constants.py):
+# B0 <= 86.6 from 40 Mpc two-halo path-integrated GW170817
+B0_MAX_GAL = float(tep_const.B0_DISFORMAL_GW170817_MAX)  # 86.6
+SIGMA_PEAK_GAL_PER_B0 = 1.0e-15 / B0_MAX_GAL             # 1.155e-17
 
 # halo LOS scale height h (the single cluster profile is shared by all
 # five image rays; the per-image variation enters through g_i only)
@@ -354,7 +354,7 @@ def main():
             "step_58 applied |sigma| < 1e-15 as a per-length bound on the "
             "local cone tilt in the lens halo. GW170817 bounds B0 through "
             "the PEAK of shape(u)*(du/dr*R_H)^2 on the NGC 4993 galaxy "
-            "profile (B0 <~ 77.7, Paper 0 step_50). On the MACS J1149 "
+            "profile (B0 <~ 86.6, Paper 0 step_88). On the MACS J1149 "
             "profile the same B0 gives a local tilt larger by the ratio "
             "of the two profile functionals; the bound transfers through "
             "B0, not through sigma."
@@ -367,7 +367,7 @@ def main():
             "L_int_mpc": L_INT_MPC,
             "per_image": fid,
             "residual_SX_minus_S1_days_per_B0": resid_per_b0,
-            "residual_days_at_B0_max_77p7": resid_per_b0 * B0_MAX_GAL,
+            "residual_days_at_B0_max": resid_per_b0 * B0_MAX_GAL,
             "B0_required_for_Robs": b0_req,
             "B0_max_from_GW170817_galactic": B0_MAX_GAL,
             "margin_B0req_over_B0max": b0_req / B0_MAX_GAL,

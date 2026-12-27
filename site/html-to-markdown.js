@@ -26,15 +26,50 @@ class HTMLToMarkdownConverter {
     }
 
     decodeEntities(text) {
+        const named = {
+            amp: '&', lt: '<', gt: '>', quot: '"', apos: "'",
+            nbsp: ' ', thinsp: ' ', ensp: ' ', emsp: ' ',
+            mdash: '—', ndash: '–', minus: '−',
+            lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”',
+            sbquo: '‚', bdquo: '„', hellip: '…', sect: '§', deg: '°',
+            bull: '•', middot: '·', dagger: '†', Dagger: '‡', permil: '‰',
+            plusmn: '±', times: '×', divide: '÷',
+            ne: '≠', le: '≤', ge: '≥', sim: '∼', approx: '≈', asymp: '≈', equiv: '≡',
+            prop: '∝', varpi: 'ϖ', gg: '≫', ll: '≪', gsim: '≳', lsim: '≲',
+            infin: '∞', radic: '√', sup1: '¹', sup2: '²', sup3: '³',
+            prime: '′', Prime: '″', sum: '∑', prod: '∏', part: '∂', nabla: '∇',
+            int: '∫', forall: '∀', exist: '∃', empty: '∅', isin: '∈', notin: '∉',
+            perp: '⊥', oplus: '⊕', otimes: '⊗', Box: '□',
+            sup: '⊃', sub: '⊂', supe: '⊇', sube: '⊆', cap: '∩', cup: '∪',
+            wedge: '∧', vee: '∨', odot: '⊙', sdot: '⋅', circ: '∘', ell: 'ℓ',
+            hbar: 'ħ', micro: 'µ', pm: '±', oint: '∮', Oscr: '𝒪',
+            rarr: '→', larr: '←', harr: '↔', rArr: '⇒', lArr: '⇐', hArr: '⇔',
+            alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', zeta: 'ζ',
+            eta: 'η', theta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ',
+            nu: 'ν', xi: 'ξ', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ',
+            upsilon: 'υ', phi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
+            Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ',
+            Pi: 'Π', Sigma: 'Σ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
+            vartheta: 'ϑ', thetasym: 'ϑ', varphi: 'ϕ',
+            aacute: 'á', Aacute: 'Á', agrave: 'à', Agrave: 'À', acirc: 'â', Acirc: 'Â', auml: 'ä', Auml: 'Ä', atilde: 'ã', Atilde: 'Ã', aring: 'å', Aring: 'Å',
+            eacute: 'é', Eacute: 'É', egrave: 'è', Egrave: 'È', ecirc: 'ê', Ecirc: 'Ê', euml: 'ë', Euml: 'Ë',
+            iacute: 'í', Iacute: 'Í', igrave: 'ì', Igrave: 'Ì', icirc: 'î', Icirc: 'Î', iuml: 'ï', Iuml: 'Ï',
+            oacute: 'ó', Oacute: 'Ó', ograve: 'ò', Ograve: 'Ò', ocirc: 'ô', Ocirc: 'Ô', ouml: 'ö', Ouml: 'Ö', otilde: 'õ', Otilde: 'Õ',
+            uacute: 'ú', Uacute: 'Ú', ugrave: 'ù', Ugrave: 'Ù', ucirc: 'û', Ucirc: 'Û', uuml: 'ü', Uuml: 'Ü',
+            yacute: 'ý', Yacute: 'Ý', yuml: 'ÿ',
+            ccedil: 'ç', Ccedil: 'Ç', ntilde: 'ñ', Ntilde: 'Ñ', nacute: 'ń', Nacute: 'Ń',
+            scaron: 'š', Scaron: 'Š', ccaron: 'č', Ccaron: 'Č', rcaron: 'ř', Rcaron: 'Ř', zcaron: 'ž', Zcaron: 'Ž',
+            oslash: 'ø', Oslash: 'Ø', aelig: 'æ', AElig: 'Æ', szlig: 'ß',
+            check: '✔', cross: '✘'
+        };
         return text
-            .replace(/&amp;/g, '&')
-            .replace(/&lt;/g, '<')
-            .replace(/&gt;/g, '>')
-            .replace(/&nbsp;/g, ' ')
-            .replace(/&mdash;/g, '—')
-            .replace(/&ndash;/g, '–')
-            .replace(/&#10004;/g, '✔')
-            .replace(/&#10008;/g, '✘');
+            .replace(/&([a-zA-Z]+);/g, (match, name) => named[name] !== undefined ? named[name] : match)
+            .replace(/&#(\d+);/g, (match, num) => {
+                try { return String.fromCodePoint(Number(num)); } catch(e) { return match; }
+            })
+            .replace(/&#x([0-9a-fA-F]+);/g, (match, hex) => {
+                try { return String.fromCodePoint(parseInt(hex, 16)); } catch(e) { return match; }
+            });
     }
 
     cleanInlineHtml(html) {
@@ -92,6 +127,8 @@ class HTMLToMarkdownConverter {
     }
 
     htmlToMarkdown(html) {
+        html = html.replace(/<div[^>]*class=["'][^"']*equation[^"']*["'][^>]*>\s*\\begin\{equation\}([\s\S]*?)\\end\{equation\}\s*<\/div>/gi, (m, inner) => `\n\n$$\n${inner.trim()}\n$$\n\n`);
+        html = html.replace(/\\begin\{equation\}([\s\S]*?)\\end\{equation\}/gi, (m, inner) => `\n\n$$\n${inner.trim()}\n$$\n\n`);
         const mathBlocks = [];
         html = html.replace(/(?<!\\)\$\$([\s\S]*?)\$\$/g, (match, content) => {
             mathBlocks.push(`$$${content}$$`);
@@ -161,8 +198,14 @@ class HTMLToMarkdownConverter {
         html = html.replace(/<\/?(?!sub|sup)[a-zA-Z][^>]*>/g, '');
         html = this.decodeEntities(html);
 
-        html = html.replace(/___MATH_BLOCK_(\d+)___/g, (match, index) => mathBlocks[parseInt(index)]);
-        html = html.replace(/___MATH_INLINE_(\d+)___/g, (match, index) => mathBlocks[parseInt(index)]);
+        html = html.replace(/___MATH_BLOCK_(\d+)___/g, (match, index) => this.decodeEntities(mathBlocks[parseInt(index)]));
+        html = html.replace(/___MATH_INLINE_(\d+)___/g, (match, index) => this.decodeEntities(mathBlocks[parseInt(index)]));
+        html = html.split('\n').map((line) => {
+            if (/^\s*\|.*\|\s*$/.test(line)) {
+                return line.replace(/(?<!\\)\$([^$\n]+?)\$/g, (m, inner) => '$' + inner.replace(/(?<!\\)\|/g, '\\vert ') + '$');
+            }
+            return line;
+        }).join('\n');
 
         html = html.replace(/@@@CODEBLOCK_START:([^@]*)@@@[\r\n]+([\s\S]*?)[\r\n]+@@@CODEBLOCK_END@@@/g, (match, lang, code) => {
             const language = lang.trim();

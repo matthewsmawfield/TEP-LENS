@@ -71,14 +71,21 @@
  },
  "current_lens_model_fractional_precision": 0.10419790104947525,
  "current_sigma_model_days_on_AD": 6.845802098950524,
- "required_sigma_model_days": {
+ "required_sigma_total_days_including_obs": {
   "3sigma_median": 1.458204606524679,
-  "5sigma_median": 0.8749227639148074
+  "5sigma_median": 0.8749227639148074,
+  "current_sigma_obs_AD_days": 3.5,
+  "single_system_snr_ceiling_perfect_model": 1.2498896627354392,
+  "note": "With fixed sigma_obs = 3.5 d on AD, even a zero-error lens model reaches at most 1.25 sigma at the median +4.37 d proxy residual; a 3-sigma test requires combined sigma_tot = sqrt(sigma_obs^2 + sigma_model^2) <= 1.46 d or multi-system stacking."
  },
  "cosmographic_h0_implication": {
   "H0_GR_inferred_km_s_Mpc": 66.7,
-  "H0_TEP_zero_param_cosmic_root_km_s_Mpc": 68.167,
-  "tension_vs_TEP_cosmic_root_sigma": 0.21107913669064732,
+  "H0_GR_err_plus_minus_km_s_Mpc": [
+   7.6,
+   6.3
+  ],
+  "H0_TEP_zero_param_cosmic_root_km_s_Mpc": 68.175,
+  "tension_vs_TEP_cosmic_root_sigma": 0.19407894736842032,
   "H0_TEP_proxy_corrected_p50_km_s_Mpc": 71.45800903898298,
   "H0_TEP_proxy_corrected_p16_p84_km_s_Mpc": [
    69.1394570230844,
@@ -86,23 +93,26 @@
   ]
  },
  "two_branch_einstein_ring_screening": {
-  "theta_E_arcsec": 0.85,
-  "R_E_kpc": 4.503002612653969,
-  "M_E_enclosed_Msun": 135058209684.39783,
-  "benchmarks": {
-   "fb_0p25_early_type": {
-    "f_b_enclosed": 0.25,
-    "q_gb_over_gt": 0.700915932932575,
-    "y_two_branch": 0.3509903649441391,
-    "M_tot_over_M_b_2x": 1.701980729888278,
-    "apparent_dark_matter_fraction_inside_R_E": 0.4124492819224562
+  "theta_E1_arcsec": 1.6,
+  "R_E1_kpc": 8.489429617932815,
+  "M_E1_2D_enclosed_Msun": 479529459885.3588,
+  "M_E1_3D_SIS_enclosed_Msun": 305277935595.76636,
+  "self_consistent_closure_roots": {
+   "spherical_3d_sis_closure_root": {
+    "f_b_self_consistent": 0.6432615633034862,
+    "q_gb_over_gt": 1.1168927397860648,
+    "y_two_branch": 0.27728878658976175,
+    "M_tot_over_M_b_2x": 1.5545775731795235,
+    "apparent_dark_matter_fraction_inside_R_E": 0.35673843669651384,
+    "closure_check_fb_times_1_plus_2y": 1.0
    },
-   "fb_0p35_early_type": {
-    "f_b_enclosed": 0.35,
-    "q_gb_over_gt": 0.9812823061056051,
-    "y_two_branch": 0.2960725093439747,
-    "M_tot_over_M_b_2x": 1.5921450186879493,
-    "apparent_dark_matter_fraction_inside_R_E": 0.3719165099520411
+   "thin_sheet_2d_closure_root": {
+    "f_b_self_consistent": 0.7035300280124204,
+    "q_gb_over_gt": 1.9187852960445473,
+    "y_two_branch": 0.21070171860691744,
+    "M_tot_over_M_b_2x": 1.4214034372138349,
+    "apparent_dark_matter_fraction_inside_R_E": 0.29646997198757963,
+    "closure_check_fb_times_1_plus_2y": 0.9999999999999999
    }
   }
  },

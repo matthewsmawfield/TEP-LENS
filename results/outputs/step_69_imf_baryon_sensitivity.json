@@ -1,0 +1,520 @@
+{
+  "step": "069",
+  "status": "PASS",
+  "description": "Self-consistent Einstein-ring mass closure f_b*(1+2*y_tb)=1 and IMF sensitivity for SN 2025wny (3D spherical SIS vs 2D thin-sheet)",
+  "inputs": {
+    "z_lens": 0.376,
+    "z_source": 2.0151,
+    "H0_tep_root": 68.175,
+    "sigma_crit_kg_m2": 4.423095831495144,
+    "deflectors": {
+      "G1_primary": {
+        "theta_E_arcsec": 1.6,
+        "R_E_kpc": 8.489429617932815,
+        "M_2D_cylinder_Msun": 479529459885.3588,
+        "M_3D_sphere_SIS_Msun": 305277935595.76636
+      },
+      "G2_secondary": {
+        "theta_E_arcsec": 0.75,
+        "R_E_kpc": 3.9794201334060064,
+        "M_2D_cylinder_Msun": 105365359838.09152,
+        "M_3D_sphere_SIS_Msun": 67077671395.55412
+      },
+      "legacy_single_ring_control": {
+        "theta_E_arcsec": 0.85,
+        "R_E_kpc": 4.510009484526807,
+        "M_2D_cylinder_Msun": 135335951080.92639,
+        "M_3D_sphere_SIS_Msun": 86157542370.28949
+      }
+    },
+    "k_tb_frozen": 16.029941793234737,
+    "g_t_m_s2": 3.4004641632065783e-10,
+    "gauss_law": "(k/sqrt(2)) q y^2 + q^2 y^3 = 1, q = g_b/g_t",
+    "closure_condition": "M_pred(<R_E) / M_E = f_b * (1 + 2 * y_tb(q_b)) = 1",
+    "no_free_parameters": true
+  },
+  "self_consistent_closure_roots": {
+    "spherical_3d_sis_deprojection": {
+      "g_tot_over_g_t": 1.73629640491845,
+      "f_b_self_consistent": 0.6432615633034862,
+      "f_phantom_self_consistent": 0.35673843669651384,
+      "q_gb_over_gt": 1.1168927397860648,
+      "y_two_branch": 0.27728878658976175,
+      "M_tot_over_M_b": 1.5545775731795235,
+      "closure_check_M_pred_over_M_E": 1.0
+    },
+    "thin_sheet_2d_projection": {
+      "g_tot_over_g_t": 2.7273680150730857,
+      "f_b_self_consistent": 0.7035300280124204,
+      "f_phantom_self_consistent": 0.29646997198757963,
+      "q_gb_over_gt": 1.9187852960445473,
+      "y_two_branch": 0.21070171860691744,
+      "M_tot_over_M_b": 1.4214034372138349,
+      "closure_check_M_pred_over_M_E": 0.9999999999999999
+    }
+  },
+  "imf_scenarios": {
+    "slacs_salpeter_early_type_benchmark": {
+      "description": "Observed SLACS early-type lens baryon fraction inside R_E (Salpeter-like IMF; f_DM ~ 0.25-0.40 => f_b ~ 0.60-0.75)",
+      "f_b_range": [
+        0.6,
+        0.75
+      ],
+      "3d_sis_low": {
+        "f_b_assumed": 0.6,
+        "q_gb_over_gt": 1.0417778429510698,
+        "y_two_branch": 0.2872404826227642,
+        "M_tot_over_M_b": 1.5744809652455283,
+        "M_pred_over_M_E": 0.944688579147317,
+        "phantom_fraction_of_M_pred": 0.3648700606272128
+      },
+      "3d_sis_high": {
+        "f_b_assumed": 0.75,
+        "q_gb_over_gt": 1.3022223036888374,
+        "y_two_branch": 0.25653208341766603,
+        "M_tot_over_M_b": 1.5130641668353322,
+        "M_pred_over_M_E": 1.1347981251264991,
+        "phantom_fraction_of_M_pred": 0.3390894967187265
+      },
+      "2d_sheet_low": {
+        "f_b_assumed": 0.6,
+        "q_gb_over_gt": 1.6364208090438512,
+        "y_two_branch": 0.2284534246781475,
+        "M_tot_over_M_b": 1.456906849356295,
+        "M_pred_over_M_E": 0.8741441096137771,
+        "phantom_fraction_of_M_pred": 0.313614318964984
+      },
+      "2d_sheet_high": {
+        "f_b_assumed": 0.75,
+        "q_gb_over_gt": 2.045526011304814,
+        "y_two_branch": 0.203957698555831,
+        "M_tot_over_M_b": 1.407915397111662,
+        "M_pred_over_M_E": 1.0559365478337466,
+        "phantom_fraction_of_M_pred": 0.28973004908427047
+      }
+    },
+    "slacs_chabrier_early_type": {
+      "description": "Chabrier IMF early-type stellar budget (M*/L ~ 1/1.7 of Salpeter => f_b ~ 0.38-0.48)",
+      "f_b_range": [
+        0.38,
+        0.48
+      ],
+      "3d_sis_low": {
+        "f_b_assumed": 0.38,
+        "q_gb_over_gt": 0.659792633869011,
+        "y_two_branch": 0.36187718271751973,
+        "M_tot_over_M_b": 1.7237543654350396,
+        "M_pred_over_M_E": 0.6550266588653151,
+        "phantom_fraction_of_M_pred": 0.4198709398205811
+      },
+      "3d_sis_high": {
+        "f_b_assumed": 0.48,
+        "q_gb_over_gt": 0.8334222743608559,
+        "y_two_branch": 0.32157654752073106,
+        "M_tot_over_M_b": 1.6431530950414621,
+        "M_pred_over_M_E": 0.7887134856199017,
+        "phantom_fraction_of_M_pred": 0.391413981437459
+      },
+      "2d_sheet_low": {
+        "f_b_assumed": 0.38,
+        "q_gb_over_gt": 1.0363998457277726,
+        "y_two_branch": 0.2879942314090301,
+        "M_tot_over_M_b": 1.57598846281806,
+        "M_pred_over_M_E": 0.5988756158708628,
+        "phantom_fraction_of_M_pred": 0.365477588451455
+      },
+      "2d_sheet_high": {
+        "f_b_assumed": 0.48,
+        "q_gb_over_gt": 1.3091366472350812,
+        "y_two_branch": 0.25584416384000924,
+        "M_tot_over_M_b": 1.5116883276800186,
+        "M_pred_over_M_E": 0.7256103972864089,
+        "phantom_fraction_of_M_pred": 0.3384879795065325
+      }
+    },
+    "legacy_exogenous_fb_025_035_audit": {
+      "description": "Audit of legacy v0.5/v0.6 exogenous f_b = 0.25-0.35 input (under-closes M_E because it corresponds to f_DM rather than f_b)",
+      "f_b_range": [
+        0.25,
+        0.35
+      ],
+      "3d_sis_low": {
+        "f_b_assumed": 0.25,
+        "q_gb_over_gt": 0.4340741012296125,
+        "y_two_branch": 0.4470167225776647,
+        "M_tot_over_M_b": 1.8940334451553293,
+        "M_pred_over_M_E": 0.47350836128883234,
+        "phantom_fraction_of_M_pred": 0.47202621867218925
+      },
+      "3d_sis_high": {
+        "f_b_assumed": 0.35,
+        "q_gb_over_gt": 0.6077037417214574,
+        "y_two_branch": 0.37722263736137673,
+        "M_tot_over_M_b": 1.7544452747227535,
+        "M_pred_over_M_E": 0.6140558461529637,
+        "phantom_fraction_of_M_pred": 0.4300192691059998
+      },
+      "2d_sheet_low": {
+        "f_b_assumed": 0.25,
+        "q_gb_over_gt": 0.6818420037682714,
+        "y_two_branch": 0.35591771157841257,
+        "M_tot_over_M_b": 1.7118354231568251,
+        "M_pred_over_M_E": 0.4279588557892063,
+        "phantom_fraction_of_M_pred": 0.41583169358892996
+      },
+      "2d_sheet_high": {
+        "f_b_assumed": 0.35,
+        "q_gb_over_gt": 0.9545788052755799,
+        "y_two_branch": 0.30023643111246195,
+        "M_tot_over_M_b": 1.6004728622249238,
+        "M_pred_over_M_E": 0.5601655017787233,
+        "phantom_fraction_of_M_pred": 0.3751846572332171
+      }
+    },
+    "cosmic_mean_lower_bound": {
+      "description": "Cosmic-mean baryon fraction f_b = 0.16 (cluster-scale regime, not baryon-dominated galaxy core)",
+      "f_b_range": [
+        0.16,
+        0.16
+      ],
+      "3d_sis_low": {
+        "f_b_assumed": 0.16,
+        "q_gb_over_gt": 0.277807424786952,
+        "y_two_branch": 0.5597073914075231,
+        "M_tot_over_M_b": 2.1194147828150465,
+        "M_pred_over_M_E": 0.33910636525040744,
+        "phantom_fraction_of_M_pred": 0.5281716405357042
+      },
+      "2d_sheet_low": {
+        "f_b_assumed": 0.16,
+        "q_gb_over_gt": 0.4363788824116937,
+        "y_two_branch": 0.445824813001853,
+        "M_tot_over_M_b": 1.891649626003706,
+        "M_pred_over_M_E": 0.30266394016059295,
+        "phantom_fraction_of_M_pred": 0.47136087663728865
+      }
+    },
+    "all_baryon_upper_bound": {
+      "description": "All-baryon bound f_b = 1.0 (over-predicts M_E by 1 + 2*y_tb = 1.35-1.45)",
+      "f_b_range": [
+        1.0,
+        1.0
+      ],
+      "3d_sis_low": {
+        "f_b_assumed": 1.0,
+        "q_gb_over_gt": 1.73629640491845,
+        "y_two_branch": 0.22168089086458992,
+        "M_tot_over_M_b": 1.44336178172918,
+        "M_pred_over_M_E": 1.44336178172918,
+        "phantom_fraction_of_M_pred": 0.30717300911073203
+      },
+      "2d_sheet_low": {
+        "f_b_assumed": 1.0,
+        "q_gb_over_gt": 2.7273680150730857,
+        "y_two_branch": 0.17615913774179642,
+        "M_tot_over_M_b": 1.3523182754835927,
+        "M_pred_over_M_E": 1.3523182754835927,
+        "phantom_fraction_of_M_pred": 0.2605291090646563
+      }
+    }
+  },
+  "dense_grid_3d_sis": {
+    "0.15": {
+      "f_b_assumed": 0.15,
+      "q_gb_over_gt": 0.26044446073776745,
+      "y_two_branch": 0.5781867377372759,
+      "M_tot_over_M_b": 2.1563734754745516,
+      "M_pred_over_M_E": 0.32345602132118273,
+      "phantom_fraction_of_M_pred": 0.5362584397492042
+    },
+    "0.20": {
+      "f_b_assumed": 0.2,
+      "q_gb_over_gt": 0.34725928098369,
+      "y_two_branch": 0.500221169009489,
+      "M_tot_over_M_b": 2.0004423380189778,
+      "M_pred_over_M_E": 0.4000884676037956,
+      "phantom_fraction_of_M_pred": 0.5001105600522873
+    },
+    "0.25": {
+      "f_b_assumed": 0.25,
+      "q_gb_over_gt": 0.4340741012296125,
+      "y_two_branch": 0.4470167225776647,
+      "M_tot_over_M_b": 1.8940334451553293,
+      "M_pred_over_M_E": 0.47350836128883234,
+      "phantom_fraction_of_M_pred": 0.47202621867218925
+    },
+    "0.30": {
+      "f_b_assumed": 0.30000000000000004,
+      "q_gb_over_gt": 0.520888921475535,
+      "y_two_branch": 0.40774418843623583,
+      "M_tot_over_M_b": 1.8154883768724717,
+      "M_pred_over_M_E": 0.5446465130617416,
+      "phantom_fraction_of_M_pred": 0.4491840252248309
+    },
+    "0.35": {
+      "f_b_assumed": 0.3500000000000001,
+      "q_gb_over_gt": 0.6077037417214576,
+      "y_two_branch": 0.3772226373613766,
+      "M_tot_over_M_b": 1.7544452747227532,
+      "M_pred_over_M_E": 0.6140558461529638,
+      "phantom_fraction_of_M_pred": 0.43001926910599975
+    },
+    "0.40": {
+      "f_b_assumed": 0.4000000000000001,
+      "q_gb_over_gt": 0.69451856196738,
+      "y_two_branch": 0.35262075885320854,
+      "M_tot_over_M_b": 1.705241517706417,
+      "M_pred_over_M_E": 0.6820966070825669,
+      "phantom_fraction_of_M_pred": 0.41357280501531574
+    },
+    "0.45": {
+      "f_b_assumed": 0.45000000000000007,
+      "q_gb_over_gt": 0.7813333822133025,
+      "y_two_branch": 0.3322433495386897,
+      "M_tot_over_M_b": 1.6644866990773795,
+      "M_pred_over_M_E": 0.7490190145848209,
+      "phantom_fraction_of_M_pred": 0.39921418383559487
+    },
+    "0.50": {
+      "f_b_assumed": 0.5000000000000001,
+      "q_gb_over_gt": 0.8681482024592251,
+      "y_two_branch": 0.3150052446182519,
+      "M_tot_over_M_b": 1.6300104892365037,
+      "M_pred_over_M_E": 0.8150052446182521,
+      "phantom_fraction_of_M_pred": 0.3865070153822142
+    },
+    "0.55": {
+      "f_b_assumed": 0.5500000000000002,
+      "q_gb_over_gt": 0.9549630227051477,
+      "y_two_branch": 0.30017529110611857,
+      "M_tot_over_M_b": 1.6003505822122372,
+      "M_pred_over_M_E": 0.8801928202167307,
+      "phantom_fraction_of_M_pred": 0.3751369161764201
+    },
+    "0.60": {
+      "f_b_assumed": 0.6000000000000001,
+      "q_gb_over_gt": 1.04177784295107,
+      "y_two_branch": 0.2872404826227642,
+      "M_tot_over_M_b": 1.5744809652455283,
+      "M_pred_over_M_E": 0.9446885791473171,
+      "phantom_fraction_of_M_pred": 0.3648700606272128
+    },
+    "0.65": {
+      "f_b_assumed": 0.6500000000000001,
+      "q_gb_over_gt": 1.1285926631969927,
+      "y_two_branch": 0.2758288313413277,
+      "M_tot_over_M_b": 1.5516576626826555,
+      "M_pred_over_M_E": 1.0085774807437262,
+      "phantom_fraction_of_M_pred": 0.3555279466276707
+    },
+    "0.70": {
+      "f_b_assumed": 0.7000000000000002,
+      "q_gb_over_gt": 1.2154074834429152,
+      "y_two_branch": 0.2656631479797525,
+      "M_tot_over_M_b": 1.5313262959595049,
+      "M_pred_over_M_E": 1.0719284071716537,
+      "phantom_fraction_of_M_pred": 0.3469713132736249
+    },
+    "0.75": {
+      "f_b_assumed": 0.7500000000000002,
+      "q_gb_over_gt": 1.3022223036888378,
+      "y_two_branch": 0.2565320834176659,
+      "M_tot_over_M_b": 1.5130641668353317,
+      "M_pred_over_M_E": 1.1347981251264991,
+      "phantom_fraction_of_M_pred": 0.3390894967187265
+    },
+    "0.80": {
+      "f_b_assumed": 0.8000000000000003,
+      "q_gb_over_gt": 1.3890371239347603,
+      "y_two_branch": 0.24827129645747356,
+      "M_tot_over_M_b": 1.4965425929149472,
+      "M_pred_over_M_E": 1.197234074331958,
+      "phantom_fraction_of_M_pred": 0.3317931579533514
+    },
+    "0.85": {
+      "f_b_assumed": 0.8500000000000002,
+      "q_gb_over_gt": 1.4758519441806828,
+      "y_two_branch": 0.24075081260946743,
+      "M_tot_over_M_b": 1.4815016252189348,
+      "M_pred_over_M_E": 1.2592763814360948,
+      "phantom_fraction_of_M_pred": 0.3250091778655856
+    },
+    "0.90": {
+      "f_b_assumed": 0.9000000000000002,
+      "q_gb_over_gt": 1.5626667644266055,
+      "y_two_branch": 0.2338663039468005,
+      "M_tot_over_M_b": 1.467732607893601,
+      "M_pred_over_M_E": 1.3209593471042413,
+      "phantom_fraction_of_M_pred": 0.31867698883167955
+    },
+    "0.95": {
+      "f_b_assumed": 0.9500000000000003,
+      "q_gb_over_gt": 1.649481584672528,
+      "y_two_branch": 0.22753292923144525,
+      "M_tot_over_M_b": 1.4550658584628904,
+      "M_pred_over_M_E": 1.3823125655397464,
+      "phantom_fraction_of_M_pred": 0.3127458841922215
+    },
+    "1.00": {
+      "f_b_assumed": 1.0000000000000002,
+      "q_gb_over_gt": 1.7362964049184502,
+      "y_two_branch": 0.2216808908645899,
+      "M_tot_over_M_b": 1.4433617817291797,
+      "M_pred_over_M_E": 1.44336178172918,
+      "phantom_fraction_of_M_pred": 0.3071730091107321
+    }
+  },
+  "dense_grid_2d_sheet": {
+    "0.15": {
+      "f_b_assumed": 0.15,
+      "q_gb_over_gt": 0.4091052022609628,
+      "y_two_branch": 0.4605682943895775,
+      "M_tot_over_M_b": 1.921136588779155,
+      "M_pred_over_M_E": 0.28817048831687325,
+      "phantom_fraction_of_M_pred": 0.4794748036965552
+    },
+    "0.20": {
+      "f_b_assumed": 0.2,
+      "q_gb_over_gt": 0.5454736030146171,
+      "y_two_branch": 0.3983650157884185,
+      "M_tot_over_M_b": 1.7967300315768369,
+      "M_pred_over_M_E": 0.3593460063153674,
+      "phantom_fraction_of_M_pred": 0.44343335814207707
+    },
+    "0.25": {
+      "f_b_assumed": 0.25,
+      "q_gb_over_gt": 0.6818420037682714,
+      "y_two_branch": 0.35591771157841257,
+      "M_tot_over_M_b": 1.7118354231568251,
+      "M_pred_over_M_E": 0.4279588557892063,
+      "phantom_fraction_of_M_pred": 0.41583169358892996
+    },
+    "0.30": {
+      "f_b_assumed": 0.30000000000000004,
+      "q_gb_over_gt": 0.8182104045219258,
+      "y_two_branch": 0.32458607995902394,
+      "M_tot_over_M_b": 1.6491721599180478,
+      "M_pred_over_M_E": 0.49475164797541443,
+      "phantom_fraction_of_M_pred": 0.39363516781068336
+    },
+    "0.35": {
+      "f_b_assumed": 0.3500000000000001,
+      "q_gb_over_gt": 0.9545788052755803,
+      "y_two_branch": 0.3002364311124619,
+      "M_tot_over_M_b": 1.6004728622249238,
+      "M_pred_over_M_E": 0.5601655017787235,
+      "phantom_fraction_of_M_pred": 0.37518465723321703
+    },
+    "0.40": {
+      "f_b_assumed": 0.4000000000000001,
+      "q_gb_over_gt": 1.0909472060292345,
+      "y_two_branch": 0.2806097670760305,
+      "M_tot_over_M_b": 1.5612195341520612,
+      "M_pred_over_M_E": 0.6244878136608246,
+      "phantom_fraction_of_M_pred": 0.3594750910267555
+    },
+    "0.45": {
+      "f_b_assumed": 0.45000000000000007,
+      "q_gb_over_gt": 1.2273156067828888,
+      "y_two_branch": 0.2643535535836939,
+      "M_tot_over_M_b": 1.5287071071673877,
+      "M_pred_over_M_E": 0.6879181982253245,
+      "phantom_fraction_of_M_pred": 0.34585245577032325
+    },
+    "0.50": {
+      "f_b_assumed": 0.5000000000000001,
+      "q_gb_over_gt": 1.363684007536543,
+      "y_two_branch": 0.25060198520473287,
+      "M_tot_over_M_b": 1.5012039704094657,
+      "M_pred_over_M_E": 0.7506019852047331,
+      "phantom_fraction_of_M_pred": 0.33386800214281226
+    },
+    "0.55": {
+      "f_b_assumed": 0.5500000000000002,
+      "q_gb_over_gt": 1.5000524082901976,
+      "y_two_branch": 0.23877170950827592,
+      "M_tot_over_M_b": 1.477543419016552,
+      "M_pred_over_M_E": 0.8126488804591038,
+      "phantom_fraction_of_M_pred": 0.3232009380370041
+    },
+    "0.60": {
+      "f_b_assumed": 0.6000000000000001,
+      "q_gb_over_gt": 1.6364208090438517,
+      "y_two_branch": 0.22845342467814747,
+      "M_tot_over_M_b": 1.4569068493562949,
+      "M_pred_over_M_E": 0.8741441096137771,
+      "phantom_fraction_of_M_pred": 0.313614318964984
+    },
+    "0.65": {
+      "f_b_assumed": 0.6500000000000001,
+      "q_gb_over_gt": 1.772789209797506,
+      "y_two_branch": 0.2193503417214314,
+      "M_tot_over_M_b": 1.4387006834428628,
+      "M_pred_over_M_E": 0.935155444237861,
+      "phantom_fraction_of_M_pred": 0.304928390242393
+    },
+    "0.70": {
+      "f_b_assumed": 0.7000000000000002,
+      "q_gb_over_gt": 1.9091576105511605,
+      "y_two_branch": 0.21124130722026116,
+      "M_tot_over_M_b": 1.4224826144405223,
+      "M_pred_over_M_E": 0.9957378301083658,
+      "phantom_fraction_of_M_pred": 0.2970037103804529
+    },
+    "0.75": {
+      "f_b_assumed": 0.7500000000000002,
+      "q_gb_over_gt": 2.045526011304815,
+      "y_two_branch": 0.20395769855583099,
+      "M_tot_over_M_b": 1.407915397111662,
+      "M_pred_over_M_E": 1.0559365478337468,
+      "phantom_fraction_of_M_pred": 0.28973004908427047
+    },
+    "0.80": {
+      "f_b_assumed": 0.8000000000000003,
+      "q_gb_over_gt": 2.1818944120584693,
+      "y_two_branch": 0.19736839842780335,
+      "M_tot_over_M_b": 1.3947367968556068,
+      "M_pred_over_M_E": 1.115789437484486,
+      "phantom_fraction_of_M_pred": 0.28301884466340116
+    },
+    "0.85": {
+      "f_b_assumed": 0.8500000000000002,
+      "q_gb_over_gt": 2.318262812812123,
+      "y_two_branch": 0.19136970896499897,
+      "M_tot_over_M_b": 1.3827394179299979,
+      "M_pred_over_M_E": 1.1753285052404985,
+      "phantom_fraction_of_M_pred": 0.2767979367384856
+    },
+    "0.90": {
+      "f_b_assumed": 0.9000000000000002,
+      "q_gb_over_gt": 2.454631213565778,
+      "y_two_branch": 0.1858783943079813,
+      "M_tot_over_M_b": 1.3717567886159627,
+      "M_pred_over_M_E": 1.2345811097543669,
+      "phantom_fraction_of_M_pred": 0.2710077994154106
+    },
+    "0.95": {
+      "f_b_assumed": 0.9500000000000003,
+      "q_gb_over_gt": 2.5909996143194323,
+      "y_two_branch": 0.18082676593009223,
+      "M_tot_over_M_b": 1.3616535318601843,
+      "M_pred_over_M_E": 1.2935708552671754,
+      "phantom_fraction_of_M_pred": 0.26559879102734874
+    },
+    "1.00": {
+      "f_b_assumed": 1.0000000000000002,
+      "q_gb_over_gt": 2.727368015073086,
+      "y_two_branch": 0.17615913774179642,
+      "M_tot_over_M_b": 1.3523182754835927,
+      "M_pred_over_M_E": 1.352318275483593,
+      "phantom_fraction_of_M_pred": 0.2605291090646563
+    }
+  },
+  "channel_U_delay_brackets_step36c_days": {
+    "sigma1_2x_fb_0.16": 12.837500387053296,
+    "sigma1_2x_fb_0.65": 25.762798436993762,
+    "sigma1_2x_fb_0.71": 26.91526584434905,
+    "sigma1_2x_fb_1.00": 31.889769324916415
+  },
+  "conclusion": "Imposing exact Einstein-ring mass closure M_pred/M_E = f_b*(1+2*y_tb) = 1 with zero free parameters selects f_b^* = 0.643 (f_phantom^* = 0.357) under exact 3-D spherical SIS deprojection and f_b^* = 0.704 (f_phantom^* = 0.296) under the 2-D thin-sheet approximation. Both roots fall directly inside the observed SLACS early-type lens baryon-fraction bracket (f_b ~ 0.60-0.75, i.e., f_DM ~ 0.25-0.40, matching a Salpeter-like early-type IMF with zero CDM). An exogenous input f_b = 0.25-0.35 under-closes M_E (M_pred/M_E = 0.43-0.56 in 2D sheet, 0.47-0.61 in 3D spherical) because it enters the early-type dark-matter fraction in place of the baryon fraction."
+}

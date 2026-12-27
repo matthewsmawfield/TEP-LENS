@@ -43,6 +43,7 @@ STEPS = [
     "step_30_cosmograil_temporal_shear.py",       # COSMOGRAIL temporal shear analysis
     "step_31_cosmograil_validation.py",           # COSMOGRAIL validation
     "step_32_kappa_proxy_validation.py",          # Kappa proxy validation with elliptical+shear comparison
+    "step_03_tep_closure.py",                     # Refresh Step 03 closure JSON to embed updated Step 32 proxy_validation
     "step_32b_temporal_shear_figure.py",          # COSMOGRAIL temporal-shear diagnostic figures
     "step_33_einstein_cross_null.py",             # Einstein-cross null test (single-lever fragility)
     "step_34_agnostic_rank_test.py",              # Ansatz-free rank test
@@ -79,6 +80,8 @@ STEPS = [
     "step_063_nfw_deprojection.py",               # NFW+galaxy deprojection of GLAFIC kappa map: decisive disformal B0 under the measured halo profile
     "step_064_two_branch_backreaction_solve.py",  # Selected-sector stress tensor lensing solve: exact static-branch rho_phi = -P, anisotropic-LOS bookkeeping, scalar/phantom column ratio
     "step_68_full_fermat_delay_closure.py",       # Complete dipole-invariant sigma=1 Fermat time-delay closure (SN Refsdal + SN 2025wny)
+    "step_69_imf_baryon_sensitivity.py",            # IMF / baryon-normalization sensitivity of the Einstein-ring mass decomposition
+    "step_99_sympy_lensing_audit.py",               # First-principles SymPy symbolic lensing contract audit
     "step_20_external_completeness_synthesis.py", # Completeness-aware Tier-A significance synthesis from steps 16+19
 ]
 

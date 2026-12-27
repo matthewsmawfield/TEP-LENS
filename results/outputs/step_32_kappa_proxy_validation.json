@@ -3,56 +3,57 @@
   "status": "success",
   "sn_refsdal_sensitivity": {
     "n_draws": 20000,
+    "inversion_method": "Parity-aware GLAFIC-anchored magnification inversion (mu = p_i * C * F_i, C ~ U(8, 22), no k=0.01 floor, depth convention)",
     "kappa_summary_per_image": {
       "S1": {
-        "median": 0.09544007834459389,
-        "mean": 0.12462345710204074,
-        "std": 0.12416619589416697,
-        "p2": 5.000001249699793e-07,
-        "p16": 5.000001249699793e-07,
-        "p50": 0.09544007834459389,
-        "p84": 0.26704210729039707,
-        "p98": 0.39481700071775155
+        "median": 0.7481724385714368,
+        "mean": 0.7417749298465592,
+        "std": 0.038899059690455456,
+        "p2": 0.651192751472129,
+        "p16": 0.703082335195344,
+        "p50": 0.7481724385714368,
+        "p84": 0.7805992362184101,
+        "p98": 0.7961587060045331
       },
       "S2": {
-        "median": 0.03171631778954842,
-        "mean": 0.08663035237727096,
-        "std": 0.10303053116076241,
-        "p2": 5.000001249699793e-07,
-        "p16": 5.000001249699793e-07,
-        "p50": 0.03171631778954842,
-        "p84": 0.2056459474545943,
-        "p98": 0.3317804186903668
+        "median": 0.7370599685041235,
+        "mean": 0.7383792131211226,
+        "std": 0.09855118228569498,
+        "p2": 0.5496392108064141,
+        "p16": 0.6384695234239425,
+        "p50": 0.7370599685041235,
+        "p84": 0.8406553131452495,
+        "p98": 0.9315588925517078
       },
       "S3": {
-        "median": 0.01,
-        "mean": 0.05875526874338086,
-        "std": 0.08291642434568579,
-        "p2": 5.000001249699793e-07,
-        "p16": 5.000001249699793e-07,
-        "p50": 0.01,
-        "p84": 0.15134327408727152,
-        "p98": 0.2785818034330973
+        "median": 0.6257471888173294,
+        "mean": 0.6219342577613798,
+        "std": 0.05520454600145362,
+        "p2": 0.5038507693047245,
+        "p16": 0.5666818053058098,
+        "p50": 0.6257471888173294,
+        "p84": 0.6777717995018161,
+        "p98": 0.717588930940458
       },
       "S4": {
-        "median": 0.18186525126505015,
-        "mean": 0.18823168516069458,
-        "std": 0.1451685340095092,
-        "p2": 5.000001249699793e-07,
-        "p16": 0.0031952319643321673,
-        "p50": 0.18186525126505015,
-        "p84": 0.34738445101935234,
-        "p98": 0.48093010027412003
+        "median": 0.572523723781164,
+        "mean": 0.5745541030701339,
+        "std": 0.08843835826954186,
+        "p2": 0.4075489976379311,
+        "p16": 0.4876754942418252,
+        "p50": 0.572523723781164,
+        "p84": 0.6612696695942251,
+        "p98": 0.7555199221762215
       },
       "SX": {
-        "median": 0.01,
-        "mean": 0.025946982886959274,
-        "std": 0.0341715840155859,
-        "p2": 5.000001249699793e-07,
-        "p16": 0.01,
-        "p50": 0.01,
-        "p84": 0.05891739110319573,
-        "p98": 0.1265570429971358
+        "median": 0.7111438534428938,
+        "mean": 0.7120971432487686,
+        "std": 0.11452436672341129,
+        "p2": 0.49039845362964535,
+        "p16": 0.5947638884995611,
+        "p50": 0.7111438534428938,
+        "p84": 0.8322189863287327,
+        "p98": 0.929500236279306
       }
     },
     "mu_proxy_per_image": {
@@ -70,68 +71,69 @@
       "SX": 0.35400938583962455
     },
     "closure_residual_kappa": {
-      "median": -17.657610027160867,
-      "mean": -6.689020967547526,
-      "std": 44.995268979607474,
-      "p2": -116.49728183641558,
-      "p16": -29.707700895422526,
-      "p50": -17.657610027160867,
-      "p84": 16.056049805536535,
-      "p98": 88.94529806556821
+      "median": -1.8273044276488406,
+      "mean": -1.7862448319961877,
+      "std": 1.9703044766697373,
+      "p2": -5.587697299517602,
+      "p16": -3.7061562534722565,
+      "p50": -1.8273044276488406,
+      "p84": 0.16994521394727485,
+      "p98": 2.186142253602722
     },
     "closure_residual_mu_nominal": -14.538035062734984,
     "kappa_equiv_to_match_obs": {
-      "median": -0.03204598365584023,
-      "mean": -0.035894693153948054,
-      "std": 1.1642599162213476,
-      "p2": -0.21412090401182804,
-      "p16": -0.06751658606576921,
-      "p50": -0.03204598365584023,
-      "p84": 0.00898970429961329,
-      "p98": 0.06826405074069307
+      "median": -0.2942717741502059,
+      "mean": 0.6032677500111083,
+      "std": 99.40579703195364,
+      "p2": -4.157049397555124,
+      "p16": -0.7708124712796777,
+      "p50": -0.2942717741502059,
+      "p84": 0.3371764979268724,
+      "p98": 3.8956182777914004
     },
     "C_prior_summary": {
-      "median": 2.2615905386714283,
-      "mean": 2.2551543467860755,
-      "std": 1.0110233197205107,
-      "p2": 0.5868690120944658,
-      "p16": 1.0589672963895596,
-      "p50": 2.2615905386714283,
-      "p84": 3.440206662387292,
-      "p98": 3.913571893246663
+      "median": 17.328038111234548,
+      "mean": 16.927611348441918,
+      "std": 3.3545730545935983,
+      "p2": 10.031658840864445,
+      "p16": 13.115047212493332,
+      "p50": 17.328038111234548,
+      "p84": 20.58267076124373,
+      "p98": 21.799158259925054
     },
-    "P_rank_agreement_mu_vs_kappa": 0.0371,
-    "P_contrast_sign_agreement_S4_SX": 0.79995,
+    "P_rank_agreement_mu_vs_kappa": 0.0005,
+    "P_contrast_sign_agreement_S4_SX": 0.82925,
+    "P_predicted_obs_residual_positive": 0.8193,
     "gamma_priors": {
       "S1": {
-        "mean": 0.6,
-        "std": 0.18,
-        "low": 0.05,
-        "high": 0.92
+        "mean": 0.093,
+        "std": 0.08,
+        "low": 0.02,
+        "high": 0.34299999999999997
       },
       "S2": {
-        "mean": 0.6,
-        "std": 0.18,
-        "low": 0.05,
-        "high": 0.92
+        "mean": 0.361,
+        "std": 0.08,
+        "low": 0.11099999999999999,
+        "high": 0.611
       },
       "S3": {
-        "mean": 0.6,
-        "std": 0.18,
-        "low": 0.05,
-        "high": 0.92
+        "mean": 0.23,
+        "std": 0.08,
+        "low": 0.02,
+        "high": 0.48
       },
       "S4": {
-        "mean": 0.6,
-        "std": 0.18,
-        "low": 0.05,
-        "high": 0.92
+        "mean": 0.466,
+        "std": 0.08,
+        "low": 0.21600000000000003,
+        "high": 0.716
       },
       "SX": {
-        "mean": 0.18,
-        "std": 0.12,
-        "low": 0.02,
-        "high": 0.7
+        "mean": 0.488,
+        "std": 0.08,
+        "low": 0.238,
+        "high": 0.738
       }
     }
   },
@@ -279,20 +281,20 @@
   },
   "proxy_systematic_budget": {
     "measurement_uncertainty_days": 5.6,
-    "measurement_fraction": 0.06959914432057884,
+    "measurement_fraction": 0.0725737583440226,
     "lens_model_uncertainty_days": 76.90408373576851,
-    "lens_model_fraction": 0.9557961469227916,
-    "proxy_systematic_days": 22.881875350479532,
-    "proxy_systematic_fraction": 0.2843855258649144,
+    "lens_model_fraction": 0.9966461408407398,
+    "proxy_systematic_days": 1.9380507337097657,
+    "proxy_systematic_fraction": 0.025116361715483614,
     "microlensing_uncertainty_days": 2.1807052594102476,
-    "microlensing_fraction": 0.027102717869703422,
-    "sign_robustness_probability": 0.79995,
-    "amplitude_uncertainty_fraction": 1.1936954594220983,
-    "total_uncertainty_days": 80.46075931919482,
-    "interpretation": "The evidence is suggestive rather than decisive because the proxy-systematic contribution to the total uncertainty budget is 28%, comparable to the lens-model contribution (96%)."
+    "microlensing_fraction": 0.02826106723499615,
+    "sign_robustness_probability": 0.82925,
+    "amplitude_uncertainty_fraction": 1.882594707572933,
+    "total_uncertainty_days": 77.16287715808001,
+    "interpretation": "The proxy-systematic contribution to the total uncertainty budget is 2.5% (1.94 d), subdominant to the lens-model scatter (99.7%, 76.9 d); lens-model precision remains the primary bottleneck on the SN Refsdal amplitude test."
   },
   "key_findings": {
-    "sn_refsdal": "SN Refsdal: The flux-proxy mu and inferred kappa give different S1-S4-SX closure residuals: mu-proxy = -14.54 d, kappa-inferred = -17.66 [-29.71, 16.06] d. Equivalent kappa shifts to -0.0320 [-0.0675, 0.0090]. Crucially, the S4-SX contrast sign is stable: P(same sign) = 80.0%.",
+    "sn_refsdal": "SN Refsdal: The flux-proxy mu and inferred kappa give different S1-S4-SX closure residuals: mu-proxy = -14.54 d, kappa-inferred = -1.83 [-3.71, 0.17] d. Equivalent kappa shifts to -0.2943 [-0.7708, 0.3372]. Crucially, the S4-SX contrast sign is stable: P(same sign) = 82.9%.",
     "tdcosmo": "TDCOSMO spherical power-law ratios reach up to 3.1, but elliptical lenses with external shear amplify this to 3.2. The spherical comparison is a lower bound on the proxy discrepancy; real lenses exhibit larger misestimation."
   }
 }

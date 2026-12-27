@@ -168,6 +168,12 @@
     },
     "time_delays_days": {
       "note": "Published August 2026 (Townsend et al. 2026, arXiv:2608.28427; Johansson et al. 2026, arXiv:2608.28416; Mortsell et al. 2026, arXiv:2608.28430): dt_AB = -10.4 +/- 1.7 d, dt_AC = 0.8 +/- 2.1 d, dt_AD = -65.7 +/- 3.5 d (combined); dt_AE = 3.7 +/- 8.8 d (spectroscopic). Step 36 retains the pre-measurement Witt-Wynne geometric forecast; Step 36b evaluates the measured A-D baseline.",
+      "measured": {
+        "dt_AB": { "value": -10.4, "err": 1.7, "ref": "Mortsell+2026 Table 6 (combined)" },
+        "dt_AC": { "value": 0.8, "err": 2.1, "ref": "Mortsell+2026 Table 6 (combined)" },
+        "dt_AD": { "value": -65.7, "err": 3.5, "ref": "Johansson+2026 / Mortsell+2026 Table 6" },
+        "dt_AE": { "value": 3.7, "err": 8.8, "ref": "Johansson+2026 / Mortsell+2026 Table 6 (spectroscopic)" }
+      },
       "post_hoc_predictions": {
         "reference": "Witt-Wynne model, Wynne & Schechter 2018, as applied in arXiv:2605.11090. NOTE: post-hoc, not blind.",
         "dt_CA_days": {

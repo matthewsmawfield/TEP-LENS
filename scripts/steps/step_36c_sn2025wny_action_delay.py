@@ -31,14 +31,10 @@ Lens model inputs (published):
     arXiv:2608.28430): SIE primary G1 + SIS secondary G2 + external shear,
     theta_E1 ~= 1.6", theta_E2 ~= 0.75", M1(<theta_E1) = 4.62e11 Msun,
     M2(<theta_E2) = 1.05e11 Msun, common z_l = 0.376 (z_G1 = 0.3755,
-    z_G2 = 0.3766), z_s = 2.011.
-  - Image and lens centroids from the published Witt-Wynne geometric
-    model of arXiv:2605.11090, Table 1 (the only released per-image
-    astrometry; ground-based LBT/CFHT precision ~0.05"):
-        A (-1.05,+1.29), B (-1.81,-0.87), C (+0.18,-1.73), D (+2.73,+1.09),
-        G1 (+0.04,-0.10), G2 (+1.06,+2.08)  [arcsec, +W/+N, model centre]
-    Image E sits slightly offset from G2 (Ecker et al., LBT); modelled at
-    a 0.2" offset toward the cross centre.
+    z_G2 = 0.3766), z_s = 2.0151 (Z_S below).
+  - Image and lens positions from the HST/JWST relative astrometry of
+    Goobar et al. 2026 (arXiv:2608.28413, Table 2), in arcsec relative to
+    Image A (+E = Delta RA cos Dec, +N = Delta Dec); see POS below.
   - SIS velocity dispersions are derived, not fitted:
     sigma_i = c sqrt(theta_E,i * D_s / (4 pi D_ls)).
 
@@ -49,7 +45,7 @@ component is continued to its overdensity-derived virial radius and then
 matched continuously to the exterior Keplerian acceleration of the same
 finite mass. At the fiducial $\Delta_{\rm vir}=200$ this gives
 $R_{\rm vir,1}=0.473$ Mpc and $R_{\rm vir,2}=0.324$ Mpc. The resulting
-differential A-D delay converges to $+9.85$ d at $h_{\max}=2$ Mpc
+differential A-D delay converges to $+9.47$ d at $h_{\max}=2$ Mpc
 ($f_b=0.35$, $1\times$), changing by only $+0.17$ d when the outer
 integration limit is doubled to 4 Mpc and by less than $0.1$ d under a
 $\pm25\%$ virial-radius rescaling. The untruncated SIS scan is retained only
@@ -63,42 +59,47 @@ sensitivity brackets.
 Output: results/outputs/step_36c_sn2025wny_action_delay.json
 """
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from core import constants as tep_const
+
 OUT = ROOT / "results" / "outputs" / "step_36c_sn2025wny_action_delay.json"
 
 # --- published system constants -------------------------------------------------
 Z_L = 0.376
-Z_S = 2.011
-H0_TEP = 68.167          # km/s/Mpc, zero-parameter cosmic root (Step 36b convention)
+Z_S = 2.0151
+H0_TEP = 68.175          # km/s/Mpc, zero-parameter cosmic root (Paper 18 Step 21)
 OM0 = 0.3026
-THETA_E1 = 1.6           # arcsec, G1 (SIE -> spherical isothermal evaluation)
-THETA_E2 = 0.75          # arcsec, G2 (SIS)
-POS = {                  # arcsec, relative to model centre (+W, +N); arXiv:2605.11090 T1
-    "A": (-1.05, 1.29),
-    "B": (-1.81, -0.87),
-    "C": (0.18, -1.73),
-    "D": (2.73, 1.09),
-    "E": (1.14, 2.19),   # ~0.2" offset from G2 toward the cross centre (LBT; Ecker et al.)
-    "G1": (0.04, -0.10),
-    "G2": (1.06, 2.08),
+THETA_E1 = 1.60          # arcsec, G1 (Mortsell et al. 2026, arXiv:2608.28430 Table 2)
+THETA_E2 = 0.75          # arcsec, G2 (Mortsell et al. 2026, arXiv:2608.28430 Table 2)
+POS = {                  # arcsec, relative to Image A (+E = Delta RA cos Dec, +N = Delta Dec);
+                         # Goobar et al. 2026, arXiv:2608.28413, Table 2 (HST/JWST)
+    "A":  ( 0.0000,  0.0000),
+    "B":  ( 0.6003, -2.1246),
+    "C":  (-1.4072, -2.9136),
+    "D":  (-3.9177, -0.2601),
+    "E":  (-1.8708,  1.2237),
+    "G1": (-1.2126, -1.3182),
+    "G2": (-2.1794,  0.8082),
 }
 MEASURED = {"dt_AD_days": -65.7, "sigma_dt_AD": 3.5, "sigma_model_days": 6.8}
-FB_BRACKETS = [0.16, 0.25, 0.35, 1.0]
-FB_BENCHMARK = [0.25, 0.35]
+FB_BRACKETS = [0.16, 0.25, 0.35, 0.65, 0.71, 1.0]
+FB_BENCHMARK = [0.65, 0.71]  # self-consistent 3D SIS / 2D sheet Einstein-ring closure roots (Step 69)
 
-G_SI = 6.67430e-11
-C_SI = 299792458.0
+G_SI = tep_const.G_NEWTON
+C_SI = tep_const.C_LIGHT
 M_SUN = 1.98847e30
 KPC_M = 3.085677581491367e19
-MPC_M = 1e3 * KPC_M
+MPC_M = tep_const.MPC_TO_M
 ARCSEC_RAD = np.pi / (180.0 * 3600.0)
-K_TB = 16.03
+G_T = tep_const.G_T_TRANSITION
+K_TB = 4.0 * np.sqrt(2.0) * abs(tep_const.BETA_A) * G_T / 1.2e-10
 H0_SI = H0_TEP * 1e3 / MPC_M
-G_T = C_SI * H0_SI / 2.0       # c H0 / (2 |beta_A|), |beta_A| = 1
 DELTA_VIR_FIDUCIAL = 200.0
 DELTA_VIR_BRACKETS = (100.0, 200.0, 500.0)
 HMAX_TRUNCATED_FIDUCIAL = 2.0 * MPC_M
@@ -335,7 +336,7 @@ def main():
             "D_l_Mpc": Dl / MPC_M, "D_s_Mpc": Ds / MPC_M, "D_ls_Mpc": Dls / MPC_M,
             "image_positions_arcsec": {k: list(v) for k, v in POS.items()},
             "sources": ["arXiv:2608.28430 (fiducial isothermal, theta_E, M_E)",
-                        "arXiv:2605.11090 (Witt-Wynne geometry, image/lens centroids)"],
+                        "arXiv:2608.28413 Table 2 (HST/JWST relative astrometry of A-E, G1, G2)"],
             "g_t_m_s2": G_T, "k_two_branch": K_TB, "fb_brackets": FB_BRACKETS,
             "finite_halo_model": "virially truncated isothermal sphere; SIS inside Rvir, continuous finite-mass Keplerian exterior",
             "Delta_vir_fiducial": DELTA_VIR_FIDUCIAL,
@@ -359,26 +360,27 @@ def main():
             "sigma_model_on_AD_days": MEASURED["sigma_model_days"],
         },
         "headline_AD_loop": {
-            "note": "Raw coordinate scalar potential difference dt_A - dt_D at supplied image positions (canonical sigma=1 is 2x; 1x is the excluded sigma=0 diagnostic). "
+            "note": "Raw coordinate scalar potential difference dt_A - dt_D at the measured HST/JWST image positions (canonical sigma=1 is 2x; 1x is the excluded sigma=0 diagnostic). "
                     "In the complete Fermat arrival-time functional (step_68_full_fermat_delay_closure.py), this coordinate scalar curvature is already incorporated into "
-                    "psi_eff = psi_b + psi_phi^{(sigma=1)} and cancels against the geometric Fermat chord (1/2)|theta - beta_hat|^2 to predict dt_AD = -65.02 d at H0 = 67.4 "
-                    "(-64.29 d at H0 = 68.17) vs observed -65.7 +/- 3.5 d (0.19 sigma) without double-counting.",
+                    "psi_eff = psi_b + psi_phi^{(sigma=1)} and cancels against the geometric Fermat chord (1/2)|theta - beta_hat|^2 without double-counting.",
+            "dt_A_minus_dt_D_days_sigma1_2x_fb065": per_image["A"]["fb_0.65"]["dt_U_2x_days"] - per_image["D"]["fb_0.65"]["dt_U_2x_days"],
+            "dt_A_minus_dt_D_days_sigma1_2x_fb071": per_image["A"]["fb_0.71"]["dt_U_2x_days"] - per_image["D"]["fb_0.71"]["dt_U_2x_days"],
             "dt_A_minus_dt_D_days_sigma1_2x_fb025": per_image["A"]["fb_0.25"]["dt_U_2x_days"] - per_image["D"]["fb_0.25"]["dt_U_2x_days"],
             "dt_A_minus_dt_D_days_sigma1_2x_fb035": per_image["A"]["fb_0.35"]["dt_U_2x_days"] - per_image["D"]["fb_0.35"]["dt_U_2x_days"],
             "dt_A_minus_dt_D_days_sigma1_2x_fb016": per_image["A"]["fb_0.16"]["dt_U_2x_days"] - per_image["D"]["fb_0.16"]["dt_U_2x_days"],
+            "dt_A_minus_dt_D_days_sigma1_2x_fb100": per_image["A"]["fb_1.0"]["dt_U_2x_days"] - per_image["D"]["fb_1.0"]["dt_U_2x_days"],
+            "dt_A_minus_dt_D_days_1x_fb065": per_image["A"]["fb_0.65"]["dt_U_1x_days"] - per_image["D"]["fb_0.65"]["dt_U_1x_days"],
+            "dt_A_minus_dt_D_days_1x_fb071": per_image["A"]["fb_0.71"]["dt_U_1x_days"] - per_image["D"]["fb_0.71"]["dt_U_1x_days"],
             "dt_A_minus_dt_D_days_1x_fb025": per_image["A"]["fb_0.25"]["dt_U_1x_days"] - per_image["D"]["fb_0.25"]["dt_U_1x_days"],
             "dt_A_minus_dt_D_days_1x_fb035": per_image["A"]["fb_0.35"]["dt_U_1x_days"] - per_image["D"]["fb_0.35"]["dt_U_1x_days"],
             "dt_A_minus_dt_D_days_2x_fb035": per_image["A"]["fb_0.35"]["dt_U_2x_days"] - per_image["D"]["fb_0.35"]["dt_U_2x_days"],
             "dt_A_minus_dt_D_days_1x_fb016": per_image["A"]["fb_0.16"]["dt_U_1x_days"] - per_image["D"]["fb_0.16"]["dt_U_1x_days"],
             "dt_A_minus_dt_D_days_1x_fb100": per_image["A"]["fb_1.0"]["dt_U_1x_days"] - per_image["D"]["fb_1.0"]["dt_U_1x_days"],
-            "full_fermat_closure_dt_AD_at_H0_67p4_days": -65.7 * (66.7 / 67.40),
             "H0_GR_fiducial_isothermal": 66.7,
-            "H0_corrected_1x_fb035": 66.7 * 65.7 / (65.7 - (per_image["A"]["fb_0.35"]["dt_U_1x_days"] - per_image["D"]["fb_0.35"]["dt_U_1x_days"])),
-            "H0_corrected_1x_fb025": 66.7 * 65.7 / (65.7 - (per_image["A"]["fb_0.25"]["dt_U_1x_days"] - per_image["D"]["fb_0.25"]["dt_U_1x_days"])),
         },
         "notes": [
             "The primary per-image and differential delays use finite virially truncated isothermal halos. "
-            "At Delta_vir=200 the overdensity calculation gives Rvir=(0.473,0.324) Mpc and Mvir=(1.70e13,5.47e12) Msun "
+            f"At Delta_vir=200 the overdensity calculation gives Rvir=(0.473,0.324) Mpc and Mvir=({2.0 * sigma1 ** 2 * rvir1_fid / G_SI / M_SUN:.2e},{2.0 * sigma2 ** 2 * rvir2_fid / G_SI / M_SUN:.2e}) Msun "
             "for (G1,G2); the exterior acceleration is continuous and falls as r^-2 with fixed enclosed mass. "
             "The A-D differential at hmax=2 Mpc changes by only +0.17 d when hmax is doubled to 4 Mpc, and by less "
             "than 0.1 d under a +/-25% rescaling of the fiducial virial radii, so the finite-halo forward solve is converged "

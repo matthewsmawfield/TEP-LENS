@@ -74,10 +74,10 @@ def loop_residual(alpha, quantity, delays, loop=LOOP):
     return float(R), qn, G
 
 
-def kappa_from_mu_gamma(mu, gamma):
-    """Invert lensing identity: mu = 1 / [(1-kappa)^2 - gamma^2]."""
-    term = 1.0 / mu + gamma ** 2
-    if term < 0 or term > 1.0:
+def kappa_from_signed_mu_gamma(mu_signed, gamma):
+    """Parity-aware inversion of lensing identity: mu = 1 / [(1-kappa)^2 - gamma^2]."""
+    term = gamma ** 2 + 1.0 / mu_signed
+    if term <= 0.0 or term > 1.0:
         return np.nan
     return 1.0 - np.sqrt(term)
 
@@ -153,10 +153,10 @@ def process_model(model_path, observed_residual, flux_proxy):
 
     results = {"model_name": model_name}
 
-    for tracer_name, q in (
-        ("flux_ratio_proxy", flux_sub),
-        ("model_mu_abs", mu_abs),
-        ("model_kappa", kappa),
+    for tracer_name, q, is_depth in (
+        ("flux_ratio_proxy", flux_sub, False),
+        ("model_mu_abs", mu_abs, False),
+        ("model_kappa", kappa, True),
     ):
         if q is None:
             results[tracer_name] = {
@@ -165,12 +165,16 @@ def process_model(model_path, observed_residual, flux_proxy):
             }
             continue
 
-        R, qn, G = loop_residual(KAPPA_LENS, q, delays, loop=tuple(present))
+        # Depth tracers (kappa) use +|KAPPA_LENS| (deeper potential -> later arrival, Step 44);
+        # shallowness tracers (flux, |mu|) use KAPPA_LENS < 0.
+        coupling = abs(KAPPA_LENS) if is_depth else KAPPA_LENS
+        R, qn, G = loop_residual(coupling, q, delays, loop=tuple(present))
         pred_obs = -R  # closure convention -> observed residual
         sign_match = bool(np.sign(pred_obs) == np.sign(observed_residual))
 
         results[tracer_name] = {
             "available": True,
+            "tracer_convention": "depth" if is_depth else "shallowness",
             "R_closure_days": R,
             "R_predicted_obs_minus_model_days": pred_obs,
             "observed_residual_days": observed_residual,
@@ -181,6 +185,7 @@ def process_model(model_path, observed_residual, flux_proxy):
                 "q_S4": float(q.get("S4", np.nan)),
                 "q_SX": float(q.get("SX", np.nan)),
                 "S4_gt_SX": bool(q.get("S4", 0) > q.get("SX", 0)),
+                "SX_deeper_than_S4": bool(q.get("SX", 0) > q.get("S4", 0)) if is_depth else bool(q.get("S4", 0) > q.get("SX", 0)),
             },
         }
 
@@ -189,49 +194,62 @@ def process_model(model_path, observed_residual, flux_proxy):
 
 def run_theory_space_mc(observed_residual, n_draws=20000, seed=20260607):
     """
-    Replicate step_32's shear-degeneracy MC but collect sign-match stats.
-    For each draw, infer kappa from flux + drawn shear, compute S1-S4-SX
-    residual sign, and report the fraction matching the observed residual.
+    Parity-aware GLAFIC-anchored theory-space MC (consistent with updated Step 32
+    and Step 44 depth convention): draws C ~ U(8, 22), applies measured image
+    parities (S1+, S2-, S3+, S4-, SX-), draws environment shears around GLAFIC v3
+    values (+-0.08), rejects unphysical (gamma^2 + 1/mu <= 0) pairs with NO k=0.01
+    floor pinning, and evaluates kappa in the depth convention (+|KAPPA_LENS|).
     """
     rng = np.random.default_rng(seed)
 
     fluxes = {"S1": 1.158, "S2": 0.887, "S3": 0.716, "S4": 1.793, "SX": 0.347}
     delays = {"S1": 0.0, "S2": 9.9, "S3": 9.0, "S4": 20.3, "SX": 376.0}
+    glafic_path = PROJECT_ROOT / "data" / "raw" / "sn_lensing" / "refsdal_glafic_v3_lensing_params.json"
+    with open(glafic_path) as f:
+        glafic = json.load(f)["images"]
+    parities = {img: (1.0 if glafic[img]["parity"] == "+" else -1.0) for img in fluxes}
     gamma_prior = {
-        "S1": {"mean": 0.60, "std": 0.18, "low": 0.05, "high": 0.92},
-        "S2": {"mean": 0.60, "std": 0.18, "low": 0.05, "high": 0.92},
-        "S3": {"mean": 0.60, "std": 0.18, "low": 0.05, "high": 0.92},
-        "S4": {"mean": 0.60, "std": 0.18, "low": 0.05, "high": 0.92},
-        "SX": {"mean": 0.18, "std": 0.12, "low": 0.02, "high": 0.70},
+        img: {
+            "mean": float(glafic[img]["gamma"]),
+            "std": 0.08,
+            "low": max(0.02, float(glafic[img]["gamma"]) - 0.25),
+            "high": min(0.90, float(glafic[img]["gamma"]) + 0.25),
+        }
+        for img in fluxes
     }
 
     sign_match_flags = []
     pred_obs_vals = []
 
-    for _ in range(n_draws):
-        C = rng.uniform(0.5, 4.0)
+    accepted = 0
+    attempts = 0
+    while accepted < n_draws and attempts < n_draws * 25:
+        attempts += 1
+        C = rng.uniform(8.0, 22.0)
         kappa_draw = {}
+        valid = True
         for img in fluxes:
             p = gamma_prior[img]
-            g = rng.normal(p["mean"], p["std"])
-            g = np.clip(g, p["low"], p["high"])
-            mu_abs = C * fluxes[img]
-            if 1.0 / mu_abs + g ** 2 >= 1.0:
-                g = np.sqrt(max(0, 1.0 - 1.0 / mu_abs - 1e-6))
-            k = kappa_from_mu_gamma(mu_abs, g)
-            if not np.isfinite(k) or k <= 0:
-                k = 0.01
+            g = float(np.clip(rng.normal(p["mean"], p["std"]), p["low"], p["high"]))
+            mu_signed = parities[img] * C * fluxes[img]
+            k = kappa_from_signed_mu_gamma(mu_signed, g)
+            if not np.isfinite(k) or k <= 0.05 or k >= 1.0:
+                valid = False
+                break
             kappa_draw[img] = k
-
-        R, _, _ = loop_residual(KAPPA_LENS, kappa_draw, delays, LOOP)
+        if not valid:
+            continue
+        accepted += 1
+        R, _, _ = loop_residual(abs(KAPPA_LENS), kappa_draw, delays, LOOP)
         pred_obs = -R
         sign_match_flags.append(np.sign(pred_obs) == np.sign(observed_residual))
         pred_obs_vals.append(pred_obs)
 
     pred_obs_vals = np.array(pred_obs_vals)
     return {
-        "n_draws": n_draws,
+        "n_draws": accepted,
         "seed": seed,
+        "method": "Parity-aware GLAFIC-anchored MC (C ~ U(8,22), no k=0.01 floor, depth convention)",
         "fraction_sign_match": float(np.mean(sign_match_flags)),
         "n_sign_match": int(np.sum(sign_match_flags)),
         "predicted_obs_residual": {

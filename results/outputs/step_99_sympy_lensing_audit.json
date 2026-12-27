@@ -1,0 +1,37 @@
+{
+  "step": "99",
+  "name": "TEP-LENS First-Principles SymPy Audit",
+  "timestamp_utc": "2026-12-27T13:54:28.853818+00:00",
+  "audits": {
+    "audit_1_two_branch_stress_tensor": {
+      "P_X": "k*sqrt(xi) + 2*xi",
+      "T_00": "Lambda_X4*(2*k*xi**(3/2) + 3*xi**2)/3",
+      "T_00_plus_T_perp_domain_wall": 0,
+      "s_los_angle_averaged": "2*Lambda_X4*(k*xi**(3/2) + 2*xi**2)/3",
+      "verified": true
+    },
+    "audit_2_reciprocal_refractive_index": {
+      "n_linear_general_sigma": "-2*Phi_N + sigma*u + u",
+      "sigma_plus1_M_lens_over_M_dyn": 1,
+      "sigma_zero_scalar_weight_ratio": "1/2 (lapse-only diagnostic)",
+      "sigma_minus1_scalar_weight_ratio": 0,
+      "core_optical_geometry_max_rel_err": 0.0,
+      "verified": true
+    },
+    "audit_3_msd_loop_closure": {
+      "gr_loop_under_msd": 0,
+      "uniform_gamma_loop_under_msd": 0,
+      "differential_loop_identity": "-lambda_MSD*((Gamma_i - Gamma_k)*(t_i - t_j) + (Gamma_j - Gamma_k)*(t_j - t_k))",
+      "verified": true
+    },
+    "audit_4_disformal_cone_tilt": {
+      "leading_delta_c_gamma_over_c": "-B_eff*grad_n_phi**2/(2*A**2)",
+      "canonical_B0_gw170817_max": 86.6,
+      "canonical_B0_solar_pointwise_max": 2.76,
+      "canonical_B0_cassini_undressed_max": 1.85e-05,
+      "step_062_063_bound_sync": "step_062_disformal_lens_path.py and step_063_nfw_deprojection.py now import canonical Step-88 B0_DISFORMAL_GW170817_MAX=86.6 from core.constants.",
+      "verified": true
+    }
+  },
+  "status": "PASSED"
+}
